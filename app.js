@@ -1,0 +1,121 @@
+import { costruisciScheda, analizzaIngredienti } from './motore.js';
+import { apriArchivio, salvaProdotto, salvaOsservazione, cercaProdotti, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
+import { leggiTestoFoto } from './ocr.js';
+
+const $ = id => document.getElementById(id);
+const msg = testo => { $('messaggio').textContent = testo; };
+const escape = testo => String(testo ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+let db, regole, corrente = null, stream = null, fotoUrl = null;
+
+try {
+  const [risposta, archivio] = await Promise.all([fetch('./regole_fodmap.json'), apriArchivio()]);
+  if (!risposta.ok) throw new Error('Regole non disponibili');
+  regole = (await risposta.json()).regole;
+  db = archivio;
+  await aggiornaArchivio();
+  chiediMemoriaPersistente().catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+} catch (errore) { msg(`Avvio non riuscito: ${errore.message}`); }
+
+function mostraScheda(s) {
+  corrente = s;
+  $('foto-sezione').hidden = true;
+  $('scheda').hidden = false;
+  $('osservazioni-sezione').hidden = false;
+  const f = s.fodmap;
+  const motivi = f.motivi.length ? `<ul>${f.motivi.map(m => `<li><strong>${escape(m.termine)}</strong> (${escape(m.gruppo)}, ${escape(m.livello)})<br><span class="piccolo">Fonte: ${escape(m.fonte)}</span></li>`).join('')}</ul>` : '';
+  $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2><div class="indicatore ${escape(f.stato)}"><strong>FODMAP: ${escape(f.stato)}</strong><p>${escape(f.messaggio)}</p>${motivi}<p class="piccolo">Stima dagli ingredienti, non misura di laboratorio. Conta anche la porzione.</p></div><p class="scheda-riga"><strong>Nutri-Score:</strong> ${escape(s.nutriscore)}</p><p class="scheda-riga"><strong>NOVA:</strong> ${escape(s.nova)}</p><p class="scheda-riga"><strong>Additivi:</strong> ${escape(s.additivi.elenco.join(', ') || 'nessuno dichiarato')}</p><p class="scheda-riga"><strong>Allergeni:</strong> ${escape(s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', '))}</p><details><summary>Ingredienti</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p></details>`;
+  if (s.foto?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = s.foto; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
+  $('data').value = new Date().toISOString().slice(0, 10);
+}
+
+async function cercaCodice(codice) {
+  if (!db || !regole) return msg('App non pronta. Ricarica la pagina.');
+  if (!/^\d{8,14}$/.test(codice)) return msg('Inserisci un codice a barre di 8–14 cifre.');
+  fermaCamera();
+  msg('Ricerca in corso…');
+  const fields = 'code,product_name,ingredients_text,ingredients_text_it,nutriscore_grade,nova_group,additives_tags,allergens_tags';
+  try {
+    const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(codice)}.json?fields=${fields}`;
+    const risposta = await fetch(url);
+    if (!risposta.ok) throw new Error(`Servizio non disponibile (${risposta.status})`);
+    const scheda = costruisciScheda(await risposta.json(), regole);
+    if (!scheda.trovato) { corrente = { codice }; $('scheda').hidden = true; $('osservazioni-sezione').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
+    mostraScheda(scheda);
+    await salvaProdotto(db, { ...scheda, fonte: 'Open Food Facts', salvato_il: new Date().toISOString() });
+    await aggiornaArchivio();
+    msg('Scheda salvata sul telefono.');
+  } catch (errore) { msg(`Ricerca non riuscita: ${errore.message}. I prodotti salvati restano nell’archivio.`); }
+}
+
+function fermaCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('video').hidden = true; }
+$('codice-form').addEventListener('submit', e => { e.preventDefault(); cercaCodice($('codice').value.trim()); });
+$('scansiona').addEventListener('click', async () => {
+  if (!('BarcodeDetector' in window)) return msg('Scansione non disponibile in questo browser. Inserisci il codice a mano.');
+  try {
+    const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    $('video').srcObject = stream; $('video').hidden = false; await $('video').play(); msg('Inquadra il codice a barre.');
+    const tenta = async () => {
+      if (!stream) return;
+      try { const codici = await detector.detect($('video')); if (codici.length) { const codice = codici[0].rawValue; $('codice').value = codice; await cercaCodice(codice); return; } }
+      catch { fermaCamera(); msg('Scansione non riuscita. Inserisci il codice a mano.'); return; }
+      if (stream) requestAnimationFrame(tenta);
+    };
+    requestAnimationFrame(tenta);
+  } catch { fermaCamera(); msg('Fotocamera non disponibile. Inserisci il codice a mano.'); }
+});
+
+$('foto').addEventListener('change', async e => {
+  const file = e.target.files?.[0]; if (!file) return;
+  if (fotoUrl) URL.revokeObjectURL(fotoUrl);
+  fotoUrl = URL.createObjectURL(file); $('anteprima').src = fotoUrl; $('anteprima').hidden = false;
+  $('ocr-avviso').textContent = 'Lettura locale in corso…';
+  const testo = await leggiTestoFoto(file);
+  if (testo === null) $('ocr-avviso').textContent = 'Riconoscimento locale non disponibile. Trascrivi gli ingredienti a mano.';
+  else { $('testo-etichetta').value = testo; $('ocr-avviso').textContent = 'Controlla e correggi il testo prima di confermare.'; }
+});
+$('conferma-foto').addEventListener('click', async () => {
+  if (!db || !regole) return;
+  const ingredienti = $('testo-etichetta').value.trim();
+  if (!ingredienti) return msg('Trascrivi gli ingredienti prima di confermare.');
+  const nome = $('nome-manuale').value.trim() || 'Etichetta senza nome';
+  const s = { fodmap: analizzaIngredienti(ingredienti, regole), nutriscore: 'non determinabile', nova: 'non determinabile', additivi: { elenco: [] }, allergeni: { stato: 'sconosciuti', elenco: [] }, trovato: true, codice: corrente?.codice || `foto-${Date.now()}`, nome, ingredienti };
+  try {
+    const file = $('foto').files?.[0];
+    if (!file) return msg('Seleziona una foto dell’etichetta.');
+    const foto = await new Promise((resolve, reject) => { const lettore = new FileReader(); lettore.onload = () => resolve(lettore.result); lettore.onerror = () => reject(lettore.error); lettore.readAsDataURL(file); });
+    const prodotto = { ...s, foto, fonte: 'foto etichetta', salvato_il: new Date().toISOString() };
+    await salvaProdotto(db, prodotto); mostraScheda(prodotto); await aggiornaArchivio(); msg('Etichetta confermata e salvata.');
+  }
+  catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }
+});
+
+$('osservazione-form').addEventListener('submit', async e => {
+  e.preventDefault(); if (!corrente || !db) return;
+  try { await salvaOsservazione(db, { codice: corrente.codice, data: $('data').value, quantita: $('quantita').value.trim(), sintomi: $('sintomi').value.trim(), livello: $('livello').value }); e.target.reset(); msg('Osservazione salvata.'); }
+  catch (errore) { msg(`Osservazione non salvata: ${errore.message}`); }
+});
+async function aggiornaArchivio() {
+  if (!db) return;
+  const prodotti = await cercaProdotti(db, $('ricerca').value);
+  const contenitore = $('risultati'); contenitore.replaceChildren();
+  if (!prodotti.length) { contenitore.textContent = 'Nessun prodotto trovato.'; return; }
+  for (const p of prodotti) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = `${p.nome || 'Senza nome'} (${p.codice})`;
+    b.addEventListener('click', () => { mostraScheda(p); $('scheda').scrollIntoView({ behavior: 'smooth' }); });
+    contenitore.append(b, document.createTextNode(' '));
+  }
+}
+$('ricerca').addEventListener('input', () => aggiornaArchivio().catch(e => msg(e.message)));
+$('esporta').addEventListener('click', async () => {
+  try { const blob = new Blob([await esportaDati(db)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'app-cibo-archivio.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  catch (e) { msg(`Esportazione non riuscita: ${e.message}`); }
+});
+$('importa').addEventListener('change', async e => {
+  const file = e.target.files?.[0]; if (!file || !db) return;
+  if (!confirm('L’importazione sostituirà tutti i dati presenti. Continuare?')) { e.target.value = ''; return; }
+  try { await importaDati(db, await file.text()); await aggiornaArchivio(); msg('Archivio importato.'); }
+  catch (errore) { msg(`Importazione non riuscita: ${errore.message}`); }
+  e.target.value = '';
+});

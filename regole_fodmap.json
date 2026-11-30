@@ -1,0 +1,415 @@
+{
+ "versione": "0.2",
+ "stato": "BOZZA 0.2 (30/11/2026): fonti primarie lette per aromi, lattosio, frutta, funghi; secondo parere di altra famiglia da avere (AGENTS.md 9). Mai verdetto clinico.",
+ "nota": "Il motore cerca i termini nel testo degli ingredienti. Non misura il FODMAP: stima dagli ingredienti.",
+ "fonti": [
+  {
+   "id": "MONASH-2021",
+   "testo": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026"
+  },
+  {
+   "id": "BARREIRINHAS-2025",
+   "testo": "Barreirinhas e altri, Br J Nutr 2025;134(9):727-732 (PMID 41062445): 436 prodotti, 22,7% incerti; ingredienti ad alto FODMAP nei primi posti da considerare, soglie per porzione da Varney 2017 (citate da questo studio)."
+  },
+  {
+   "id": "MONASH-ALIMENTI",
+   "testo": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)"
+  },
+  {
+   "id": "MONASH-LATTOSIO-2018",
+   "testo": "Monash University, «What is the difference between dairy and lactose?» (Erin Dwyer, 21/11/2018), https://monashfodmap.com/blog/what-difference-between-dairy-and-lactose/, letto il 30/11/2026"
+  },
+  {
+   "id": "CUOMO-2014",
+   "testo": "Cuomo e altri, «Irritable bowel syndrome and food interaction», World J Gastroenterol 2014;20(27):8837-8845, PMC4112903 (tabella delle fonti di FODMAP), letto il 30/11/2026"
+  }
+ ],
+ "regole": [
+  {
+   "id": "R01",
+   "gruppo": "fruttani",
+   "livello": "rosso",
+   "termini": [
+    "aglio",
+    "garlic",
+    "cipolla",
+    "cipolle",
+    "onion",
+    "onions",
+    "polvere di aglio",
+    "polvere di cipolla",
+    "garlic powder",
+    "onion powder",
+    "estratto di aglio",
+    "estratto di cipolla",
+    "aglio disidratato",
+    "cipolla disidratata"
+   ],
+   "note": "Aglio e cipolla, anche in polvere: eccezione alla regola dell'ordine, anche piccole quantità pesano.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true
+  },
+  {
+   "id": "R02",
+   "gruppo": "fruttani",
+   "livello": "rosso",
+   "termini": [
+    "inulina",
+    "inulin",
+    "fruttooligosaccaridi",
+    "fructooligosaccharides",
+    "fructo-oligosaccharides",
+    "oligofruttosio",
+    "oligofructose",
+    "fos",
+    "radice di cicoria",
+    "chicory root",
+    "fibra di cicoria",
+    "chicory root fibre",
+    "topinambur",
+    "carciofo di gerusalemme",
+    "jerusalem artichoke"
+   ],
+   "note": "Fibre prebiotiche purificate: anche piccole quantità pesano.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true
+  },
+  {
+   "id": "R03",
+   "gruppo": "gos",
+   "livello": "rosso",
+   "termini": [
+    "galattooligosaccaridi",
+    "galactooligosaccharides",
+    "gos"
+   ],
+   "note": "GOS purificati: anche piccole quantità pesano.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true
+  },
+  {
+   "id": "R04",
+   "gruppo": "fruttani",
+   "livello": "arancione",
+   "termini": [
+    "frumento",
+    "grano",
+    "farina di frumento",
+    "farina di grano",
+    "wheat",
+    "wheat flour",
+    "orzo",
+    "barley",
+    "segale",
+    "rye",
+    "semola",
+    "farina di segale",
+    "farina d'orzo",
+    "malto d'orzo"
+   ],
+   "note": "Cereali con fruttani: dipende da quantità e porzione, non si può stimare dagli ingredienti.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true
+  },
+  {
+   "id": "R05",
+   "gruppo": "gos",
+   "livello": "arancione",
+   "termini": [
+    "farina di ceci",
+    "chickpea flour",
+    "farina di soia",
+    "soy flour",
+    "farina di lupini",
+    "lupin flour",
+    "lupino",
+    "lupini",
+    "soia",
+    "legumi",
+    "lenticchie",
+    "fagioli",
+    "ceci",
+    "piselli"
+   ],
+   "note": "Legumi e farine di legumi (GOS): dipende dalla porzione. Farine di soia e lupino citate da Monash per prodotti senza glutine; 'legumi' generici non nominati da Monash in quella pagina.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": false
+  },
+  {
+   "id": "R06",
+   "gruppo": "fruttani",
+   "livello": "arancione",
+   "termini": [
+    "verdure disidratate",
+    "vegetable powder",
+    "dehydrated vegetables",
+    "polvere di verdura",
+    "verdura in polvere",
+    "verdure in polvere",
+    "vegetable powders",
+    "brodo vegetale in polvere"
+   ],
+   "note": "Polveri di verdura: spesso contengono aglio o cipolla (Monash).",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true
+  },
+  {
+   "id": "R07",
+   "gruppo": "fruttani",
+   "livello": "arancione",
+   "termini": [
+    "aroma",
+    "aromi",
+    "aroma naturale",
+    "aromi naturali",
+    "natural flavor",
+    "natural flavour",
+    "flavors",
+    "flavour",
+    "flavouring"
+   ],
+   "note": "RESTA ARANCIONE, non decidibile dalle fonti: Monash (03/09/2021) cita solo l'avviso USDA (Stati Uniti) per carne e pollame («flavor» può includere polvere o succo di aglio e cipolla). Nessuna fonte letta dice cosa significa «aroma» in un prodotto italiano o europeo. Perciò non diventa né verde né rosso.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true
+  },
+  {
+   "id": "R08",
+   "gruppo": "fruttosio",
+   "livello": "rosso",
+   "termini": [
+    "miele",
+    "honey",
+    "sciroppo di glucosio-fruttosio",
+    "glucose-fructose syrup",
+    "sciroppo di glucosio e fruttosio",
+    "sciroppo di fruttosio",
+    "fructose syrup",
+    "high fructose corn syrup",
+    "hfcs",
+    "sciroppo di mais ad alto contenuto di fruttosio",
+    "isoglucosio",
+    "succo di pera",
+    "pear juice",
+    "succo di mela",
+    "apple juice",
+    "succo concentrato di mela",
+    "succo concentrato di pera",
+    "concentrato di mela",
+    "concentrato di pera",
+    "succo di frutta concentrato",
+    "fruit juice concentrate",
+    "fruttosio",
+    "fructose"
+   ],
+   "note": "Fonti di fruttosio in eccesso (Monash). Nota: uno sciroppo glucosio-fruttosio con più glucosio che fruttosio può essere diverso; la regola resta prudente.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true
+  },
+  {
+   "id": "R09",
+   "gruppo": "polioli",
+   "livello": "rosso",
+   "termini": [
+    "sorbitolo",
+    "sorbitol",
+    "mannitolo",
+    "mannitol",
+    "maltitolo",
+    "maltitol",
+    "xilitolo",
+    "xylitol",
+    "isomalto",
+    "isomalt",
+    "lattitolo",
+    "lactitol",
+    "e420",
+    "e421",
+    "e965",
+    "e953",
+    "e967",
+    "e966",
+    "e968",
+    "eritritolo",
+    "erythritol",
+    "polioli",
+    "sciroppo di maltitolo"
+   ],
+   "note": "Polioli (Monash). Eritritolo è E968: Monash lo cita con il numero 96…, il valore completo nell'estratto era troncato: tenuto prudente, da verificare.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true
+  },
+  {
+   "id": "R10",
+   "gruppo": "lattosio",
+   "livello": "arancione",
+   "termini": [
+    "latte",
+    "milk",
+    "yogurt",
+    "yoghurt",
+    "panna",
+    "cream",
+    "gelato",
+    "ice cream",
+    "latte in polvere",
+    "milk powder",
+    "latte scremato in polvere",
+    "solidi del latte",
+    "milk solids",
+    "lattosio",
+    "lactose"
+   ],
+   "note": "Lattosio: Monash (03/09/2021) elenca milk, yoghurt, cream, ice cream, milk powders, milk solids; conta solo per chi è intollerante al lattosio (Lorenzo tiene la regola). Rosso se fra i primi 3 ingredienti, altrimenti arancione. Non vale se l'etichetta dice «senza lattosio»/«delattosato».",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "2021-09-03",
+   "fonte_diretta": true,
+   "rosso_se_primi": 3,
+   "esclusioni": [
+    "senza lattosio",
+    "delattosato",
+    "delattosata",
+    "lattosio assente",
+    "lactose free",
+    "lactose-free",
+    "latte di soia",
+    "latte di mandorla",
+    "latte di riso",
+    "latte di avena",
+    "latte di cocco",
+    "bevanda di soia",
+    "bevanda di riso",
+    "bevanda di avena",
+    "bevanda di mandorla"
+   ]
+  },
+  {
+   "id": "R10b",
+   "gruppo": "lattosio",
+   "livello": "arancione",
+   "termini": [
+    "ricotta",
+    "mascarpone",
+    "formaggio fresco",
+    "formaggi freschi",
+    "formaggio spalmabile",
+    "stracchino",
+    "crescenza",
+    "soft cheese",
+    "cream cheese"
+   ],
+   "note": "DEDOTTO, non scritto per nome: Monash (pagina alimenti, senza data) dice che i formaggi molli (soft cheeses) sono alti in lattosio. Ricotta, mascarpone e simili non sono nominati uno a uno. Resta arancione perché il contenuto di lattosio varia per prodotto e porzione.",
+   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)",
+   "data_fonte": "",
+   "fonte_diretta": false,
+   "esclusioni": [
+    "senza lattosio",
+    "delattosato",
+    "delattosata",
+    "lactose free",
+    "lactose-free"
+   ]
+  },
+  {
+   "id": "R10c",
+   "gruppo": "lattosio",
+   "livello": "arancione",
+   "termini": [
+    "siero di latte",
+    "siero di latte in polvere",
+    "whey",
+    "whey powder"
+   ],
+   "note": "NON DECIDIBILE: il siero di latte non è nominato da Monash nelle pagine lette. Resta arancione; si passa a verde o rosso solo con una fonte.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "data_fonte": "",
+   "fonte_diretta": false,
+   "esclusioni": [
+    "senza lattosio",
+    "delattosato",
+    "lactose free"
+   ]
+  },
+  {
+   "id": "R11",
+   "gruppo": "fruttosio-polioli",
+   "livello": "arancione",
+   "termini": [
+    "mela",
+    "mele",
+    "pera",
+    "pere",
+    "mango",
+    "anguria",
+    "cocomero",
+    "fico",
+    "fichi",
+    "prugna",
+    "prugne",
+    "pesca",
+    "pesche",
+    "nettarina",
+    "nettarine",
+    "ciliegia",
+    "ciliegie",
+    "frutta disidratata",
+    "frutta essiccata",
+    "dried fruit"
+   ],
+   "note": "Frutta alta in fruttosio in eccesso e/o sorbitolo (Monash, pagina alimenti: mele, pere, mango, ciliegie, fichi, anguria, frutta secca disidratata; sorbitolo anche in pesche, prugne, nettarine). Rosso se fra i primi 3 ingredienti, altrimenti arancione (quantità non nota). Succhi e concentrati di mela e pera restano in R08 (rosso). (data = giorno di lettura: la pagina non ha data di pubblicazione)",
+   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)",
+   "data_fonte": "2026-11-30",
+   "fonte_diretta": true,
+   "rosso_se_primi": 3
+  },
+  {
+   "id": "R11b",
+   "gruppo": "fruttosio-polioli",
+   "livello": "arancione",
+   "termini": [
+    "albicocca",
+    "albicocche",
+    "cachi",
+    "apricot",
+    "persimmon"
+   ],
+   "note": "Fonte secondaria letta: Cuomo e altri 2014 (tabella): albicocche tra i frutti con polioli, cachi tra quelli con fruttani/GOS. Non sono nelle pagine Monash lette. Resta arancione (quantità non nota, fonte indiretta).",
+   "fonte": "Cuomo e altri, «Irritable bowel syndrome and food interaction», World J Gastroenterol 2014;20(27):8837-8845, PMC4112903 (tabella delle fonti di FODMAP), letto il 30/11/2026",
+   "data_fonte": "2014-07-21",
+   "fonte_diretta": false
+  },
+  {
+   "id": "R12",
+   "gruppo": "polioli",
+   "livello": "arancione",
+   "termini": [
+    "funghi",
+    "fungo",
+    "champignon",
+    "porcini",
+    "mushroom",
+    "mushrooms",
+    "chiodini",
+    "finferli",
+    "shiitake"
+   ],
+   "note": "Funghi: Monash (pagina alimenti) dice che i funghi sono ricchi di mannitolo e li mette fra le verdure alte. Rosso se fra i primi 3 ingredienti, altrimenti arancione. Possibili eccezioni per specie o porzione (per esempio funghi ostrica) vengono da siti non primari e non sono usate: l'app Monash non è stata consultata. (data = giorno di lettura: la pagina non ha data di pubblicazione)",
+   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)",
+   "data_fonte": "2026-11-30",
+   "fonte_diretta": true,
+   "rosso_se_primi": 3
+  }
+ ],
+ "posizione": {
+  "nota": "Monash (03/09/2021): conta soprattutto se un ingrediente tipicamente alto è fra i primi della lista (peso decrescente); in fondo alla lista può essere sicuro. Soglia «primi 3» = scelta dell'app, non scritta da Monash: da confermare.",
+  "primi_ingredienti": 3
+ }
+}

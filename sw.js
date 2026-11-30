@@ -1,0 +1,19 @@
+const CACHE = 'app-cibo-static-v2';
+const FILE = ['./', './index.html', './style.css', './app.js', './motore.js', './archivio.js',
+  './archivio_dati.js', './ocr.js', './regole_fodmap.json', './manifest.webmanifest', './icon.svg'];
+self.addEventListener('install', evento => {
+  evento.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', evento => {
+  evento.waitUntil(caches.keys().then(nomi => Promise.all(nomi.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', evento => {
+  const url = new URL(evento.request.url);
+  if (evento.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  const vendor = url.href.startsWith(new URL('./vendor/', self.registration.scope).href);
+  if (!vendor && !FILE.some(f => new URL(f, self.registration.scope).href === url.href)) return;
+  evento.respondWith(caches.match(evento.request).then(cached => cached || fetch(evento.request).then(r => {
+    if (vendor && r.ok) { const copia = r.clone(); caches.open(CACHE).then(c => c.put(evento.request, copia)); }
+    return r;
+  })));
+});

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#245b50"><link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><title>App cibo</title></head>
+<body><main>
+  <header><h1>App cibo</h1><p>Consulta gli ingredienti e conserva le tue osservazioni sul telefono.</p><p>Stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Monash sconsiglia i lettori di codici a barre perché ignorano porzione e lavorazione: usa i colori come promemoria, non come verdetto.</p></header>
+  <section aria-labelledby="tit-cerca"><h2 id="tit-cerca">Cerca un prodotto</h2>
+    <form id="codice-form"><label for="codice">Codice a barre</label><div class="riga"><input id="codice" inputmode="numeric" autocomplete="off" required><button>Cerca</button><button type="button" id="scansiona">Scansiona</button></div></form>
+    <video id="video" autoplay playsinline hidden></video><p id="messaggio" role="status"></p>
+  </section>
+  <section id="scheda" hidden aria-live="polite"></section>
+  <section id="foto-sezione" hidden aria-labelledby="tit-foto"><h2 id="tit-foto">Etichetta del prodotto</h2><p>Prodotto non trovato. Fotografa l'etichetta e controlla il testo prima di salvare.</p>
+    <label for="foto">Foto etichetta</label><input id="foto" type="file" accept="image/*" capture="environment">
+    <div class="affiancati"><img id="anteprima" alt="Foto dell'etichetta" hidden><div><label for="testo-etichetta">Ingredienti trascritti</label><textarea id="testo-etichetta" rows="8"></textarea><p id="ocr-avviso">Se il riconoscimento locale non è disponibile, trascrivi gli ingredienti a mano.</p></div></div>
+    <label for="nome-manuale">Nome prodotto</label><input id="nome-manuale"><button id="conferma-foto" type="button">Conferma e salva</button>
+  </section>
+  <section id="osservazioni-sezione" hidden><h2>Osservazione personale</h2><form id="osservazione-form">
+    <label for="data">Data</label><input id="data" type="date" required>
+    <label for="quantita">Quantità</label><input id="quantita" required placeholder="es. 30 g">
+    <label for="sintomi">Sintomi</label><textarea id="sintomi" rows="3" required></textarea>
+    <label for="livello">Livello</label><select id="livello"><option>una volta</option><option>più volte</option><option>indicazione del dietista</option></select>
+    <button>Salva osservazione</button></form></section>
+  <section aria-labelledby="tit-archivio"><h2 id="tit-archivio">Archivio</h2><label for="ricerca">Cerca per nome</label><input id="ricerca" type="search"><div id="risultati"></div>
+    <div class="riga"><button id="esporta" type="button">Esporta</button><label class="bottone" for="importa">Importa</label><input id="importa" type="file" accept="application/json,.json"></div>
+    <p>Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></section>
+</main><script type="module" src="./app.js"></script></body></html>

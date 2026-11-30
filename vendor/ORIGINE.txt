@@ -1,0 +1,4 @@
+Origine dei file (scaricati il 30/11/2026, solo da fonti ufficiali):
+- tesseract.js 7.0.0 (tesseract.min.js, worker.min.js): pacchetto npm, sha512 exPBkd+z+wM1BuMkx/Bjv43OeLBxhL5kKWsz/9JY+DXcXdiBjiAch0V49QR3oAJqCaL5qURE0vx9Eo+G5YE7mA== (uguale a quello del registro npm; repository github.com/naptha/tesseract.js; licenza Apache-2.0)
+- tesseract.js-core 7.0.0 (tesseract-core*): pacchetto npm, sha512 WnNH518NzmbSq9zgTPeoF8c+xmilS8rFIl1YKbk/ptuuc7p6cLNELNuPAzcmsYw450ca6bLa8j3t0VAtq435Vw== (uguale al registro; Apache-2.0)
+- ita.traineddata: https://github.com/tesseract-ocr/tessdata_fast/raw/main/ita.traineddata, sha256 b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827 (progetto ufficiale tesseract-ocr; nessun hash pubblicato da confrontare)
