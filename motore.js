@@ -22,8 +22,14 @@ export function analizzaIngredienti(testo, regole, opzioni = {}) {
   const frase = ` ${pulito} `;
   const elenco = separaIngredienti(testo).map(x => ` ${x} `);
   for (const regola of regole ?? []) {
-    if (unisci(regola, 'esclusioni').map(prepara).some(e => e.n && contiene(frase, e))) continue;
+    // Le esclusioni (senza lattosio, latte vegetale) valgono solo per la voce dell'elenco in cui compaiono (parere ChatGPT, scelta Sala 9da4 30/11/2026).
+    const esclusioni = unisci(regola, 'esclusioni').map(prepara).filter(e => e.n);
     let fraseRegola = frase;
+    if (esclusioni.length) {
+      const voci = String(testo ?? '').replace(/^\s*(ingredienti|ingredients)\s*:/i, '').split(/[,;]/).map(normalizza).filter(Boolean);
+      const restanti = voci.filter(v => !esclusioni.some(e => contiene(` ${v} `, e)));
+      if (restanti.length < voci.length) fraseRegola = ` ${restanti.join(' ')} `;
+    }
     for (const neutra of unisci(regola, 'frasi_neutre').map(prepara)) {
       if (!neutra.n) continue;
       fraseRegola = neutra.dentro ? fraseRegola.split(neutra.n).join(' ') : fraseRegola.split(` ${neutra.n} `).join('  ');
