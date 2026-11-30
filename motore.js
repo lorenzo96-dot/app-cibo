@@ -73,6 +73,7 @@ export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
 }
 
 function avvisoLingua(analisi, nonCoperta, lingua) {
-  if (!nonCoperta || analisi.stato === 'rosso') return analisi;
-  return { ...analisi, stato: 'arancione', messaggio: `Ingredienti in lingua «${lingua}»: l’app controlla italiano, inglese, francese, spagnolo e tedesco, quindi il risultato non è affidabile. Fotografa l’etichetta italiana o controlla a mano.` };
+  if (!nonCoperta) return analisi;
+  if (analisi.stato === 'rosso') return { ...analisi, lingua_non_coperta: true };
+  return { ...analisi, lingua_non_coperta: true, stato: 'arancione', messaggio: `Ingredienti in lingua «${lingua}»: l’app controlla italiano, inglese, francese, spagnolo e tedesco, quindi il risultato non è affidabile. Fotografa l’etichetta italiana o controlla a mano.` };
 }

@@ -1,11 +1,35 @@
 import { costruisciScheda, analizzaIngredienti } from './motore.js';
 import { apriArchivio, salvaProdotto, salvaOsservazione, cercaProdotti, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { leggiTestoFoto } from './ocr.js';
+import { GRUPPI, STATI, FASI, normalizzaProfilo, applicaProfilo, coloreNutriscore } from './profilo.js';
 
 const $ = id => document.getElementById(id);
 const msg = testo => { $('messaggio').textContent = testo; };
 const escape = testo => String(testo ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 let db, regole, corrente = null, stream = null, fotoUrl = null;
+const CHIAVE_PROFILO = 'app-cibo-profilo';
+let profilo = normalizzaProfilo((() => { try { return JSON.parse(localStorage.getItem(CHIAVE_PROFILO)); } catch { return null; } })());
+const NOME_GRUPPO = { fruttosio: 'Fruttosio (miele, mela, pera, mango)', mannitolo: 'Mannitolo (funghi, alcuni dolcificanti)', sorbitolo: 'Sorbitolo (frutta a nocciolo, dolcificanti)', lattosio: 'Lattosio (latte, yogurt, formaggi freschi)', fruttani: 'Fruttani (aglio, cipolla, grano, inulina)', gos: 'GOS (legumi, soia)' };
+const NOME_STATO = { non_verificato: 'non verificato', da_evitare: 'da evitare', tollerato_poco: 'tollerato poco', tollerato: 'tollerato' };
+const NOME_FASE = { eliminazione: 'eliminazione', reintroduzione: 'reintroduzione', personalizzazione: 'personalizzazione' };
+function disegnaProfilo() {
+  const box = $('profilo-campi'); if (!box) return;
+  box.replaceChildren();
+  const riga = (id, etichetta, valori, nomi, attuale, quandoCambia) => {
+    const l = document.createElement('label'); l.htmlFor = id; l.textContent = etichetta;
+    const sel = document.createElement('select'); sel.id = id;
+    for (const v of valori) { const o = document.createElement('option'); o.value = v; o.textContent = nomi[v]; if (v === attuale) o.selected = true; sel.append(o); }
+    sel.addEventListener('change', () => quandoCambia(sel.value)); box.append(l, sel);
+  };
+  riga('profilo-fase', 'Fase della dieta', FASI, NOME_FASE, profilo.fase, v => salvaProfilo({ ...profilo, fase: v }));
+  for (const g of GRUPPI) riga(`profilo-${g}`, NOME_GRUPPO[g], STATI, NOME_STATO, profilo.gruppi[g], v => salvaProfilo({ ...profilo, gruppi: { ...profilo.gruppi, [g]: v } }));
+}
+function salvaProfilo(nuovo) {
+  profilo = normalizzaProfilo(nuovo);
+  try { localStorage.setItem(CHIAVE_PROFILO, JSON.stringify(profilo)); } catch { msg('Profilo non salvato: la memoria del telefono non è disponibile.'); }
+  if (corrente?.fodmap) mostraScheda(corrente);
+}
+disegnaProfilo();
 
 try {
   const [risposta, archivio] = await Promise.all([fetch('./regole_fodmap.json'), apriArchivio()]);
@@ -22,9 +46,10 @@ function mostraScheda(s) {
   $('foto-sezione').hidden = true;
   $('scheda').hidden = false;
   $('osservazioni-sezione').hidden = false;
-  const f = s.fodmap;
-  const motivi = f.motivi.length ? `<ul>${f.motivi.map(m => `<li><strong>${escape(m.termine)}</strong> (${escape(m.gruppo)}, ${escape(m.livello)})<br><span class="piccolo">Fonte: ${escape(m.fonte)}</span></li>`).join('')}</ul>` : '';
-  $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2><div class="indicatore ${escape(f.stato)}"><strong>FODMAP: ${escape(f.stato)}</strong><p>${escape(f.messaggio)}</p>${motivi}<p class="piccolo">Stima dagli ingredienti, non misura di laboratorio. Conta anche la porzione.</p></div><p class="scheda-riga"><strong>Nutri-Score:</strong> ${escape(s.nutriscore)}</p><p class="scheda-riga"><strong>NOVA:</strong> ${escape(s.nova)}</p><p class="scheda-riga"><strong>Additivi:</strong> ${escape(s.additivi.elenco.join(', ') || 'nessuno dichiarato')}</p><p class="scheda-riga"><strong>Allergeni:</strong> ${escape(s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', '))}</p><details><summary>Ingredienti</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p></details>`;
+  const f = applicaProfilo(s.fodmap, profilo);
+  const nutri = coloreNutriscore(s.nutriscore);
+  const motivi = f.motivi.length ? `<ul>${f.motivi.map(m => `<li><strong>${escape(m.termine)}</strong> (${escape(m.gruppo)}, ${escape(m.colore ?? m.livello)})<br><span class="piccolo">Fonte: ${escape(m.fonte)}</span></li>`).join('')}</ul>` : '';
+  $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2><div class="indicatore ${escape(f.stato)}"><strong>FODMAP: ${escape(f.stato)}</strong><p>${escape(f.messaggio)}</p>${motivi}<p class="piccolo">Stima dagli ingredienti, non misura di laboratorio. Conta anche la porzione.</p></div><div class="nutri" aria-label="Nutri-Score ${escape(nutri.lettera)}"><span class="nutri-lettera" style="background:${nutri.colore}">${escape(nutri.lettera)}</span><span><strong>Nutri-Score</strong><br><span class="piccolo">${nutri.lettera === '?' ? 'non determinabile dai dati disponibili' : 'da A (migliore) a E'}</span></span></div><p class="scheda-riga"><strong>NOVA:</strong> ${escape(s.nova)}</p><p class="scheda-riga"><strong>Additivi:</strong> ${escape(s.additivi.elenco.join(', ') || 'nessuno dichiarato')}</p><p class="scheda-riga"><strong>Allergeni:</strong> ${escape(s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', '))}</p><details><summary>Ingredienti</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p></details>`;
   if (s.foto?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = s.foto; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
   if (!String(s.ingredienti ?? '').trim()) {
     const box = document.createElement('div'); box.className = 'indicatore arancione'; box.id = 'ingredienti-mancanti';
