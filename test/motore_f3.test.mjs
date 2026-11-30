@@ -23,8 +23,9 @@ test('G3 il motivo di ogni regola con frasi neutre è scritto', () => {
 // G4 (aggiunto prima della correzione, stesso giorno): ingredienti in lingua non coperta = mai grigio.
 import { costruisciScheda } from '../motore.js';
 const off = p => ({ status: 1, product: { code: '1', product_name: 'x', ...p } });
-test('G4 ingredienti solo in francese: arancione con avviso sulla lingua, non grigio', () => {
-  const s = costruisciScheda(off({ ingredients_text: 'Sucre, huile de palme, LAIT écrémé en poudre, cacao', lang: 'fr' }), regole);
+// Fase 3 (30/11/2026): il francese ora è analizzato davvero (multilingua.test.mjs); l'avviso resta per le lingue non coperte, qui l'olandese.
+test('G4 ingredienti solo in olandese: arancione con avviso sulla lingua, non grigio', () => {
+  const s = costruisciScheda(off({ ingredients_text: 'Suiker, palmolie, cacao', lang: 'nl' }), regole);
   assert.equal(s.fodmap.stato, 'arancione');
   assert.ok(/lingua/i.test(s.fodmap.messaggio));
 });

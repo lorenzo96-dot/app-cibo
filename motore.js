@@ -6,6 +6,15 @@ const normalizza = valore => String(valore ?? '')
 const separaIngredienti = testo => String(testo ?? '').replace(/^\s*(ingredienti|ingredients)\s*:/i, '')
   .split(/[,;]/).map(normalizza).filter(Boolean);
 
+// Un termine che inizia con «~» vale anche dentro una parola (composti tedeschi: Weizenmehl, Zwiebelpulver).
+const prepara = termine => {
+  const grezzo = String(termine ?? '');
+  const dentro = grezzo.startsWith('~');
+  return { n: normalizza(dentro ? grezzo.slice(1) : grezzo), dentro };
+};
+const contiene = (testo, { n, dentro }) => dentro ? testo.includes(n) : testo.includes(` ${n} `);
+const unisci = (regola, campo) => [...(regola[campo] ?? []), ...(regola[`${campo}_tradotti`] ?? regola[`${campo}_tradotte`] ?? [])];
+
 export function analizzaIngredienti(testo, regole, opzioni = {}) {
   const pulito = normalizza(testo);
   if (!pulito) return { stato: 'arancione', motivi: [], messaggio: 'Ingredienti assenti: impossibile stimare i FODMAP.' };
@@ -13,21 +22,21 @@ export function analizzaIngredienti(testo, regole, opzioni = {}) {
   const frase = ` ${pulito} `;
   const elenco = separaIngredienti(testo).map(x => ` ${x} `);
   for (const regola of regole ?? []) {
-    if ((regola.esclusioni ?? []).some(e => normalizza(e) && frase.includes(` ${normalizza(e)} `))) continue;
+    if (unisci(regola, 'esclusioni').map(prepara).some(e => e.n && contiene(frase, e))) continue;
     let fraseRegola = frase;
-    for (const neutra of regola.frasi_neutre ?? []) {
-      const n = normalizza(neutra);
-      if (n) fraseRegola = fraseRegola.split(` ${n} `).join('  ');
+    for (const neutra of unisci(regola, 'frasi_neutre').map(prepara)) {
+      if (!neutra.n) continue;
+      fraseRegola = neutra.dentro ? fraseRegola.split(neutra.n).join(' ') : fraseRegola.split(` ${neutra.n} `).join('  ');
     }
-    for (const termine of regola.termini ?? []) {
-      const t = normalizza(termine);
-      if (t && fraseRegola.includes(` ${t} `)) {
+    for (const termine of unisci(regola, 'termini')) {
+      const t = prepara(termine);
+      if (t.n && contiene(fraseRegola, t)) {
         let livello = regola.livello;
         if (regola.rosso_se_primi) {
-          const posizione = elenco.findIndex(x => x.includes(` ${t} `));
+          const posizione = elenco.findIndex(x => contiene(x, t));
           livello = posizione >= 0 && posizione < regola.rosso_se_primi ? 'rosso' : 'arancione';
         }
-        motivi.push({ regola: regola.id, termine, livello, gruppo: regola.gruppo, fonte: regola.fonte });
+        motivi.push({ regola: regola.id, termine: String(termine).replace(/^~/, ''), livello, gruppo: regola.gruppo, fonte: regola.fonte });
       }
     }
   }
@@ -46,7 +55,7 @@ export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
   const p = rispostaOFF.product;
   const lingua = String(p.lang ?? '').toLowerCase();
   const ingredienti = p.ingredients_text_it || (lingua === 'en' ? p.ingredients_text_en : '') || p.ingredients_text || '';
-  const nonCoperta = !p.ingredients_text_it && String(p.ingredients_text ?? '').trim() && lingua && !['it', 'en', 'xx'].includes(lingua);
+  const nonCoperta = !p.ingredients_text_it && String(p.ingredients_text ?? '').trim() && lingua && !['it', 'en', 'fr', 'es', 'de', 'xx'].includes(lingua);
   const grade = String(p.nutriscore_grade ?? '').toUpperCase();
   const tags = Array.isArray(p.allergens_tags) ? p.allergens_tags : [];
   const additivi = Array.isArray(p.additives_tags) ? p.additives_tags : [];
@@ -65,5 +74,5 @@ export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
 
 function avvisoLingua(analisi, nonCoperta, lingua) {
   if (!nonCoperta || analisi.stato === 'rosso') return analisi;
-  return { ...analisi, stato: 'arancione', messaggio: `Ingredienti in lingua «${lingua}»: l’app controlla solo italiano e inglese, quindi il risultato non è affidabile. Fotografa l’etichetta italiana o controlla a mano.` };
+  return { ...analisi, stato: 'arancione', messaggio: `Ingredienti in lingua «${lingua}»: l’app controlla italiano, inglese, francese, spagnolo e tedesco, quindi il risultato non è affidabile. Fotografa l’etichetta italiana o controlla a mano.` };
 }
