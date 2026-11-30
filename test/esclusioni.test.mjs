@@ -35,3 +35,15 @@ test('E5 formaggi freschi e siero', () => {
 test('E6 parentesi', () => {
   assert.equal(st('yogurt (senza lattosio), zucchero'), 'grigio');
 });
+
+// Aggiunti dopo la rilettura di ChatGPT (PARERE2.md), prima del codice (30/11/2026).
+test('E9 virgole dentro parentesi non spezzano la voce', () => {
+  assert.equal(st('latte (intero, senza lattosio), zucchero'), 'grigio');
+  assert.equal(st('latte (intero), yogurt (senza lattosio, fermenti)'), 'arancione');
+});
+test('E10 «senza lattosio» spegne solo la parte che lo dichiara, non le altre dopo «e»', () => {
+  assert.equal(st('latte senza lattosio e panna'), 'arancione');
+  assert.equal(st('latte senza lattosio e zucchero'), 'grigio');
+  assert.equal(st('Milch laktosefrei und Sahne'), 'arancione');
+  assert.equal(st('lait sans lactose et crème'), 'arancione');
+});

@@ -15,6 +15,20 @@ const prepara = termine => {
 const contiene = (testo, { n, dentro }) => dentro ? testo.includes(n) : testo.includes(` ${n} `);
 const unisci = (regola, campo) => [...(regola[campo] ?? []), ...(regola[`${campo}_tradotti`] ?? regola[`${campo}_tradotte`] ?? [])];
 
+// Voci per le esclusioni: si spezza su virgole e punti e virgola fuori dalle parentesi, poi su «e», «et», «y», «und», «and»
+// (così «latte senza lattosio e panna» toglie solo la parte senza lattosio). Parere ChatGPT, PARERE2.md.
+function vociPerEsclusione(testo) {
+  const pulito = String(testo ?? '').replace(/^\s*(ingredienti|ingredients)\s*:/i, '');
+  const voci = []; let profondita = 0, corrente = '';
+  for (const c of pulito) {
+    if (c === '(' || c === '[') profondita++;
+    else if ((c === ')' || c === ']') && profondita > 0) profondita--;
+    if ((c === ',' || c === ';') && profondita === 0) { voci.push(corrente); corrente = ''; } else corrente += c;
+  }
+  voci.push(corrente);
+  return voci.flatMap(v => normalizza(v).split(/ (?:e|ed|et|y|und|and) /)).filter(Boolean);
+}
+
 export function analizzaIngredienti(testo, regole, opzioni = {}) {
   const pulito = normalizza(testo);
   if (!pulito) return { stato: 'arancione', motivi: [], messaggio: 'Ingredienti assenti: impossibile stimare i FODMAP.' };
@@ -26,7 +40,7 @@ export function analizzaIngredienti(testo, regole, opzioni = {}) {
     const esclusioni = unisci(regola, 'esclusioni').map(prepara).filter(e => e.n);
     let fraseRegola = frase;
     if (esclusioni.length) {
-      const voci = String(testo ?? '').replace(/^\s*(ingredienti|ingredients)\s*:/i, '').split(/[,;]/).map(normalizza).filter(Boolean);
+      const voci = vociPerEsclusione(testo);
       const restanti = voci.filter(v => !esclusioni.some(e => contiene(` ${v} `, e)));
       if (restanti.length < voci.length) fraseRegola = ` ${restanti.join(' ')} `;
     }

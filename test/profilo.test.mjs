@@ -112,3 +112,13 @@ test('P11 anguria, cachi, pesca e legumi toccano anche i fruttani', () => {
   assert.equal(col('anguria, acqua', prof({ ...tuttiMaFruttani, fruttani: 'tollerato' })), 'verde');
   assert.equal(col('mela, acqua', prof({ fruttosio: 'tollerato', sorbitolo: 'tollerato' })), 'verde');
 });
+
+// Aggiunti dopo la rilettura di ChatGPT (PARERE2.md), prima del codice.
+test('P12 codici E dei polioli e mannitolo dell\'anguria', () => {
+  assert.equal(col('acqua, E420', prof({ sorbitolo: 'tollerato', mannitolo: 'da_evitare' })), 'verde');
+  assert.equal(col('acqua, E421', prof({ sorbitolo: 'tollerato', mannitolo: 'da_evitare' })), 'rosso');
+  assert.equal(col('acqua, E965', prof({ sorbitolo: 'tollerato', mannitolo: 'tollerato' })), 'rosso');
+  const quasiTutti = { fruttosio: 'tollerato', sorbitolo: 'tollerato', fruttani: 'tollerato' };
+  assert.equal(col('anguria, acqua', prof(quasiTutti)), 'arancione');
+  assert.equal(col('anguria, acqua', prof({ ...quasiTutti, mannitolo: 'tollerato' })), 'verde');
+});

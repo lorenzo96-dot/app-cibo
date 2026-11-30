@@ -12,16 +12,21 @@ const GRUPPI_REGOLA = {
 };
 // Parere di ChatGPT (PARERE.md, parte 2): anguria, cachi e pesca hanno anche fruttani; i legumi (R05, sopra) anche.
 const FRUTTA_CON_FRUTTANI = /(anguria|cocomero|pasteque|sandia|wassermelone|watermelon|cachi|kaki|persimmon|pesca|pesche|peach|melocoton|durazno|pfirsich|nettarin|nectarin|nektarin)/;
+// Anguria: anche mannitolo (parere ChatGPT, PARERE2.md).
+const FRUTTA_CON_MANNITOLO = /(anguria|cocomero|pasteque|sandia|wassermelone|watermelon)/;
 const semplice = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const gruppiMotivo = m => {
   if (m.regola === 'R09') {
     const t = semplice(m.termine);
-    if (t.includes('mannit') || t.includes('manit')) return ['mannitolo'];
-    if (t.includes('sorbit')) return ['sorbitolo'];
+    if (t.includes('mannit') || t.includes('manit') || t === 'e421') return ['mannitolo'];
+    if (t.includes('sorbit') || t === 'e420') return ['sorbitolo'];
     return []; // maltitolo, xilitolo, isomalto, eritritolo, polioli generici: nessun gruppo del profilo li copre, mai verdi
   }
   const base = GRUPPI_REGOLA[m.regola] ?? [];
-  return (m.regola === 'R11' || m.regola === 'R11b') && FRUTTA_CON_FRUTTANI.test(semplice(m.termine)) ? [...base, 'fruttani'] : base;
+  if (m.regola !== 'R11' && m.regola !== 'R11b') return base;
+  const t = semplice(m.termine);
+  const extra = [...(FRUTTA_CON_FRUTTANI.test(t) ? ['fruttani'] : []), ...(FRUTTA_CON_MANNITOLO.test(t) ? ['mannitolo'] : [])];
+  return [...base, ...extra];
 };
 
 export function normalizzaProfilo(x) {
