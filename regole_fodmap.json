@@ -1,6 +1,6 @@
 {
- "versione": "0.2",
- "stato": "BOZZA 0.2 (30/11/2026): fonti primarie lette per aromi, lattosio, frutta, funghi; secondo parere di altra famiglia da avere (AGENTS.md 9). Mai verdetto clinico.",
+ "versione": "0.3",
+ "stato": "BOZZA 0.3 (30/11/2026): frutta, funghi e lattosio sempre arancioni per scelta di Lorenzo (Per te 16 = B); parere ChatGPT in PARERE.md. Mai verdetto clinico.",
  "nota": "Il motore cerca i termini nel testo degli ingredienti. Non misura il FODMAP: stima dagli ingredienti.",
  "fonti": [
   {
@@ -268,11 +268,10 @@
     "lattosio",
     "lactose"
    ],
-   "note": "Lattosio: Monash (03/09/2021) elenca milk, yoghurt, cream, ice cream, milk powders, milk solids; conta solo per chi è intollerante al lattosio (Lorenzo tiene la regola). Rosso se fra i primi 3 ingredienti, altrimenti arancione. Non vale se l'etichetta dice «senza lattosio»/«delattosato».",
+   "note": "Lattosio: Monash (03/09/2021) elenca milk, yoghurt, cream, ice cream, milk powders, milk solids; conta solo per chi è intollerante al lattosio (Lorenzo tiene la regola). Sempre arancione (scelta di Lorenzo 30/11: la quantità non si conosce dall'elenco). Non vale se l'etichetta dice «senza lattosio»/«delattosato».",
    "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
    "data_fonte": "2021-09-03",
    "fonte_diretta": true,
-   "rosso_se_primi": 3,
    "esclusioni": [
     "senza lattosio",
     "delattosato",
@@ -364,11 +363,10 @@
     "frutta essiccata",
     "dried fruit"
    ],
-   "note": "Frutta alta in fruttosio in eccesso e/o sorbitolo (Monash, pagina alimenti: mele, pere, mango, ciliegie, fichi, anguria, frutta secca disidratata; sorbitolo anche in pesche, prugne, nettarine). Rosso se fra i primi 3 ingredienti, altrimenti arancione (quantità non nota). Succhi e concentrati di mela e pera restano in R08 (rosso). (data = giorno di lettura: la pagina non ha data di pubblicazione)",
+   "note": "Frutta alta in fruttosio in eccesso e/o sorbitolo (Monash, pagina alimenti: mele, pere, mango, ciliegie, fichi, anguria, frutta secca disidratata; sorbitolo anche in pesche, prugne, nettarine). Sempre arancione (scelta di Lorenzo 30/11: la quantità non si conosce dall'elenco). Succhi e concentrati di mela e pera restano in R08 (rosso). (data = giorno di lettura: la pagina non ha data di pubblicazione)",
    "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)",
    "data_fonte": "2026-11-30",
-   "fonte_diretta": true,
-   "rosso_se_primi": 3
+   "fonte_diretta": true
   },
   {
    "id": "R11b",
@@ -401,15 +399,10 @@
     "finferli",
     "shiitake"
    ],
-   "note": "Funghi: Monash (pagina alimenti) dice che i funghi sono ricchi di mannitolo e li mette fra le verdure alte. Rosso se fra i primi 3 ingredienti, altrimenti arancione. Possibili eccezioni per specie o porzione (per esempio funghi ostrica) vengono da siti non primari e non sono usate: l'app Monash non è stata consultata. (data = giorno di lettura: la pagina non ha data di pubblicazione)",
+   "note": "Funghi: Monash (pagina alimenti) dice che i funghi sono ricchi di mannitolo e li mette fra le verdure alte. Sempre arancione (scelta di Lorenzo 30/11: la quantità non si conosce dall'elenco). Possibili eccezioni per specie o porzione (per esempio funghi ostrica) vengono da siti non primari e non sono usate: l'app Monash non è stata consultata. (data = giorno di lettura: la pagina non ha data di pubblicazione)",
    "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)",
    "data_fonte": "2026-11-30",
-   "fonte_diretta": true,
-   "rosso_se_primi": 3
+   "fonte_diretta": true
   }
- ],
- "posizione": {
-  "nota": "Monash (03/09/2021): conta soprattutto se un ingrediente tipicamente alto è fra i primi della lista (peso decrescente); in fondo alla lista può essere sicuro. Soglia «primi 3» = scelta dell'app, non scritta da Monash: da confermare.",
-  "primi_ingredienti": 3
- }
+ ]
 }

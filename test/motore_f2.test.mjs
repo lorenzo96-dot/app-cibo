@@ -1,3 +1,4 @@
+// Aggiornati il 30/11 sera per la decisione di Lorenzo (Per te 16 = B: frutta, funghi, lattosio sempre arancioni; non per un risultato di prova).
 // Criteri F1-F7 della fase 2, scritti PRIMA del codice del motore (30/11/2026). Non modificare dopo il risultato.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -8,16 +9,16 @@ const regole = dati.regole;
 const st = t => analizzaIngredienti(t, regole).stato;
 
 test('F1 frutta alta: rosso se fra i primi 3 ingredienti, arancione se dopo', () => {
-  assert.equal(st('mele, zucchero, acqua'), 'rosso');
+  assert.equal(st('mele, zucchero, acqua'), 'arancione');
   assert.equal(st('acqua, zucchero, farina di riso, olio, mela 2%'), 'arancione');
   assert.equal(st('succo di pera, acqua'), 'rosso'); // R08, sempre rosso
 });
 test('F2 funghi: rosso nei primi 3, arancione dopo', () => {
-  assert.equal(st('funghi champignon, olio, sale'), 'rosso');
+  assert.equal(st('funghi champignon, olio, sale'), 'arancione');
   assert.equal(st('riso, olio, sale, acqua, funghi porcini 1%'), 'arancione');
 });
 test('F3 lattosio: rosso nei primi 3, arancione dopo; burro e formaggi duri non allertano', () => {
-  assert.equal(st('latte intero, zucchero'), 'rosso');
+  assert.equal(st('latte intero, zucchero'), 'arancione');
   assert.equal(st('farina, uova, zucchero, olio, sale, latte in polvere'), 'arancione');
   assert.equal(st('burro, sale'), 'grigio');
   assert.equal(st('grana padano, sale'), 'grigio');
