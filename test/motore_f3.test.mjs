@@ -19,3 +19,20 @@ test('G2 la soia vera resta segnalata anche con la lecitina presente', () => {
 test('G3 il motivo di ogni regola con frasi neutre è scritto', () => {
   for (const r of regole.filter(r => r.frasi_neutre)) assert.ok(/Monash/.test(r.note) && r.note.length > 60, r.id);
 });
+
+// G4 (aggiunto prima della correzione, stesso giorno): ingredienti in lingua non coperta = mai grigio.
+import { costruisciScheda } from '../motore.js';
+const off = p => ({ status: 1, product: { code: '1', product_name: 'x', ...p } });
+test('G4 ingredienti solo in francese: arancione con avviso sulla lingua, non grigio', () => {
+  const s = costruisciScheda(off({ ingredients_text: 'Sucre, huile de palme, LAIT écrémé en poudre, cacao', lang: 'fr' }), regole);
+  assert.equal(s.fodmap.stato, 'arancione');
+  assert.ok(/lingua/i.test(s.fodmap.messaggio));
+});
+test('G5 italiano e inglese restano controllati normalmente', () => {
+  assert.equal(costruisciScheda(off({ ingredients_text_it: 'zucchero, cacao', lang: 'fr' }), regole).fodmap.stato, 'grigio');
+  assert.equal(costruisciScheda(off({ ingredients_text_en: 'sugar, cocoa', ingredients_text: 'sucre, cacao', lang: 'fr' }), regole).fodmap.stato, 'grigio');
+  assert.equal(costruisciScheda(off({ ingredients_text: 'latte, zucchero', lang: 'it' }), regole).fodmap.stato, 'arancione');
+});
+test('G6 la lingua non coperta non nasconde un rosso già trovato', () => {
+  assert.equal(costruisciScheda(off({ ingredients_text: 'sorbitol, eau', lang: 'fr' }), regole).fodmap.stato, 'rosso');
+});

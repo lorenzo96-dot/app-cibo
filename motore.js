@@ -44,12 +44,14 @@ export function analizzaIngredienti(testo, regole, opzioni = {}) {
 export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
   if (rispostaOFF?.status !== 1 || !rispostaOFF.product) return { trovato: false };
   const p = rispostaOFF.product;
-  const ingredienti = p.ingredients_text_it || p.ingredients_text || '';
+  const ingredienti = p.ingredients_text_it || p.ingredients_text_en || p.ingredients_text || '';
+  const lingua = String(p.lang ?? '').toLowerCase();
+  const nonCoperta = !p.ingredients_text_it && !p.ingredients_text_en && String(p.ingredients_text ?? '').trim() && lingua && !['it', 'en', 'xx'].includes(lingua);
   const grade = String(p.nutriscore_grade ?? '').toUpperCase();
   const tags = Array.isArray(p.allergens_tags) ? p.allergens_tags : [];
   const additivi = Array.isArray(p.additives_tags) ? p.additives_tags : [];
   return {
-    fodmap: analizzaIngredienti(ingredienti, regole, opzioni),
+    fodmap: avvisoLingua(analizzaIngredienti(ingredienti, regole, opzioni), nonCoperta, lingua),
     nutriscore: /^[A-E]$/.test(grade) ? grade : 'non determinabile',
     nova: /^[1-4]$/.test(String(p.nova_group ?? '')) ? Number(p.nova_group) : 'non determinabile',
     additivi: { elenco: additivi.map(x => String(x).replace(/^[a-z]{2}:/i, '').toUpperCase()).filter(x => /^E\d{3,4}[A-Z]?$/.test(x)) },
@@ -59,4 +61,9 @@ export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
     nome: String(p.product_name ?? ''),
     ingredienti
   };
+}
+
+function avvisoLingua(analisi, nonCoperta, lingua) {
+  if (!nonCoperta || analisi.stato === 'rosso') return analisi;
+  return { ...analisi, stato: 'arancione', messaggio: `Ingredienti in lingua «${lingua}»: l’app controlla solo italiano e inglese, quindi il risultato non è affidabile. Fotografa l’etichetta italiana o controlla a mano.` };
 }
