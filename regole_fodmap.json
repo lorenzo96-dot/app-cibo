@@ -178,7 +178,7 @@
     "farine de blé",
     "orge",
     "seigle",
-    "semoule",
+    "semoule de blé",
     "farine de seigle",
     "farine d'orge",
     "malt d'orge",
@@ -186,7 +186,7 @@
     "harina de trigo",
     "cebada",
     "centeno",
-    "sémola",
+    "sémola de trigo",
     "harina de centeno",
     "harina de cebada",
     "malta de cebada",
@@ -196,6 +196,12 @@
     "grieß"
    ],
    "frasi_neutre_tradotte": [
+    "blé noir",
+    "semoule de maïs",
+    "semoule de riz",
+    "trigo sarraceno",
+    "sémola de maíz",
+    "sémola de arroz",
     "~buchweizen"
    ]
   },
@@ -275,6 +281,7 @@
     "lecitinas de soja",
     "lecitina de soya",
     "lecitina soja",
+    "~kakaobohne",
     "~sojalecithin",
     "~sojalezithin",
     "~soja lecithin",
@@ -325,6 +332,8 @@
     "polvo de verduras",
     "~gemüsepulver",
     "~getrocknete gemüse",
+    "~getrocknetes gemüse",
+    "~getrocknetem gemüse",
     "gemüse getrocknet"
    ]
   },
@@ -432,6 +441,9 @@
     "~fruchtsaftkonzentrat",
     "fruktose",
     "fructose"
+   ],
+   "frasi_neutre_tradotte": [
+    "~honigmelone"
    ]
   },
   {
@@ -583,7 +595,6 @@
    ],
    "esclusioni_tradotte": [
     "sans lactose",
-    "sans lactose ajouté",
     "délactosé",
     "délactosée",
     "sin lactosa",
@@ -604,6 +615,7 @@
     "lait de soja",
     "crème de coco",
     "crème de riz",
+    "crème de tartre",
     "leche de coco",
     "leche de almendra",
     "leche de almendras",
@@ -612,6 +624,7 @@
     "leche de avellana",
     "leche de soja",
     "crema de coco",
+    "nata de coco",
     "~kokosmilch",
     "~mandelmilch",
     "~hafermilch",
@@ -768,7 +781,6 @@
     "nectarines",
     "cerise",
     "cerises",
-    "fruits secs",
     "fruits séchés",
     "manzana",
     "manzanas",
@@ -788,7 +800,6 @@
     "cerezas",
     "fruta deshidratada",
     "fruta desecada",
-    "fruta seca",
     "frutas desecadas",
     "~apfel",
     "~äpfel",
@@ -808,9 +819,14 @@
    "frasi_neutre_tradotte": [
     "pommes de terre",
     "pomme de terre",
+    "pomme de cajou",
+    "pommes de cajou",
+    "tomate de pera",
     "~erdapfel",
     "~erdäpfel",
-    "~granatapfel"
+    "~granatapfel",
+    "~mangold",
+    "~apfelpektin"
    ]
   },
   {

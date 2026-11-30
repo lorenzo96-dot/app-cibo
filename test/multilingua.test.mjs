@@ -90,3 +90,13 @@ test('C3b lecitina di soia tedesca con «aus» e «enthält» resta neutra', () 
   assert.equal(stato('Zucker, Emulgator: Lecithine (enthält Soja)', 'de'), 'grigio');
   assert.equal(stato('Zucker, Sojamehl, Lecithine (aus Soja)', 'de'), 'arancione');
 });
+
+// Aggiunti dopo il parere di ChatGPT sulle traduzioni (PARERE.md, parte 1): falsi allarmi e mancanze.
+test('C3c parere: falsi allarmi dei termini con ~ e termini brevi', () => {
+  for (const [lang, t] of [['de', 'Mangold, Wasser'], ['de', 'Kakaobohnen, Zucker'], ['de', 'Honigmelone, Wasser'], ['de', 'Apfelpektin, Zucker'],
+    ['de', 'Buchweizen, Wasser'], ['fr', 'blé noir, eau'], ['es', 'trigo sarraceno, agua'], ['es', 'nata de coco, agua'],
+    ['fr', 'noix de pomme de cajou, crème de tartre'], ['fr', 'semoule de maïs, eau'], ['es', 'sémola de maíz, agua'], ['fr', 'fruits secs, eau']])
+    assert.equal(stato(t, lang), 'grigio', t);
+  assert.equal(stato('getrocknetes Gemüse, Wasser', 'de'), 'arancione');
+  assert.equal(stato('semoule de blé dur, eau', 'fr'), 'arancione');
+});

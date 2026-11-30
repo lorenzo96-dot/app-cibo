@@ -38,8 +38,10 @@ test('P3 lattosio e funghi', () => {
 
 test('P4 aglio e fasi della dieta', () => {
   assert.equal(col('aglio, sale', prof({}, 'eliminazione')), 'rosso');
-  assert.equal(col('aglio, sale', prof({}, 'reintroduzione')), 'arancione');
-  assert.equal(col('aglio, sale', prof({}, 'personalizzazione')), 'arancione');
+  // Modificato dopo il parere P12 (30/11): «non verificato» non declassa mai il rosso, in nessuna fase.
+  assert.equal(col('aglio, sale', prof({}, 'reintroduzione')), 'rosso');
+  assert.equal(col('aglio, sale', prof({}, 'personalizzazione')), 'rosso');
+  assert.equal(col('farina di frumento', prof({}, 'reintroduzione')), 'arancione');
   for (const f of ['eliminazione', 'reintroduzione', 'personalizzazione'])
     assert.equal(col('aglio, sale', prof({ fruttani: 'da_evitare' }, f)), 'rosso', f);
   assert.equal(col('aglio, sale', prof({ fruttani: 'tollerato' }, 'personalizzazione')), 'verde');
@@ -63,7 +65,9 @@ test('P7 polioli: sorbitolo e mannitolo separati', () => {
   assert.equal(col('sorbitolo, acqua', prof({ sorbitolo: 'tollerato', mannitolo: 'da_evitare' })), 'verde');
   assert.equal(col('mannitolo, acqua', prof({ sorbitolo: 'tollerato', mannitolo: 'da_evitare' })), 'rosso');
   assert.equal(col('maltitolo, acqua', prof({ sorbitolo: 'tollerato', mannitolo: 'da_evitare' })), 'rosso');
-  assert.equal(col('maltitolo, acqua', prof({ sorbitolo: 'tollerato', mannitolo: 'tollerato' })), 'verde');
+  // Modificato dopo il parere P12: i polioli senza gruppo nel profilo (maltitolo, xilitolo, eritritolo, isomalto) non diventano mai verdi.
+  assert.equal(col('maltitolo, acqua', prof({ sorbitolo: 'tollerato', mannitolo: 'tollerato' })), 'rosso');
+  assert.equal(col('xylitol, water', prof({ sorbitolo: 'tollerato', mannitolo: 'tollerato' })), 'rosso');
 });
 
 test('P8 lingua non coperta con profilo: grigio diventa arancione, rosso resta rosso', () => {
@@ -98,4 +102,13 @@ test('P10 Nutri-Score: lettere colorate, nessun punteggio', () => {
   const nd = coloreNutriscore('non determinabile');
   assert.equal(nd.lettera, '?'); assert.ok(/^#[0-9a-f]{6}$/i.test(nd.colore));
   assert.notEqual(nd.colore, colori[0].colore);
+});
+
+// Aggiunti dopo il parere P12 (mappe ingrediente-gruppo).
+test('P11 anguria, cachi, pesca e legumi toccano anche i fruttani', () => {
+  const tuttiMaFruttani = { fruttosio: 'tollerato', sorbitolo: 'tollerato', mannitolo: 'tollerato', gos: 'tollerato' };
+  for (const t of ['anguria, acqua', 'cachi, acqua', 'pesche, acqua', 'ceci, acqua', 'fagioli, acqua'])
+    assert.equal(col(t, prof(tuttiMaFruttani)), 'arancione', t);
+  assert.equal(col('anguria, acqua', prof({ ...tuttiMaFruttani, fruttani: 'tollerato' })), 'verde');
+  assert.equal(col('mela, acqua', prof({ fruttosio: 'tollerato', sorbitolo: 'tollerato' })), 'verde');
 });

@@ -6,18 +6,22 @@ export const FASI = ['eliminazione', 'reintroduzione', 'personalizzazione'];
 export const PROFILO_PREDEFINITO = Object.freeze({ fase: 'eliminazione', gruppi: Object.freeze(Object.fromEntries(GRUPPI.map(g => [g, 'non_verificato']))) });
 
 const GRUPPI_REGOLA = {
-  R01: ['fruttani'], R02: ['fruttani'], R03: ['gos'], R04: ['fruttani'], R05: ['gos'], R06: ['fruttani'],
+  R01: ['fruttani'], R02: ['fruttani'], R03: ['gos'], R04: ['fruttani'], R05: ['gos', 'fruttani'], R06: ['fruttani'],
   R08: ['fruttosio'], R10: ['lattosio'], R10b: ['lattosio'], R10c: ['lattosio'],
   R11: ['fruttosio', 'sorbitolo'], R11b: ['fruttosio', 'sorbitolo'], R12: ['mannitolo']
 };
+// Parere di ChatGPT (PARERE.md, parte 2): anguria, cachi e pesca hanno anche fruttani; i legumi (R05, sopra) anche.
+const FRUTTA_CON_FRUTTANI = /(anguria|cocomero|pasteque|sandia|wassermelone|watermelon|cachi|kaki|persimmon|pesca|pesche|peach|melocoton|durazno|pfirsich|nettarin|nectarin|nektarin)/;
+const semplice = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const gruppiMotivo = m => {
   if (m.regola === 'R09') {
-    const t = String(m.termine ?? '').toLowerCase();
-    if (t.includes('mannit')) return ['mannitolo'];
+    const t = semplice(m.termine);
+    if (t.includes('mannit') || t.includes('manit')) return ['mannitolo'];
     if (t.includes('sorbit')) return ['sorbitolo'];
-    return ['mannitolo', 'sorbitolo'];
+    return []; // maltitolo, xilitolo, isomalto, eritritolo, polioli generici: nessun gruppo del profilo li copre, mai verdi
   }
-  return GRUPPI_REGOLA[m.regola] ?? [];
+  const base = GRUPPI_REGOLA[m.regola] ?? [];
+  return (m.regola === 'R11' || m.regola === 'R11b') && FRUTTA_CON_FRUTTANI.test(semplice(m.termine)) ? [...base, 'fruttani'] : base;
 };
 
 export function normalizzaProfilo(x) {
@@ -28,11 +32,11 @@ export function normalizzaProfilo(x) {
 }
 
 const PESO = { verde: 0, arancione: 1, rosso: 2 };
-function coloreGruppo(stato, fase, livelloRegola) {
+function coloreGruppo(stato, livelloRegola) {
   if (stato === 'da_evitare') return 'rosso';
   if (stato === 'tollerato_poco') return 'arancione';
   if (stato === 'tollerato') return 'verde';
-  return fase === 'eliminazione' ? livelloRegola : 'arancione';
+  return livelloRegola; // non verificato: mai un rosso declassato senza dati, in nessuna fase (parere ChatGPT, parte 2)
 }
 
 export function applicaProfilo(fodmap, profilo) {
@@ -40,7 +44,7 @@ export function applicaProfilo(fodmap, profilo) {
   const motivi = (fodmap.motivi ?? []).map(m => {
     const gruppi = gruppiMotivo(m);
     if (!gruppi.length) return { ...m, colore: m.livello === 'rosso' ? 'rosso' : 'arancione' };
-    const colori = gruppi.map(g => coloreGruppo(p.gruppi[g], p.fase, m.livello));
+    const colori = gruppi.map(g => coloreGruppo(p.gruppi[g], m.livello));
     return { ...m, colore: colori.reduce((a, b) => PESO[b] > PESO[a] ? b : a) };
   });
   if (!motivi.length) return { ...fodmap, motivi };
