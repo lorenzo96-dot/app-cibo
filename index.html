@@ -6,8 +6,12 @@
   <header><h1>App cibo</h1><p>Consulta gli ingredienti e conserva le tue osservazioni sul telefono.</p><p>Stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Monash sconsiglia i lettori di codici a barre perché ignorano porzione e lavorazione: usa i colori come promemoria, non come verdetto.</p></header>
   <section aria-labelledby="tit-cerca"><h2 id="tit-cerca">Cerca un prodotto</h2>
     <form id="codice-form"><label for="codice">Codice a barre</label><div class="riga"><input id="codice" inputmode="numeric" autocomplete="off" required><button>Cerca</button><button type="button" id="scansiona">Scansiona</button></div></form>
-    <video id="video" autoplay playsinline hidden></video><p id="messaggio" role="status"></p>
+    <video id="video" autoplay playsinline hidden></video>
+    <form id="nome-form"><label for="nome-cerca">Oppure cerca per nome (Open Food Facts, serve internet)</label><div class="riga"><input id="nome-cerca" type="search" autocomplete="off" placeholder="es. nutella" required><button>Cerca per nome</button></div></form>
+    <div id="nome-risultati"></div>
+    <p id="messaggio" role="status"></p>
   </section>
+  <section aria-labelledby="tit-foto-sempre"><h2 id="tit-foto-sempre">Fotografa un'etichetta</h2><p>Per un prodotto non in banca dati: fotografa l'elenco ingredienti.</p><button type="button" id="apri-foto">Fotografa l'etichetta</button></section>
   <section id="scheda" hidden aria-live="polite"></section>
   <section id="foto-sezione" hidden aria-labelledby="tit-foto"><h2 id="tit-foto">Etichetta del prodotto</h2><p>Prodotto non trovato. Fotografa l'etichetta e controlla il testo prima di salvare.</p>
     <label for="foto">Foto etichetta</label><input id="foto" type="file" accept="image/*" capture="environment">
@@ -20,7 +24,7 @@
     <label for="sintomi">Sintomi</label><textarea id="sintomi" rows="3" required></textarea>
     <label for="livello">Livello</label><select id="livello"><option>una volta</option><option>più volte</option><option>indicazione del dietista</option></select>
     <button>Salva osservazione</button></form></section>
-  <section aria-labelledby="tit-archivio"><h2 id="tit-archivio">Archivio</h2><label for="ricerca">Cerca per nome</label><input id="ricerca" type="search"><div id="risultati"></div>
+  <section aria-labelledby="tit-archivio"><h2 id="tit-archivio">Archivio</h2><label for="ricerca">Cerca fra i prodotti salvati sul telefono</label><input id="ricerca" type="search"><div id="risultati"></div>
     <div class="riga"><button id="esporta" type="button">Esporta</button><label class="bottone" for="importa">Importa</label><input id="importa" type="file" accept="application/json,.json"></div>
     <p>Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></section>
 </main><script type="module" src="./app.js"></script></body></html>

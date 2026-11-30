@@ -48,6 +48,27 @@ async function cercaCodice(codice) {
   } catch (errore) { msg(`Ricerca non riuscita: ${errore.message}. I prodotti salvati restano nell’archivio.`); }
 }
 
+$('nome-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = $('nome-cerca').value.trim(); if (q.length < 2) return;
+  const box = $('nome-risultati'); box.replaceChildren(); msg('Ricerca per nome in corso…');
+  try {
+    const r = await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=10&fields=code,product_name,brands`);
+    if (!r.ok) throw new Error(`Servizio non disponibile (${r.status})`);
+    const hits = (await r.json()).hits ?? [];
+    if (!hits.length) return msg('Nessun prodotto con questo nome. Prova un altro nome o fotografa l’etichetta.');
+    for (const h of hits) {
+      const b = document.createElement('button'); b.type = 'button';
+      const marca = (Array.isArray(h.brands) ? h.brands.join(', ') : (h.brands || '')).replace(/(^|,\s*)[a-z]{2}:/gi, '$1');
+      b.textContent = `${h.product_name || 'Senza nome'}${marca ? ' · ' + marca : ''} (${h.code})`;
+      b.addEventListener('click', () => { box.replaceChildren(); cercaCodice(String(h.code)); });
+      box.append(b, document.createTextNode(' '));
+    }
+    msg('Scegli il prodotto giusto dall’elenco.');
+  } catch (errore) { msg(`Ricerca per nome non riuscita: ${errore.message}. Riprova o usa il codice a barre.`); }
+});
+$('apri-foto').addEventListener('click', () => { corrente = { codice: `foto-${Date.now()}` }; $('scheda').hidden = true; $('osservazioni-sezione').hidden = true; $('foto-sezione').hidden = false; $('foto-sezione').scrollIntoView({ behavior: 'smooth' }); $('foto').click(); });
+
 function fermaCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('video').hidden = true; }
 $('codice-form').addEventListener('submit', e => { e.preventDefault(); cercaCodice($('codice').value.trim()); });
 $('scansiona').addEventListener('click', async () => {
