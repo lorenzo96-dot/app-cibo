@@ -26,7 +26,20 @@ function mostraScheda(s) {
   const motivi = f.motivi.length ? `<ul>${f.motivi.map(m => `<li><strong>${escape(m.termine)}</strong> (${escape(m.gruppo)}, ${escape(m.livello)})<br><span class="piccolo">Fonte: ${escape(m.fonte)}</span></li>`).join('')}</ul>` : '';
   $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2><div class="indicatore ${escape(f.stato)}"><strong>FODMAP: ${escape(f.stato)}</strong><p>${escape(f.messaggio)}</p>${motivi}<p class="piccolo">Stima dagli ingredienti, non misura di laboratorio. Conta anche la porzione.</p></div><p class="scheda-riga"><strong>Nutri-Score:</strong> ${escape(s.nutriscore)}</p><p class="scheda-riga"><strong>NOVA:</strong> ${escape(s.nova)}</p><p class="scheda-riga"><strong>Additivi:</strong> ${escape(s.additivi.elenco.join(', ') || 'nessuno dichiarato')}</p><p class="scheda-riga"><strong>Allergeni:</strong> ${escape(s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', '))}</p><details><summary>Ingredienti</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p></details>`;
   if (s.foto?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = s.foto; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
+  if (!String(s.ingredienti ?? '').trim()) {
+    const box = document.createElement('div'); box.className = 'indicatore arancione'; box.id = 'ingredienti-mancanti';
+    box.innerHTML = '<p><strong>Gli ingredienti di questo prodotto non sono nella banca dati.</strong> Fotografa l’elenco ingredienti sulla confezione: l’app legge il testo e calcola il colore.</p>';
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'foto-mancanti'; b.textContent = 'Fotografa gli ingredienti';
+    b.addEventListener('click', () => apriFoto(s));
+    box.append(b); $('scheda').prepend(box);
+  }
   $('data').value = new Date().toISOString().slice(0, 10);
+}
+function apriFoto(base) {
+  corrente = base ?? { codice: `foto-${Date.now()}` };
+  $('nome-manuale').value = base?.nome ?? '';
+  $('scheda').hidden = !base; $('osservazioni-sezione').hidden = true;
+  $('foto-sezione').hidden = false; $('foto-sezione').scrollIntoView({ behavior: 'smooth' }); $('foto').click();
 }
 
 async function cercaCodice(codice) {
@@ -67,7 +80,7 @@ $('nome-form').addEventListener('submit', async e => {
     msg('Scegli il prodotto giusto dall’elenco.');
   } catch (errore) { msg(`Ricerca per nome non riuscita: ${errore.message}. Riprova o usa il codice a barre.`); }
 });
-$('apri-foto').addEventListener('click', () => { corrente = { codice: `foto-${Date.now()}` }; $('scheda').hidden = true; $('osservazioni-sezione').hidden = true; $('foto-sezione').hidden = false; $('foto-sezione').scrollIntoView({ behavior: 'smooth' }); $('foto').click(); });
+$('apri-foto').addEventListener('click', () => apriFoto(null));
 
 function fermaCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('video').hidden = true; }
 $('codice-form').addEventListener('submit', e => { e.preventDefault(); cercaCodice($('codice').value.trim()); });
@@ -100,8 +113,8 @@ $('conferma-foto').addEventListener('click', async () => {
   if (!db || !regole) return;
   const ingredienti = $('testo-etichetta').value.trim();
   if (!ingredienti) return msg('Trascrivi gli ingredienti prima di confermare.');
-  const nome = $('nome-manuale').value.trim() || 'Etichetta senza nome';
-  const s = { fodmap: analizzaIngredienti(ingredienti, regole), nutriscore: 'non determinabile', nova: 'non determinabile', additivi: { elenco: [] }, allergeni: { stato: 'sconosciuti', elenco: [] }, trovato: true, codice: corrente?.codice || `foto-${Date.now()}`, nome, ingredienti };
+  const nome = $('nome-manuale').value.trim() || corrente?.nome || 'Etichetta senza nome';
+  const s = { fodmap: analizzaIngredienti(ingredienti, regole), nutriscore: corrente?.nutriscore ?? 'non determinabile', nova: corrente?.nova ?? 'non determinabile', additivi: corrente?.additivi ?? { elenco: [] }, allergeni: corrente?.allergeni ?? { stato: 'sconosciuti', elenco: [] }, trovato: true, codice: corrente?.codice || `foto-${Date.now()}`, nome, ingredienti };
   try {
     const file = $('foto').files?.[0];
     if (!file) return msg('Seleziona una foto dell’etichetta.');

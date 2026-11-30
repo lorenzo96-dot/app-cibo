@@ -14,9 +14,14 @@ export function analizzaIngredienti(testo, regole, opzioni = {}) {
   const elenco = separaIngredienti(testo).map(x => ` ${x} `);
   for (const regola of regole ?? []) {
     if ((regola.esclusioni ?? []).some(e => normalizza(e) && frase.includes(` ${normalizza(e)} `))) continue;
+    let fraseRegola = frase;
+    for (const neutra of regola.frasi_neutre ?? []) {
+      const n = normalizza(neutra);
+      if (n) fraseRegola = fraseRegola.split(` ${n} `).join('  ');
+    }
     for (const termine of regola.termini ?? []) {
       const t = normalizza(termine);
-      if (t && frase.includes(` ${t} `)) {
+      if (t && fraseRegola.includes(` ${t} `)) {
         let livello = regola.livello;
         if (regola.rosso_se_primi) {
           const posizione = elenco.findIndex(x => x.includes(` ${t} `));

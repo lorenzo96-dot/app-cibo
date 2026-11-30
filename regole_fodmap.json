@@ -22,6 +22,10 @@
   {
    "id": "CUOMO-2014",
    "testo": "Cuomo e altri, «Irritable bowel syndrome and food interaction», World J Gastroenterol 2014;20(27):8837-8845, PMC4112903 (tabella delle fonti di FODMAP), letto il 30/11/2026"
+  },
+  {
+   "id": "MONASH-LECITINA-2024",
+   "testo": "Monash University, «Soy lecithin - what is it? Low FODMAP?» (Jimmy Lee, 20/08/2024), https://monashfodmap.com/blog/soy-lecithin-what-is-it-low-fodmap/, letto il 30/11/2026"
   }
  ],
  "regole": [
@@ -135,10 +139,18 @@
     "ceci",
     "piselli"
    ],
-   "note": "Legumi e farine di legumi (GOS): dipende dalla porzione. Farine di soia e lupino citate da Monash per prodotti senza glutine; 'legumi' generici non nominati da Monash in quella pagina.",
+   "note": "Legumi e farine di legumi (GOS): dipende dalla porzione. Farine di soia e lupino citate da Monash per prodotti senza glutine; 'legumi' generici non nominati da Monash in quella pagina. ECCEZIONE: la lecitina di soia non fa scattare la regola. Monash (20/08/2024): è estratta dall'olio di soia, quasi solo grassi, il GOS resta nei residui; «ritenuta low FODMAP» anche se non testata in laboratorio, e usata in piccole quantità. Altri derivati della soia (olio, proteine) NON sono trattati qui.",
    "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
    "data_fonte": "2021-09-03",
-   "fonte_diretta": false
+   "fonte_diretta": false,
+   "frasi_neutre": [
+    "lecitina di soia",
+    "lecitine di soia",
+    "lecitina di soja",
+    "soy lecithin",
+    "soya lecithin",
+    "soybean lecithin"
+   ]
   },
   {
    "id": "R06",
