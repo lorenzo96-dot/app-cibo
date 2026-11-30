@@ -44,9 +44,9 @@ export function analizzaIngredienti(testo, regole, opzioni = {}) {
 export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
   if (rispostaOFF?.status !== 1 || !rispostaOFF.product) return { trovato: false };
   const p = rispostaOFF.product;
-  const ingredienti = p.ingredients_text_it || p.ingredients_text_en || p.ingredients_text || '';
   const lingua = String(p.lang ?? '').toLowerCase();
-  const nonCoperta = !p.ingredients_text_it && !p.ingredients_text_en && String(p.ingredients_text ?? '').trim() && lingua && !['it', 'en', 'xx'].includes(lingua);
+  const ingredienti = p.ingredients_text_it || (lingua === 'en' ? p.ingredients_text_en : '') || p.ingredients_text || '';
+  const nonCoperta = !p.ingredients_text_it && String(p.ingredients_text ?? '').trim() && lingua && !['it', 'en', 'xx'].includes(lingua);
   const grade = String(p.nutriscore_grade ?? '').toUpperCase();
   const tags = Array.isArray(p.allergens_tags) ? p.allergens_tags : [];
   const additivi = Array.isArray(p.additives_tags) ? p.additives_tags : [];

@@ -30,7 +30,9 @@ test('G4 ingredienti solo in francese: arancione con avviso sulla lingua, non gr
 });
 test('G5 italiano e inglese restano controllati normalmente', () => {
   assert.equal(costruisciScheda(off({ ingredients_text_it: 'zucchero, cacao', lang: 'fr' }), regole).fodmap.stato, 'grigio');
-  assert.equal(costruisciScheda(off({ ingredients_text_en: 'sugar, cocoa', ingredients_text: 'sucre, cacao', lang: 'fr' }), regole).fodmap.stato, 'grigio');
+  // Corretto dopo dati veri (Nutella fr su Open Food Facts: il testo _en era una lettura automatica sbagliata): _en vale solo se lang = en.
+  assert.equal(costruisciScheda(off({ ingredients_text_en: 'UARE ALLE CAD', ingredients_text: 'sucre, lait', lang: 'fr' }), regole).fodmap.stato, 'arancione');
+  assert.equal(costruisciScheda(off({ ingredients_text_en: 'sugar, cocoa', lang: 'en' }), regole).fodmap.stato, 'grigio');
   assert.equal(costruisciScheda(off({ ingredients_text: 'latte, zucchero', lang: 'it' }), regole).fodmap.stato, 'arancione');
 });
 test('G6 la lingua non coperta non nasconde un rosso già trovato', () => {
