@@ -1,4 +1,5 @@
 import { estraiNutrienti } from './nutrienti.js';
+import { avvisoScheda } from './idoneita.js';
 const normalizza = valore => String(valore ?? '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/\be\s+(\d{3,4})\b/g, 'e$1')
@@ -109,7 +110,8 @@ export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
     foto_url: fotoProdotto(p),
     categorie: Array.isArray(p.categories_tags) ? p.categories_tags.filter(t => /^en:[a-z0-9-]+$/.test(t)) : [],
     nutrienti: estraiNutrienti(p),
-    ingredienti
+    ingredienti,
+    avvisoIdoneita: avvisoScheda(p)
   };
 }
 

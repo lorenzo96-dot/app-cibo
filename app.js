@@ -6,15 +6,14 @@ import { leggiTestoFoto } from './ocr.js';
 import { calcolaVoto, coloreNutriscore, FASCE, PESI } from './voto.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
-import { NEGOZI, AVVISO_NEGOZI } from './negozi.js';
-import { TIPOLOGIE, TUTTI, cercaClassifica, blocco } from './classifiche.js';
+import { AVVISO_CLASSIFICA } from './idoneita.js';
+import { TIPOLOGIE, TUTTI, cercaClassifica, blocco, sottotipi, trovaTipologia } from './classifiche.js';
 import { parametroScan, codiceValido, vibra } from './scansione.js';
 
 const $ = id => document.getElementById(id);
 const msg = testo => { $('messaggio').textContent = testo; };
 const escape = testo => String(testo ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 let db, regole, corrente = null, stream = null, fotoUrl = null;
-let negozio = (() => { try { return localStorage.getItem('negozio') || ''; } catch { return ''; } })();
 // Foto del prodotto: se manca o non si carica resta un segnaposto, mai un errore (fase 4).
 function segnaposto(classe) { const s = document.createElement('span'); s.className = `${classe} segnaposto`; s.textContent = 'Nessuna foto'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Nessuna foto disponibile'); return s; }
 function immagine(url, classe, alt, riserva = '') {
@@ -50,6 +49,7 @@ function mostraScheda(s) {
   const motivi = f.motivi.length ? `<ul>${f.motivi.map(m => `<li><strong>${escape(m.termine)}</strong> (${escape(m.gruppo)}, ${escape(m.livello)})<br><span class="piccolo">Fonte: ${escape(m.fonte)}</span></li>`).join('')}</ul>` : '';
   const tab = tabellaHtml(s.nutrienti);
   $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2><div class="voto" aria-label="Voto ${v.voto} su 100, ${escape(v.fascia.nome)}"><span class="voto-numero" style="background:${v.fascia.colore}">${v.voto}</span><span><strong>Voto ${v.voto}/100 · ${escape(v.fascia.nome)}${f.stato === 'grigio' ? ' (compatibilità FODMAP incerta)' : ''}</strong><br><span class="piccolo">Combina FODMAP, Nutri-Score e NOVA. È un promemoria, non un verdetto medico.${v.provvisorio ? ' <strong>Voto provvisorio: manca un dato.</strong>' : ''}${f.stato === 'grigio' ? ' FODMAP non verificato: il voto non è una garanzia.' : ''}</span></span></div><details class="perche"><summary>Perché questo voto</summary><p class="piccolo">${escape(v.motivo)}</p><p class="piccolo">Formula: voto = media pesata di FODMAP (peso ${PESI.fodmap}), Nutri-Score (${PESI.nutriscore}) e NOVA (${PESI.nova}); un dato mancante conta come il caso peggiore e il voto è «provvisorio». Limiti: FODMAP rosso al massimo 39, arancione al massimo 49, non verificato al massimo 74 (mai «Eccellente»), Nutri-Score D o E al massimo 49. Gli additivi si vedono sotto ma non cambiano il voto. Il voto non misura la tolleranza: conta il riquadro FODMAP.</p></details><div class="indicatore ${escape(f.stato)}"><strong>FODMAP: ${escape(f.stato)}</strong><p>${escape(f.messaggio)}</p>${motivi}<p class="piccolo">Stima dagli ingredienti, non misura di laboratorio. Conta anche la porzione.</p></div><div class="nutri" aria-label="Nutri-Score ${escape(nutri.lettera)}"><span class="nutri-lettera" style="background:${nutri.colore}">${escape(nutri.lettera)}</span><span><strong>Nutri-Score</strong><br><span class="piccolo">${nutri.lettera === '?' ? 'non determinabile dai dati disponibili' : 'da A (migliore) a E'}</span></span></div><p class="scheda-riga"><strong>NOVA:</strong> ${escape(s.nova)}</p><p class="scheda-riga"><strong>Additivi:</strong> ${escape(s.additivi.elenco.join(', ') || 'nessuno dichiarato')}</p><p class="scheda-riga"><strong>Allergeni:</strong> ${escape(s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', '))}</p><details open id="tabella-nutrizionale"><summary><strong>Tabella nutrizionale</strong></summary>${tab}</details><details><summary>Ingredienti</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p></details><div id="alternative"></div>`;
+  if (s.avvisoIdoneita) { const av = document.createElement('p'); av.className = 'piccolo'; av.setAttribute('role', 'note'); av.textContent = s.avvisoIdoneita; $('scheda').querySelector('h2').after(av); }
   $('scheda').prepend(immagine(s.foto_url, 'foto-prodotto', `Foto del prodotto ${s.nome || ''}`.trim(), s.foto_miniatura));
   const el = document.createElement('button'); el.type = 'button'; el.id = 'elimina-prodotto'; el.className = 'secondario'; el.textContent = 'Elimina questo prodotto';
   el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);
@@ -79,7 +79,7 @@ async function caricaAlternative(s) {
   if (!navigator.onLine) { box.innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Servono internet.</p>'; return; }
   box.innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Cerco prodotti simili con voto più alto. Controlla sempre gli ingredienti…</p>';
   const codice = s.codice;
-  const alt = await cercaAlternative(s, regole, scarica, 5, negozio);
+  const alt = await cercaAlternative(s, regole, scarica, 5);
   if (corrente?.codice !== codice || !$('alternative')) return;
   if (!alt.length) { $('alternative').innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Nessun prodotto simile con un voto chiaramente più alto trovato in Open Food Facts (o il servizio non risponde).</p>'; return; }
   $('alternative').replaceChildren();
@@ -211,17 +211,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && stream) fe
 if (parametroScan(location.search)) avviaScansione(); // ?scan=1: scansione subito all'apertura (il browser può chiedere il permesso della fotocamera)
 
 // Supermercato e classifiche (fase 6)
-const selNegozio = $('negozio'), avvisoNegozio = $('negozio-avviso');
-for (const n of NEGOZI) { const o = document.createElement('option'); o.value = n.id; o.textContent = n.nome; selNegozio.append(o); }
-selNegozio.value = negozio; if (selNegozio.value !== negozio) negozio = '';
-const mostraAvvisoNegozio = () => { avvisoNegozio.hidden = !negozio; avvisoNegozio.textContent = negozio ? AVVISO_NEGOZI : ''; };
-mostraAvvisoNegozio();
-selNegozio.addEventListener('change', () => {
-  negozio = selNegozio.value; try { localStorage.setItem('negozio', negozio); } catch { /* memoria piena o bloccata: il filtro vale solo per questa visita */ }
-  mostraAvvisoNegozio(); classifica = null; $('classifica-risultati').replaceChildren(); $('classifica-altri').hidden = true; $('classifica-stato').textContent = '';
-  if (corrente?.codice && !$('scheda').hidden && corrente.categorie?.length) caricaAlternative(corrente).catch(() => {});
-});
 for (const t of [TUTTI, ...TIPOLOGIE]) { const o = document.createElement('option'); o.value = t.id; o.textContent = t.nome; $('tipologia').append(o); }
+// Tipo specifico (fase 8): compare solo se la tipologia ha sottovoci misurate (per la pasta: secca, integrale, all'uovo, fresca, ripiena, senza glutine, gnocchi).
+function aggiornaSottotipi() {
+  const sel = $('sottotipo'); const t = TIPOLOGIE.find(x => x.id === $('tipologia').value); const lista = t ? sottotipi(t) : [];
+  sel.replaceChildren(); const tutte = document.createElement('option'); tutte.value = ''; tutte.textContent = 'Tutti i tipi'; sel.append(tutte);
+  for (const s of lista) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.nome; sel.append(o); }
+  $('sottotipo-riga').hidden = !lista.length;
+}
+$('tipologia').addEventListener('change', aggiornaSottotipi); aggiornaSottotipi();
 let classifica = null;
 function rigaClassifica(r, posizione) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
@@ -241,18 +239,16 @@ function mostraBloccoClassifica() {
   const c = classifica; const b = blocco(c.righe, c.pagina);
   b.righe.forEach((r, i) => $('classifica-risultati').append(rigaClassifica(r, c.pagina * 10 + i + 1)));
   c.pagina++; $('classifica-altri').hidden = !b.ancora;
-  $('classifica-stato').textContent = `${Math.min(c.pagina * 10, c.righe.length)} di ${c.righe.length} prodotti trovati${negozio ? ' (solo quelli segnalati per questo supermercato)' : ''}.${negozio ? ' ' + AVVISO_NEGOZI : ''}`;
+  $('classifica-stato').textContent = `${Math.min(c.pagina * 10, c.righe.length)} di ${c.righe.length} prodotti trovati. ${AVVISO_CLASSIFICA}`;
 }
-$('classifica-senza-negozio').addEventListener('click', () => { selNegozio.value = ''; selNegozio.dispatchEvent(new Event('change')); $('apri-classifica').click(); });
 $('apri-classifica').addEventListener('click', async () => {
-  $('classifica-senza-negozio').hidden = true;
-  const tip = [TUTTI, ...TIPOLOGIE].find(t => t.id === $('tipologia').value); if (!tip || !regole) return;
+  const tip = trovaTipologia($('sottotipo').value ? `${$('tipologia').value}:${$('sottotipo').value}` : $('tipologia').value); if (!tip || !regole) return;
   const box = $('classifica-risultati'); box.replaceChildren(); $('classifica-altri').hidden = true; classifica = null;
   if (!navigator.onLine) { $('classifica-stato').textContent = 'Servono internet.'; return; }
   $('classifica-stato').textContent = 'Cerco i prodotti… (può richiedere qualche secondo)'; $('apri-classifica').disabled = true;
-  const r = await cercaClassifica(tip, negozio, regole, scarica, { testo: $('testo-classifica').value });
+  const r = await cercaClassifica(tip, regole, scarica, { testo: $('testo-classifica').value });
   $('apri-classifica').disabled = false;
-  if (!r.righe.length) { $('classifica-stato').textContent = r.errore ? `Classifica non disponibile: ${r.errore}. Riprova fra poco.` : `Nessun prodotto trovato nei dati disponibili${negozio ? ' per questo supermercato. Questo non significa che il supermercato non lo venda' : ''}.`; $('classifica-senza-negozio').hidden = !negozio; return; }
+  if (!r.righe.length) { $('classifica-stato').textContent = r.errore ? `Classifica non disponibile: ${r.errore}. Riprova fra poco.` : `Nessun prodotto trovato nei dati disponibili. ${AVVISO_CLASSIFICA}`; return; }
   classifica = { righe: r.righe, pagina: 0 }; mostraBloccoClassifica();
 });
 $('classifica-altri').addEventListener('click', () => { if (classifica) mostraBloccoClassifica(); });

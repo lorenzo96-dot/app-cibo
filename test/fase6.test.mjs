@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { calcolaVoto } from '../voto.js';
-import { NEGOZI, negozioCorrisponde, clausolaNegozio, nomiNegozi } from '../negozi.js';
+import { NEGOZI, nomiNegozi } from '../negozi.js';
 import { TIPOLOGIE, cercaClassifica, blocco } from '../classifiche.js';
 import { cercaAlternative } from '../alternative.js';
 import { costruisciScheda } from '../motore.js';
@@ -68,42 +68,37 @@ test('V10 la spiegazione descrive la scala', () => {
 
 // N: negozi
 test('N0 elenco negozi', () => { assert.deepEqual(NEGOZI.map(n => n.id).slice(0, 3), ['eurospin', 'conad', 'esselunga']); assert.equal(NEGOZI.length, 12); });
-test('N1 clausola query', () => { assert.equal(clausolaNegozio('conad'), ' AND stores:"conad"'); assert.equal(clausolaNegozio(''), ''); assert.equal(clausolaNegozio('xx; drop'), ''); });
-test('N2 corrispondenza senza maiuscole e con liste', () => {
-  assert.ok(negozioCorrisponde(['Conad', 'Coop'], 'conad')); assert.ok(negozioCorrisponde('CONAD City, Lidl', 'conad'));
-  assert.ok(!negozioCorrisponde(['Coop'], 'conad')); assert.ok(!negozioCorrisponde(undefined, 'conad')); assert.ok(negozioCorrisponde(undefined, ''));
-});
 test('N2b nomi per la riga', () => assert.deepEqual(nomiNegozi(['Conad', ' lidl ', '']), ['Conad', 'lidl']));
 
-const hit = (code, ingr, ns, nova, extra = {}) => ({ code, product_name: 'P' + code, ingredients_text_it: ingr, lang: 'it', nutriscore_grade: ns, nova_group: nova, categories: ['en:pastas', 'en:dry-pastas'], countries: ['en:italy'], stores: ['Conad'], brands: ['Marca'], ...extra });
+const hit = (code, ingr, ns, nova, extra = {}) => ({ code, product_name: 'P' + code, ingredients_text_it: ingr, lang: 'it', nutriscore_grade: ns, nova_group: nova, categories: ['en:pastas', 'en:dry-pastas'], countries: ['en:italy'], image_front_small_url: 'https://x/y.jpg', nutriments: { 'energy-kcal_100g': 400, fat_100g: 10, sugars_100g: 20, salt_100g: 0.5 }, stores: ['Conad'], brands: ['Marca'], ...extra });
 const finto = risposte => { const chiamate = []; const f = async url => { chiamate.push(String(url)); const r = risposte.shift() ?? []; return { ok: true, json: async () => ({ hits: r }) }; }; f.chiamate = chiamate; return f; };
 const base = costruisciScheda({ status: 1, product: { code: '1', ingredients_text_it: 'farina di grano, sale', lang: 'it', nutriscore_grade: 'c', nova_group: 3, categories_tags: ['en:foods', 'en:pastas', 'en:dry-pastas'] } }, regole);
 const pasta = TIPOLOGIE.find(t => t.id === 'pasta');
 
 // C: classifiche
-test('C0 tipologie definite', () => { assert.ok(TIPOLOGIE.length >= 10); for (const t of TIPOLOGIE) assert.ok(/^en:[a-z0-9-]+$/.test(t.tag) && t.nome); });
+test('C0 tipologie definite', () => { assert.ok(TIPOLOGIE.length >= 10); for (const t of TIPOLOGIE) assert.ok(t.nome && (t.tags ?? [t.tag]).every(x => /^en:[a-z0-9-]+$/.test(x))); });
 test('C1 solo tag esatto', async () => {
-  const r = await cercaClassifica(pasta, '', regole, finto([[hit('1', 'riso', 'a', 1, { categories: ['en:pastas'] }), hit('2', 'riso', 'a', 1, { categories: ['en:other', 'en:pastas-sauces'] })]]), { pausa: 0 });
+  const r = await cercaClassifica(pasta, regole, finto([[hit('1', 'riso', 'a', 1, { categories: ['en:pastas'] }), hit('2', 'riso', 'a', 1, { categories: ['en:other', 'en:pastas-sauces'] })]]), { pausa: 0 });
   assert.deepEqual(r.righe.map(x => x.codice), ['1']);
 });
 test('C2 ordine per voto, poi nome', async () => {
-  const r = await cercaClassifica(pasta, '', regole, finto([[hit('2', 'riso', 'c', 3), hit('3', 'riso', 'a', 1), hit('4', 'riso', 'a', 1, { product_name: 'AAA' })]]), { pausa: 0 });
+  const r = await cercaClassifica(pasta, regole, finto([[hit('2', 'riso', 'c', 3), hit('3', 'riso', 'a', 1), hit('4', 'riso', 'a', 1, { product_name: 'AAA' })]]), { pausa: 0 });
   assert.deepEqual(r.righe.map(x => x.codice), ['4', '3', '2']);
   assert.ok(r.righe[0].voto >= r.righe[2].voto);
 });
 test('C3 scarta senza ingredienti e con voto provvisorio', async () => {
-  const r = await cercaClassifica(pasta, '', regole, finto([[hit('5', '', 'a', 1), hit('6', 'riso', 'a', undefined), hit('7', 'riso', 'a', 1)]]), { pausa: 0 });
+  const r = await cercaClassifica(pasta, regole, finto([[hit('5', '', 'a', 1), hit('6', 'riso', 'a', undefined), hit('7', 'riso', 'a', 1)]]), { pausa: 0 });
   assert.deepEqual(r.righe.map(x => x.codice), ['7']);
 });
 test('C4 dettagli riga', async () => {
-  const r = await cercaClassifica(pasta, '', regole, finto([[hit('8', 'aglio, cipolla, miele, sale', 'b', 4, { stores: ['Conad', 'Lidl'] })]]), { pausa: 0 });
+  const r = await cercaClassifica(pasta, regole, finto([[hit('8', 'aglio, cipolla, miele, sale', 'b', 4, { stores: ['Conad', 'Lidl'] })]]), { pausa: 0 });
   const x = r.righe[0];
   assert.equal(x.fodmap.stato, 'rosso'); assert.ok(x.rischi.length >= 1 && x.rischi.length <= 3); assert.ok(x.rischi.includes('aglio'));
   assert.equal(x.nutriscore, 'B'); assert.equal(x.nova, 4); assert.deepEqual(x.negozi, ['Conad', 'Lidl']); assert.equal(x.marca, 'Marca');
 });
 test('C5 mostra altri a blocchi di 10', async () => {
   const hits = Array.from({ length: 25 }, (_, i) => hit(String(100 + i), 'riso', 'a', 1, { product_name: 'N' + String(i).padStart(2, '0') }));
-  const r = await cercaClassifica(pasta, '', regole, finto([hits]), { pausa: 0 });
+  const r = await cercaClassifica(pasta, regole, finto([hits]), { pausa: 0 });
   assert.equal(r.righe.length, 25);
   const a = blocco(r.righe, 0), b = blocco(r.righe, 1), c = blocco(r.righe, 2);
   assert.deepEqual([a.righe.length, b.righe.length, c.righe.length], [10, 10, 5]);
@@ -111,36 +106,19 @@ test('C5 mostra altri a blocchi di 10', async () => {
   assert.equal(new Set([...a.righe, ...b.righe, ...c.righe].map(x => x.codice)).size, 25);
 });
 test('C6 errore di rete: messaggio, nessuna riga, nessuna eccezione', async () => {
-  const r = await cercaClassifica(pasta, '', regole, async () => { throw new Error('rete'); }, { pausa: 0 });
+  const r = await cercaClassifica(pasta, regole, async () => { throw new Error('rete'); }, { pausa: 0 });
   assert.deepEqual(r.righe, []); assert.ok(r.errore);
 });
 test('C6b servizio ko', async () => {
-  const r = await cercaClassifica(pasta, '', regole, async () => ({ ok: false, status: 503 }), { pausa: 0 });
+  const r = await cercaClassifica(pasta, regole, async () => ({ ok: false, status: 503 }), { pausa: 0 });
   assert.deepEqual(r.righe, []); assert.ok(/503|servizio/.test(r.errore));
 });
-test('C7 negozio: query e filtro', async () => {
-  const f = finto([[hit('1', 'riso', 'a', 1, { stores: ['Lidl'] }), hit('2', 'riso', 'a', 1, { stores: ['Conad'] }), hit('3', 'riso', 'a', 1, { stores: undefined })]]);
-  const r = await cercaClassifica(pasta, 'conad', regole, f, { pausa: 0 });
-  assert.ok(decodeURIComponent(f.chiamate[0]).includes('stores:"conad"')); assert.ok(decodeURIComponent(f.chiamate[0]).includes('en:italy'));
-  assert.deepEqual(r.righe.map(x => x.codice), ['2']);
-});
 test('C8 solo Italia', async () => {
-  const r = await cercaClassifica(pasta, '', regole, finto([[hit('1', 'riso', 'a', 1, { countries: ['en:france'] }), hit('2', 'riso', 'a', 1)]]), { pausa: 0 });
+  const r = await cercaClassifica(pasta, regole, finto([[hit('1', 'riso', 'a', 1, { countries: ['en:france'] }), hit('2', 'riso', 'a', 1)]]), { pausa: 0 });
   assert.deepEqual(r.righe.map(x => x.codice), ['2']);
 });
 
 // N4: alternative con negozio
-test('N4 alternative filtrate per negozio', async () => {
-  const f = finto([[hit('2', 'riso', 'a', 1, { stores: ['Lidl'] }), hit('3', 'riso', 'a', 1, { stores: ['Conad'] })], [], []]);
-  const r = await cercaAlternative(base, regole, f, 5, 'conad');
-  assert.ok(decodeURIComponent(f.chiamate[0]).includes('stores:"conad"'));
-  assert.deepEqual(r.map(x => x.codice), ['3']);
-});
-test('N4b senza negozio nessuna clausola stores', async () => {
-  const f = finto([[hit('2', 'riso', 'a', 1)]]);
-  await cercaAlternative(base, regole, f);
-  assert.ok(!decodeURIComponent(f.chiamate[0]).includes('stores:'));
-});
 
 // S: scansione
 test('S5 ?scan=1', () => { assert.equal(parametroScan('?scan=1'), true); assert.equal(parametroScan('?x=2&scan=1'), true); assert.equal(parametroScan(''), false); assert.equal(parametroScan('?scan=0'), false); });
@@ -154,7 +132,7 @@ test('S1-S2 pagina: pulsante grande, schermo pieno, chiudi', () => {
   assert.ok(readFileSync(new URL('../style.css', import.meta.url), 'utf8').includes('#scanner'));
 });
 test('P classifiche e negozi in pagina e nel service worker', () => {
-  assert.ok(html.includes('id="classifiche"') && html.includes('id="negozio"') && html.includes('incomplet'));
+  assert.ok(html.includes('id="classifiche"') && html.includes('dati completi'));
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   for (const f of ['negozi.js', 'classifiche.js', 'scansione.js']) assert.ok(sw.includes(f), f);
 });

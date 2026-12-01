@@ -59,7 +59,7 @@ test('T3 porzione', () => {
 });
 test('T5 scheda include nutrienti', () => assert.equal(costruisciScheda({ status: 1, product: { code: '1', ingredients_text_it: 'sale', ...OFF } }, regole).nutrienti.per100.grassi, 30.9));
 
-const hit = (code, ingr, ns, nova, extra = {}) => ({ code, product_name: 'P' + code, ingredients_text_it: ingr, lang: 'it', nutriscore_grade: ns, nova_group: nova, categories: ['en:sauces', 'en:tomato-sauces'], countries: ['en:italy'], ...extra });
+const hit = (code, ingr, ns, nova, extra = {}) => ({ code, product_name: 'P' + code, ingredients_text_it: ingr, lang: 'it', nutriscore_grade: ns, nova_group: nova, categories: ['en:sauces', 'en:tomato-sauces'], countries: ['en:italy'], image_front_small_url: 'https://x/y.jpg', nutriments: { 'energy-kcal_100g': 400, fat_100g: 10, sugars_100g: 20, salt_100g: 0.5 }, ...extra });
 const base = costruisciScheda({ status: 1, product: { code: '1', ingredients_text_it: 'pomodoro, sale', lang: 'it', nutriscore_grade: 'c', nova_group: 3, categories_tags: ['en:foods', 'en:sauces', 'en:tomato-sauces'] } }, regole);
 const finto = risposte => { const chiamate = []; const f = async url => { if (String(url).includes('page_size=1&')) return { ok: true, json: async () => ({ count: 100, hits: [] }) }; chiamate.push(String(url)); const r = risposte.shift() ?? []; return { ok: true, json: async () => ({ hits: r }) }; }; f.chiamate = chiamate; return f; };
 test('A1 filtro e ordine', async () => {

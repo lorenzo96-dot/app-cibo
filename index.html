@@ -5,13 +5,12 @@
 <body><main>
   <header><h1>App cibo</h1><p>Il voto dei prodotti per te: FODMAP, Nutri-Score e NOVA.</p><details><summary>Come leggere il voto</summary><p class="piccolo">Stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Monash sconsiglia i lettori di codici a barre perché ignorano porzione e lavorazione: usa colori e voto come promemoria, non come verdetto.</p></details></header>
   <section id="classifiche" aria-labelledby="tit-classifiche"><h2 id="tit-classifiche">Sono al supermercato</h2>
-    <p class="piccolo">I prodotti con il voto più alto fra quelli noti a Open Food Facts e segnalati in Italia, di qualunque marca. Non sono tutti i prodotti in vendita: i dati li scrivono gli utenti e l'elenco dei negozi è incompleto.</p>
-    <label for="negozio">In quale supermercato sei?</label><select id="negozio"><option value="">Tutti</option></select>
-    <p id="negozio-avviso" class="piccolo" hidden></p>
+    <p class="piccolo">I prodotti con il voto più alto fra quelli noti a Open Food Facts e segnalati in Italia, di qualunque marca. Solo prodotti italiani con dati completi. Non sono tutti i prodotti in vendita: i dati li scrivono gli utenti.</p>
     <label for="testo-classifica">Che cosa cerchi? (facoltativo)</label><input id="testo-classifica" type="search" autocomplete="off" placeholder="es. biscotti con cioccolato">
     <label for="tipologia">Tipo di prodotto</label><select id="tipologia"></select>
+    <div id="sottotipo-riga" hidden><label for="sottotipo">Tipo specifico</label><select id="sottotipo"></select></div>
     <button type="button" id="apri-classifica" class="grande">Mostra i migliori</button>
-    <p id="classifica-stato" role="status" class="piccolo"></p><button type="button" id="classifica-senza-negozio" class="secondario-chiaro" hidden>Cerca senza il filtro supermercato</button><div id="classifica-risultati"></div><button type="button" id="classifica-altri" class="secondario-chiaro" hidden>Mostra altri</button></section>
+    <p id="classifica-stato" role="status" class="piccolo"></p><div id="classifica-risultati"></div><button type="button" id="classifica-altri" class="secondario-chiaro" hidden>Mostra altri</button></section>
   <section aria-labelledby="tit-cerca"><h2 id="tit-cerca">Cerca un prodotto singolo</h2>
     <button type="button" id="scansiona" class="grande">Scansiona il codice a barre</button>
     <form id="codice-form"><label for="codice">Codice a barre</label><div class="riga"><input id="codice" inputmode="numeric" autocomplete="off" required><button>Cerca</button></div></form>
