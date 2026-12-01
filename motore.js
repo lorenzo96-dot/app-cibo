@@ -80,6 +80,7 @@ export function fotoProdotto(p) {
   const daSelezione = urlFoto(d.it) || urlFoto(d.en) || urlFoto(Object.values(d)[0]);
   return urlFoto(p?.image_front_url) || daSelezione || urlFoto(p?.image_ingredients_url) || urlFoto(p?.image_url);
 }
+export const servePrimaFoto = p => !!p && p.fonte === 'Open Food Facts' && /^\d{8,14}$/.test(String(p.codice ?? '')) && !p.foto_url && !p.foto_miniatura;
 export const nomeProdotto = p => [p?.product_name_it, p?.generic_name_it, p?.product_name, p?.generic_name].map(x => String(x ?? '').trim()).find(Boolean) ?? '';
 export function normalizzaRisultato(h) {
   const marca = (Array.isArray(h?.brands) ? h.brands.join(', ') : String(h?.brands ?? '')).replace(/(^|,\s*)[a-z]{2}:/gi, '$1');

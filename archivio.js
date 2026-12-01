@@ -29,6 +29,17 @@ function operazione(db, tabella, modo, esegui) {
 
 export const salvaProdotto = (db, prodotto) => operazione(db, 'prodotti', 'readwrite', store => store.put(prodotto));
 export const salvaOsservazione = (db, osservazione) => operazione(db, 'osservazioni', 'readwrite', store => store.add(osservazione));
+export function eliminaProdotto(db, codice) {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(['prodotti', 'osservazioni'], 'readwrite');
+    tx.objectStore('prodotti').delete(codice);
+    const cursore = tx.objectStore('osservazioni').openCursor();
+    cursore.onsuccess = () => { const c = cursore.result; if (c) { if (c.value.codice === codice) c.delete(); c.continue(); } };
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error || new Error('Eliminazione interrotta'));
+  });
+}
 export const tutti = (db, tabella) => {
   if (!tabelle.includes(tabella)) throw new Error('Tabella non valida');
   return operazione(db, tabella, 'readonly', store => store.getAll());

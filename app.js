@@ -1,5 +1,7 @@
-import { costruisciScheda, analizzaIngredienti, normalizzaRisultato } from './motore.js';
-import { apriArchivio, salvaProdotto, salvaOsservazione, cercaProdotti, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
+import { costruisciScheda, analizzaIngredienti, normalizzaRisultato, servePrimaFoto, fotoProdotto } from './motore.js';
+import { creaMiniatura } from './miniatura.js';
+import { preparaOffline } from './offline.js';
+import { apriArchivio, salvaProdotto, salvaOsservazione, cercaProdotti, eliminaProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { leggiTestoFoto } from './ocr.js';
 import { GRUPPI, STATI, FASI, normalizzaProfilo, applicaProfilo, coloreNutriscore } from './profilo.js';
 
@@ -9,10 +11,10 @@ const escape = testo => String(testo ?? '').replace(/[&<>"']/g, c => ({ '&':'&am
 let db, regole, corrente = null, stream = null, fotoUrl = null;
 // Foto del prodotto: se manca o non si carica resta un segnaposto, mai un errore (fase 4).
 function segnaposto(classe) { const s = document.createElement('span'); s.className = `${classe} segnaposto`; s.textContent = 'Nessuna foto'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Nessuna foto disponibile'); return s; }
-function immagine(url, classe, alt) {
-  if (!url) return segnaposto(classe);
+function immagine(url, classe, alt, riserva = '') {
+  if (!url) return riserva ? immagine(riserva, classe, alt) : segnaposto(classe);
   const img = document.createElement('img'); img.className = classe; img.alt = alt; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
-  img.addEventListener('error', () => img.replaceWith(segnaposto(classe)), { once: true });
+  img.addEventListener('error', () => img.replaceWith(riserva && riserva !== url ? immagine(riserva, classe, alt) : segnaposto(classe)), { once: true });
   img.src = url; return img;
 }
 async function scarica(url) {
@@ -64,7 +66,10 @@ function mostraScheda(s) {
   const nutri = coloreNutriscore(s.nutriscore);
   const motivi = f.motivi.length ? `<ul>${f.motivi.map(m => `<li><strong>${escape(m.termine)}</strong> (${escape(m.gruppo)}, ${escape(m.colore ?? m.livello)})<br><span class="piccolo">Fonte: ${escape(m.fonte)}</span></li>`).join('')}</ul>` : '';
   $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2><div class="indicatore ${escape(f.stato)}"><strong>FODMAP: ${escape(f.stato)}</strong><p>${escape(f.messaggio)}</p>${motivi}<p class="piccolo">Stima dagli ingredienti, non misura di laboratorio. Conta anche la porzione.</p></div><div class="nutri" aria-label="Nutri-Score ${escape(nutri.lettera)}"><span class="nutri-lettera" style="background:${nutri.colore}">${escape(nutri.lettera)}</span><span><strong>Nutri-Score</strong><br><span class="piccolo">${nutri.lettera === '?' ? 'non determinabile dai dati disponibili' : 'da A (migliore) a E'}</span></span></div><p class="scheda-riga"><strong>NOVA:</strong> ${escape(s.nova)}</p><p class="scheda-riga"><strong>Additivi:</strong> ${escape(s.additivi.elenco.join(', ') || 'nessuno dichiarato')}</p><p class="scheda-riga"><strong>Allergeni:</strong> ${escape(s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', '))}</p><details><summary>Ingredienti</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p></details>`;
-  $('scheda').prepend(immagine(s.foto_url, 'foto-prodotto', `Foto del prodotto ${s.nome || ''}`.trim()));
+  $('scheda').prepend(immagine(s.foto_url, 'foto-prodotto', `Foto del prodotto ${s.nome || ''}`.trim(), s.foto_miniatura));
+  if (s.fonte === 'Open Food Facts') completaFoto(s).catch(() => {});
+  const el = document.createElement('button'); el.type = 'button'; el.id = 'elimina-prodotto'; el.className = 'secondario'; el.textContent = 'Elimina questo prodotto';
+  el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);
   if (s.foto?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = s.foto; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
   if (!String(s.ingredienti ?? '').trim()) {
     const box = document.createElement('div'); box.className = 'indicatore arancione'; box.id = 'ingredienti-mancanti';
@@ -75,6 +80,36 @@ function mostraScheda(s) {
   }
   $('data').value = new Date().toISOString().slice(0, 10);
 }
+// Punto 6 e 8: foto per i prodotti vecchi e miniatura salvata per l'uso senza internet.
+async function completaFoto(p) {
+  if (!db || !navigator.onLine) return;
+  let cambiato = false; const nuovo = { ...p };
+  if (servePrimaFoto(p)) {
+    const r = await scarica(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(p.codice)}.json?fields=code,image_front_url,image_front_small_url,image_ingredients_url,image_url,selected_images`);
+    if (r.ok) { const u = fotoProdotto((await r.json())?.product); if (u) { nuovo.foto_url = u; cambiato = true; } }
+  }
+  if (nuovo.foto_url && !nuovo.foto_miniatura) { const m = await creaMiniatura(nuovo.foto_url); if (m) { nuovo.foto_miniatura = m; cambiato = true; } }
+  if (!cambiato) return;
+  await salvaProdotto(db, nuovo);
+  Object.assign(p, nuovo);
+  if (corrente?.codice === p.codice) { const vecchia = $('scheda').querySelector('.foto-prodotto'); if (vecchia) vecchia.replaceWith(immagine(nuovo.foto_url, 'foto-prodotto', `Foto del prodotto ${nuovo.nome || ''}`.trim(), nuovo.foto_miniatura)); }
+  await aggiornaArchivio();
+}
+async function eliminaCorrente(s) {
+  if (!db || !s?.codice) return;
+  if (!confirm(`Eliminare «${s.nome || 'questo prodotto'}» e le sue osservazioni dall'archivio? Non si può annullare.`)) return;
+  try {
+    await eliminaProdotto(db, s.codice);
+    corrente = null; $('scheda').hidden = true; $('scheda').replaceChildren(); $('osservazioni-sezione').hidden = true;
+    await aggiornaArchivio(); msg('Prodotto eliminato dall’archivio.');
+  } catch (errore) { msg(`Eliminazione non riuscita: ${errore.message}`); }
+}
+$('prepara-offline').addEventListener('click', async () => {
+  if (!confirm('Scarico circa 15 MB per leggere le etichette senza internet. Continuare?')) return;
+  const stato = $('offline-stato'); stato.textContent = 'Scarico in corso…';
+  try { await preparaOffline((n, tot) => { stato.textContent = `Scaricato ${n} file su ${tot}…`; }); stato.textContent = 'Fatto: la lettura delle etichette funziona anche senza internet.'; }
+  catch (e) { stato.textContent = `Non riuscito: ${e.message}. Riprova con il Wi-Fi.`; }
+});
 function apriFoto(base) {
   corrente = base ?? { codice: `foto-${Date.now()}` };
   $('nome-manuale').value = base?.nome ?? '';
@@ -179,7 +214,7 @@ async function aggiornaArchivio() {
   for (const p of prodotti) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
     const testo = document.createElement('span'); testo.textContent = `${p.nome || 'Senza nome'} (${p.codice})`;
-    b.append(immagine(p.foto_url, 'miniatura', ''), testo);
+    b.append(immagine(p.foto_miniatura || p.foto_url, 'miniatura', '', p.foto_miniatura ? p.foto_url : ''), testo);
     b.addEventListener('click', () => { mostraScheda(p); $('scheda').scrollIntoView({ behavior: 'smooth' }); });
     contenitore.append(b);
   }

@@ -9,3 +9,4 @@ details summary{cursor:pointer;padding:.3rem 0}
 .voce{display:flex;align-items:center;gap:.7rem;width:100%;margin:.3rem 0;text-align:left;white-space:normal;background:#f1f5f2;color:#20332f;border:1px solid #c9d4cc}
 .miniatura{width:56px;height:56px;flex:none;object-fit:contain;background:#fff;border-radius:8px}
 .miniatura.segnaposto{font-size:.65rem;padding:2px}
+.secondario{background:#fff;color:#8a2b24;border:1px solid #b5372e;margin-top:1rem}
