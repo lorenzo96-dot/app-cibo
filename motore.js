@@ -58,15 +58,18 @@ export function analizzaIngredienti(testo, regole, opzioni = {}) {
           const posizione = elenco.findIndex(x => contiene(x, t));
           livello = posizione >= 0 && posizione < regola.rosso_se_primi ? 'rosso' : 'arancione';
         }
+        // Fase 10 (L2): un alimento «medio» conta solo se è fra le prime voci dell'etichetta.
+        if (regola.solo_se_primi) {
+          const posizione = elenco.findIndex(x => contiene(x, t));
+          if (posizione < 0 || posizione >= regola.solo_se_primi) continue;
+        }
         motivi.push({ regola: regola.id, termine: String(termine).replace(/^~/, ''), livello, gruppo: regola.gruppo, fonte: regola.fonte });
       }
     }
   }
   const stato = motivi.some(m => m.livello === 'rosso') ? 'rosso'
-    : motivi.length ? 'arancione'
-    : String(opzioni?.verde?.fonte ?? '').trim() && String(opzioni?.verde?.porzione ?? '').trim() ? 'verde' : 'grigio';
-  const messaggio = stato === 'grigio' ? 'Nessun ingrediente a rischio trovato. FODMAP non verificato.'
-    : stato === 'verde' ? 'Porzione registrata con una fonte.'
+    : motivi.length ? 'arancione' : 'grigio';
+  const messaggio = stato === 'grigio' ? 'Nessun ingrediente a rischio trovato.'
     : stato === 'rosso' ? 'Ingredienti a rischio FODMAP individuati.'
     : 'Ingredienti da valutare o informazioni insufficienti.';
   return { stato, motivi, messaggio };

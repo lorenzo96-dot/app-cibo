@@ -59,7 +59,7 @@ test('I1/C1 la classifica scarta stranieri e incompleti, tiene gli idonei', asyn
 });
 test('I1/C1 le alternative scartano stranieri e incompleti anche senza filtro Italia', async () => {
   const base = { codice: '8999', categorie: ['en:biscuits'], fodmap: { stato: 'arancione' }, nutriscore: 'E', nova: 4 };
-  const f = finto([[p('8001', { nutriscore_grade: 'a', nova_group: 1 }), p('3002', { lang: 'fr', ingredients_text_it: '', ingredients_text: 'farine', nutriscore_grade: 'a', nova_group: 1 }), p('8003', { nutriscore_grade: 'a', nova_group: undefined })], [], []]);
+  const f = finto([[p('8001', { ingredients_text_it: 'riso, zucchero', nutriscore_grade: 'a', nova_group: 1 }), p('3002', { lang: 'fr', ingredients_text_it: '', ingredients_text: 'farine', nutriscore_grade: 'a', nova_group: 1 }), p('8003', { nutriscore_grade: 'a', nova_group: undefined })], [], []]);
   const alt = await cercaAlternative(base, regole, f);
   assert.deepEqual(alt.map(x => x.codice), ['8001']);
 });

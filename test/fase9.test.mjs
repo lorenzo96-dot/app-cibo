@@ -21,10 +21,10 @@ test('F3 né mancanti né avvisi citano la foto', () => {
 });
 
 // R: registro dei codici a barre
-const scheda = { trovato: true, codice: '8001', nome: 'Pasta', nutriscore: 'B', nova: 3, fodmap: { stato: 'verde' }, avvisoIdoneita: null };
+const scheda = { trovato: true, codice: '8001', nome: 'Pasta', nutriscore: 'B', nova: 3, fodmap: { stato: 'grigio' }, avvisoIdoneita: null };
 test('R1 voce con scheda trovata: campi e idoneo', () => {
   const v = nuovaVoce({ codice: '8001', origine: 'camera', esito: 'trovato', mostrato: true, scheda }, new Date('2026-12-02T10:00:00Z'));
-  assert.deepEqual(v, { ts: '2026-12-02T10:00:00.000Z', codice: '8001', origine: 'camera', esito: 'trovato', mostrato: true, nome: 'Pasta', nutriscore: 'B', nova: 3, fodmap: 'verde', idoneo: true, motivi: '' });
+  assert.deepEqual(v, { ts: '2026-12-02T10:00:00.000Z', codice: '8001', origine: 'camera', esito: 'trovato', mostrato: true, nome: 'Pasta', nutriscore: 'B', nova: 3, fodmap: 'grigio', idoneo: true, motivi: '' });
 });
 test('R1 voce non idonea: motivi dall’avviso; non trovato: campi vuoti', () => {
   const v = nuovaVoce({ codice: '1', origine: 'digitato', esito: 'trovato', mostrato: true, scheda: { ...scheda, avvisoIdoneita: 'Non entra: dati incompleti: NOVA.' } });

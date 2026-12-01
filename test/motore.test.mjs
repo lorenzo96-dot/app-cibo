@@ -73,22 +73,12 @@ test('C2c niente falsi positivi da pezzi di parola', () => {
   assert.equal(a.motivi.length, 0);
 });
 
-test('C2d nessun rischio trovato = grigio, mai verde', () => {
+test('C2d nessun rischio trovato = grigio (basso, stimato)', () => {
   const a = analizzaIngredienti('riso, acqua, sale', regole);
   assert.equal(a.stato, 'grigio');
-  assert.match(a.messaggio, /non verificat/i);
+  assert.match(a.messaggio, /Nessun ingrediente a rischio/i);
 });
 
-test('C3 verde solo con fonte e porzione registrate', () => {
-  const base = analizzaIngredienti('riso, acqua, sale', regole);
-  assert.notEqual(base.stato, 'verde');
-  assert.notEqual(analizzaIngredienti('riso', regole, { verde: { fonte: 'dietista' } }).stato, 'verde');
-  assert.notEqual(analizzaIngredienti('riso', regole, { verde: { porzione: '30 g' } }).stato, 'verde');
-  assert.notEqual(analizzaIngredienti('riso', regole, { verde: { fonte: '', porzione: '30 g' } }).stato, 'verde');
-  assert.equal(analizzaIngredienti('riso', regole, { verde: { fonte: 'dietista', porzione: '30 g' } }).stato, 'verde');
-  // un ingrediente a rischio batte il verde
-  assert.notEqual(analizzaIngredienti('aglio', regole, { verde: { fonte: 'x', porzione: '1 g' } }).stato, 'verde');
-});
 
 test('C4 ingredienti vuoti o assenti = arancione', () => {
   for (const t of ['', '   ', null, undefined]) {

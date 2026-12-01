@@ -10,7 +10,7 @@ import { parametroScan, codiceValido, vibra } from '../scansione.js';
 
 const regole = JSON.parse(readFileSync(new URL('../regole_fodmap.json', import.meta.url))).regole;
 const S = (stato, nutriscore, nova) => ({ fodmap: { stato }, nutriscore, nova });
-const STATI = ['rosso', 'arancione', 'grigio', 'verde'], NS = ['A', 'B', 'C', 'D', 'E', 'non determinabile'], NV = [1, 2, 3, 4, 'non determinabile'];
+const STATI = ['rosso', 'arancione', 'grigio'], NS = ['A', 'B', 'C', 'D', 'E', 'non determinabile'], NV = [1, 2, 3, 4, 'non determinabile'];
 const V = (...a) => calcolaVoto(S(...a)).voto;
 
 // O: osservazione personale tolta
@@ -26,7 +26,7 @@ test('O3 archivio ed esportazione tengono le osservazioni già salvate', () => {
 // V: tetti proporzionali
 test('V1-V4 tetti', () => {
   for (const n of NS) for (const v of NV) {
-    assert.ok(V('rosso', n, v) <= 39); assert.ok(V('arancione', n, v) <= 49); assert.ok(V('grigio', n, v) <= 74);
+    assert.ok(V('rosso', n, v) <= 39); assert.ok(V('arancione', n, v) <= 49);
     for (const s of STATI) if (n === 'D' || n === 'E') assert.ok(V(s, n, v) <= 49);
   }
 });
@@ -41,22 +41,20 @@ test('V6 scala proporzionale: l’arancione non si schiaccia più sul tetto', ()
   assert.ok(V('arancione', 'B', 2) < V('arancione', 'A', 1));
   const diversi = new Set(['A', 'B', 'C'].flatMap(n => [1, 2, 3].map(v => V('arancione', n, v))));
   assert.ok(diversi.size >= 6, `voti diversi: ${diversi.size}`);
-  assert.equal(V('rosso', 'A', 1), 39); assert.equal(V('grigio', 'A', 1), 74);
-  assert.equal(V('verde', 'A', 1), 100);
+  assert.equal(V('rosso', 'A', 1), 39); assert.equal(V('grigio', 'A', 1), 95);
 });
 test('V6b formule esatte', () => {
   assert.equal(V('rosso', 'C', 3), Math.round((18 + 11) * 39 / 50));
-  assert.equal(V('grigio', 'B', 2), Math.round((35 + 24 + 17) * 74 / 85));
+  assert.equal(V('grigio', 'B', 2), Math.round(45 + 24 + 17));
 });
 test('V8 casi noti', () => {
-  assert.equal(calcolaVoto(S('verde', 'A', 1)).fascia.nome, 'Eccellente');
-  assert.equal(calcolaVoto(S('grigio', 'A', 1)).fascia.nome, 'Buono');
+  assert.equal(calcolaVoto(S('grigio', 'A', 1)).fascia.nome, 'Eccellente');
   assert.equal(calcolaVoto(S('arancione', 'E', 4)).fascia.nome, 'Scarso');
   assert.equal(calcolaVoto(S('rosso', 'E', 4)).fascia.nome, 'Scarso');
 });
 test('V9 dato mancante = caso peggiore, provvisorio, intero 0-100', () => {
   for (const s of STATI) for (const n of NS) for (const v of NV) { const x = V(s, n, v); assert.ok(Number.isInteger(x) && x >= 0 && x <= 100); }
-  assert.equal(calcolaVoto(S('verde', 'non determinabile', 'non determinabile')).provvisorio, true);
+  assert.equal(calcolaVoto(S('grigio', 'non determinabile', 'non determinabile')).provvisorio, true);
   for (const s of STATI) assert.ok(V(s, 'non determinabile', 1) <= V(s, 'B', 1));
 });
 test('V10 la spiegazione descrive la scala', () => {

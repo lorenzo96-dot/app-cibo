@@ -35,7 +35,7 @@ test('F5 aromi restano arancioni, mai rosso né grigio', () => {
 });
 test('F6 le regole non decise hanno il motivo scritto; datteri tolti; burro tolto', () => {
   const termini = regole.flatMap(r => r.termini).join('|');
-  assert.ok(!/datter|dattero/.test(termini));
+  // fase 10: datteri rientrano come «alto» per il video (R16), per richiesta di Lorenzo 01/12/2026
   assert.ok(!/(^|\|)burro(\||$)/.test(termini));
   for (const r of regole.filter(r => r.fonte_diretta === false || r.id === 'R07')) assert.ok(r.note.length > 40, r.id);
 });

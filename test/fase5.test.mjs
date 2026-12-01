@@ -8,19 +8,19 @@ import { costruisciScheda } from '../motore.js';
 
 const regole = JSON.parse(readFileSync(new URL('../regole_fodmap.json', import.meta.url))).regole;
 const S = (stato, nutriscore, nova) => ({ fodmap: { stato }, nutriscore, nova });
-const STATI = ['rosso', 'arancione', 'grigio', 'verde'], NS = ['A', 'B', 'C', 'D', 'E', 'non determinabile'], NV = [1, 2, 3, 4, 'non determinabile'];
+const STATI = ['rosso', 'arancione', 'grigio'], NS = ['A', 'B', 'C', 'D', 'E', 'non determinabile'], NV = [1, 2, 3, 4, 'non determinabile'];
 
 test('V1 rosso mai sopra 39', () => { for (const n of NS) for (const v of NV) assert.ok(calcolaVoto(S('rosso', n, v)).voto <= 39, `${n}${v}`); });
 test('V2 arancione mai sopra 49', () => { for (const n of NS) for (const v of NV) assert.ok(calcolaVoto(S('arancione', n, v)).voto <= 49); });
-test('V9 non verificato mai sopra 74, mai Eccellente', () => { for (const n of NS) for (const v of NV) assert.ok(calcolaVoto(S('grigio', n, v)).voto <= 74); });
+test('V9 (fase 10) dato mancante mai sopra 74, mai Eccellente', () => { for (const n of NS) for (const v of NV) { const r = calcolaVoto(S('grigio', n, v)); if (r.provvisorio) assert.ok(r.voto <= 74); } });
 test('V10 un dato mancante non alza mai il voto', () => {
   for (const s of STATI) { for (const v of NV) for (const n of ['A', 'B', 'C']) assert.ok(calcolaVoto(S(s, 'non determinabile', v)).voto <= calcolaVoto(S(s, n, v)).voto); for (const n of NS) for (const v of [1, 2, 3, 4]) assert.ok(calcolaVoto(S(s, n, 'non determinabile')).voto <= calcolaVoto(S(s, n, v)).voto); }
 });
 test('V3 Nutri-Score D/E mai sopra 49', () => { for (const s of STATI) for (const n of ['D', 'E']) for (const v of NV) assert.ok(calcolaVoto(S(s, n, v)).voto <= 49); });
 test('V4 mancanti: intero 0-100, caso peggiore', () => {
   for (const s of STATI) for (const n of NS) for (const v of NV) { const x = calcolaVoto(S(s, n, v)).voto; assert.ok(Number.isInteger(x) && x >= 0 && x <= 100); }
-  assert.equal(calcolaVoto(S('verde', 'non determinabile', 'non determinabile')).voto, 54);
-  assert.equal(calcolaVoto(S('verde', 'non determinabile', 'non determinabile')).provvisorio, true);
+  assert.equal(calcolaVoto(S('grigio', 'non determinabile', 'non determinabile')).voto, 49);
+  assert.equal(calcolaVoto(S('grigio', 'non determinabile', 'non determinabile')).provvisorio, true);
 });
 test('V5 monotonia', () => {
   for (const s of STATI) for (const v of NV) for (let i = 0; i < 4; i++) assert.ok(calcolaVoto(S(s, 'ABCDE'[i], v)).voto >= calcolaVoto(S(s, 'ABCDE'[i + 1], v)).voto);
@@ -31,10 +31,9 @@ test('V6 fasce ai bordi', () => {
   for (const [n, nome] of nomi) assert.equal(fasciaVoto(n).nome, nome, String(n));
 });
 test('V7 casi noti', () => {
-  assert.equal(calcolaVoto(S('verde', 'A', 1)).fascia.nome, 'Eccellente');
-  assert.equal(calcolaVoto(S('grigio', 'A', 1)).fascia.nome, 'Buono');
+  assert.equal(calcolaVoto(S('grigio', 'A', 1)).fascia.nome, 'Eccellente');
   assert.equal(calcolaVoto(S('rosso', 'E', 4)).fascia.nome, 'Scarso');
-  assert.equal(calcolaVoto(S('grigio', 'A', 1)).voto, 74);
+  assert.equal(calcolaVoto(S('grigio', 'A', 1)).voto, 95);
 });
 test('V8 spiegazione presente', () => {
   const v = calcolaVoto(S('rosso', 'A', 1));
@@ -108,8 +107,8 @@ test('A8 una sola categoria in comune: scartato', async () => {
 });
 
 test('A9 mai FODMAP peggiore del prodotto di partenza', async () => {
-  const verde = { ...base, fodmap: { ...base.fodmap, stato: 'verde' }, nutriscore: 'C', nova: 3 };
-  const r = await cercaAlternative(verde, regole, finto([[hit('2', 'pomodoro', 'a', 1)], [], []]));
+  const verde = { ...base, fodmap: { ...base.fodmap, stato: 'grigio' }, nutriscore: 'C', nova: 3 };
+  const r = await cercaAlternative(verde, regole, finto([[hit('2', 'aglio', 'a', 1)], [], []]));
   assert.deepEqual(r, []);
 });
 
