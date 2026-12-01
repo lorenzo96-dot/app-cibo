@@ -958,7 +958,9 @@
     "soy milk",
     "broad beans",
     "kidney beans",
-    "black-eyed peas"
+    "black-eyed peas",
+    "fagiolo",
+    "fava"
    ],
    "note": "Legumi alti per il video: alto se fra le prime 3 voci. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
    "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",
@@ -990,7 +992,9 @@
     "dado per brodo",
     "stock cube",
     "bouillon cube",
-    "taro"
+    "taro",
+    "carciofo",
+    "asparago"
    ],
    "note": "Verdure alte per il video: alto se fra le prime 3 voci. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
    "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",
@@ -1030,7 +1034,17 @@
     "succo di mele",
     "apple juice",
     "cocco farina",
-    "farina di cocco"
+    "farina di cocco",
+    "dattero",
+    "anacardo",
+    "noci di acagiù",
+    "acagiù",
+    "noce di anacardo",
+    "noci di anacardio",
+    "anacardio",
+    "pistacchio",
+    "susina",
+    "mora"
    ],
    "note": "Frutta secca, frutta e dolcificanti alti per il video: alto se fra le prime 3 voci. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
    "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",

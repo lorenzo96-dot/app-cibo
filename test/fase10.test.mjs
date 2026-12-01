@@ -75,3 +75,6 @@ test('L7 ingrediente generico «vegetale» o «verdura» fra i primi: incerto (m
   assert.equal(st('riso, olio vegetale, sale'), 'grigio');
   assert.equal(st('riso, acqua, sale, olio, aceto, zucchero, verdura'), 'grigio');
 });
+test('L1c varianti e singolari (trovato in prova sul sito: «Noci di acagiù»)', () => {
+  for (const t of ['noci di acagiù', 'anacardo', 'dattero', 'pistacchio', 'susina', 'mora', 'fava', 'carciofo', 'asparago', 'fagiolo', 'noce di anacardo']) assert.notEqual(st(`${t}, acqua`), 'grigio', t);
+});
