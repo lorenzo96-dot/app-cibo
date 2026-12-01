@@ -21,7 +21,7 @@ details summary{cursor:pointer;padding:.3rem 0}
 .grande{display:block;width:100%;font-size:1.25rem;padding:1rem;margin:.4rem 0 .8rem}
 #scanner{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #scanner[hidden]{display:none}
-#scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scanner video{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;object-fit:cover}
 #scanner .mirino{position:relative;width:78%;max-width:420px;height:36%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 100vmax #0006}
 #scanner p{position:absolute;left:0;right:0;bottom:5.5rem;margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}
 #scanner-chiudi{position:absolute;left:50%;transform:translateX(-50%);bottom:1.2rem;font-size:1.1rem;padding:.8rem 2rem}

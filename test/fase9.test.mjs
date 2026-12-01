@@ -63,8 +63,13 @@ test('R1/R2 pagina e app: registro collegato, pulsante esporta, conteggio, SW v2
   const html = file('index.html'), app = file('app.js'), sw = file('sw.js');
   assert.ok(html.includes('id="esporta-registro"') && html.includes('id="registro-conta"'));
   assert.ok(app.includes("from './registro.js'") && /registra\(/.test(app));
-  assert.ok(/app-cibo-static-v2[45]/.test(sw) && sw.includes('registro.js'));
+  assert.ok(/app-cibo-static-v2[456]/.test(sw) && sw.includes('registro.js'));
 });
 test('R1 un 404 di Open Food Facts è «non trovato», non un errore del servizio', () => {
   const app = file('app.js'); assert.ok(/risposta\.status !== 404/.test(app) && /status === 404 \? \{ status: 0 \}/.test(app));
+});
+test('V1 fotocamera: l’anteprima riempie tutto lo schermo (niente max-height né margine ereditati da video{})', () => {
+  const css = file('style.css'); const r = css.match(/#scanner video\{([^}]*)\}/)?.[1] ?? '';
+  assert.ok(/position:absolute/.test(r) && /inset:0/.test(r) && /width:100%/.test(r) && /height:100%/.test(r) && /object-fit:cover/.test(r));
+  assert.ok(/max-height:none/.test(r) && /margin:0/.test(r));
 });

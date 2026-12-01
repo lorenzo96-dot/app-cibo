@@ -121,7 +121,7 @@ test('C2 la scheda di un prodotto incompleto o non italiano porta un avviso', as
 });
 test('T pagina: tipo specifico presente e classifica lo usa', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
-  assert.ok(html.includes('id="sottotipo"') && app.includes('sottotipi')); assert.ok(/v2[2345]/.test(readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));
+  assert.ok(html.includes('id="sottotipo"') && app.includes('sottotipi')); assert.ok(/v2[23456]/.test(readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));
   assert.ok(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes('idoneita.js'));
 });
 test('C2 la richiesta della scheda chiede i campi usati dall’avviso (paesi, negozi, valori Nutri-Score)', () => {
