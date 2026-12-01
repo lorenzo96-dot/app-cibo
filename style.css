@@ -28,3 +28,11 @@ details summary{cursor:pointer;padding:.3rem 0}
 .secondario-chiaro{background:#fff;color:#20332f;border:1px solid #c9d4cc;width:100%;margin-top:.5rem}
 .piccolo{font-size:.85rem}
 .riga-dett{display:block;font-size:.8rem;color:#3b5149;margin-top:.15rem}
+
+/* fase 7: uso da telefono */
+html,body{overflow-x:hidden}main,section,input,select,button{max-width:100%}
+button,.bottone,input:not([type=file]),select,summary{min-height:44px}
+.grande{width:100%;font-size:1.1rem;font-weight:700;margin:.6rem 0}
+summary{display:flex;align-items:center;font-weight:700}
+#classifiche{border:2px solid #245b50}
+header p{margin:.2rem 0}

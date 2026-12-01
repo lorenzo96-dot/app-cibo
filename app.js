@@ -7,7 +7,7 @@ import { calcolaVoto, coloreNutriscore, FASCE, PESI } from './voto.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
 import { NEGOZI, AVVISO_NEGOZI } from './negozi.js';
-import { TIPOLOGIE, cercaClassifica, blocco } from './classifiche.js';
+import { TIPOLOGIE, TUTTI, cercaClassifica, blocco } from './classifiche.js';
 import { parametroScan, codiceValido, vibra } from './scansione.js';
 
 const $ = id => document.getElementById(id);
@@ -221,7 +221,7 @@ selNegozio.addEventListener('change', () => {
   mostraAvvisoNegozio(); classifica = null; $('classifica-risultati').replaceChildren(); $('classifica-altri').hidden = true; $('classifica-stato').textContent = '';
   if (corrente?.codice && !$('scheda').hidden && corrente.categorie?.length) caricaAlternative(corrente).catch(() => {});
 });
-for (const t of TIPOLOGIE) { const o = document.createElement('option'); o.value = t.id; o.textContent = t.nome; $('tipologia').append(o); }
+for (const t of [TUTTI, ...TIPOLOGIE]) { const o = document.createElement('option'); o.value = t.id; o.textContent = t.nome; $('tipologia').append(o); }
 let classifica = null;
 function rigaClassifica(r, posizione) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
@@ -241,16 +241,18 @@ function mostraBloccoClassifica() {
   const c = classifica; const b = blocco(c.righe, c.pagina);
   b.righe.forEach((r, i) => $('classifica-risultati').append(rigaClassifica(r, c.pagina * 10 + i + 1)));
   c.pagina++; $('classifica-altri').hidden = !b.ancora;
-  $('classifica-stato').textContent = `${Math.min(c.pagina * 10, c.righe.length)} di ${c.righe.length} prodotti trovati.${negozio ? ' ' + AVVISO_NEGOZI : ''}`;
+  $('classifica-stato').textContent = `${Math.min(c.pagina * 10, c.righe.length)} di ${c.righe.length} prodotti trovati${negozio ? ' (solo quelli segnalati per questo supermercato)' : ''}.${negozio ? ' ' + AVVISO_NEGOZI : ''}`;
 }
+$('classifica-senza-negozio').addEventListener('click', () => { selNegozio.value = ''; selNegozio.dispatchEvent(new Event('change')); $('apri-classifica').click(); });
 $('apri-classifica').addEventListener('click', async () => {
-  const tip = TIPOLOGIE.find(t => t.id === $('tipologia').value); if (!tip || !regole) return;
+  $('classifica-senza-negozio').hidden = true;
+  const tip = [TUTTI, ...TIPOLOGIE].find(t => t.id === $('tipologia').value); if (!tip || !regole) return;
   const box = $('classifica-risultati'); box.replaceChildren(); $('classifica-altri').hidden = true; classifica = null;
   if (!navigator.onLine) { $('classifica-stato').textContent = 'Servono internet.'; return; }
   $('classifica-stato').textContent = 'Cerco i prodotti… (può richiedere qualche secondo)'; $('apri-classifica').disabled = true;
-  const r = await cercaClassifica(tip, negozio, regole, scarica);
+  const r = await cercaClassifica(tip, negozio, regole, scarica, { testo: $('testo-classifica').value });
   $('apri-classifica').disabled = false;
-  if (!r.righe.length) { $('classifica-stato').textContent = r.errore ? `Classifica non disponibile: ${r.errore}. Riprova fra poco.` : `Nessun prodotto con dati completi trovato${negozio ? ' per questo supermercato (il campo negozi è incompleto)' : ''}.`; return; }
+  if (!r.righe.length) { $('classifica-stato').textContent = r.errore ? `Classifica non disponibile: ${r.errore}. Riprova fra poco.` : `Nessun prodotto con dati completi trovato${negozio ? ' per questo supermercato (il campo negozi è incompleto: non vuol dire che non ci sia)' : ''}.`; $('classifica-senza-negozio').hidden = !negozio; return; }
   classifica = { righe: r.righe, pagina: 0 }; mostraBloccoClassifica();
 });
 $('classifica-altri').addEventListener('click', () => { if (classifica) mostraBloccoClassifica(); });

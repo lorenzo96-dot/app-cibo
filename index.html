@@ -3,15 +3,23 @@
 <meta name="theme-color" content="#245b50"><link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><title>App cibo</title></head>
 <body><main>
-  <header><h1>App cibo</h1><p>Consulta gli ingredienti e controlla il voto dei prodotti e salvali sul telefono.</p><p>Stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Monash sconsiglia i lettori di codici a barre perché ignorano porzione e lavorazione: usa colori e voto come promemoria, non come verdetto.</p></header>
-  <section aria-labelledby="tit-cerca"><h2 id="tit-cerca">Cerca un prodotto</h2>
+  <header><h1>App cibo</h1><p>Il voto dei prodotti per te: FODMAP, Nutri-Score e NOVA.</p><details><summary>Come leggere il voto</summary><p class="piccolo">Stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Monash sconsiglia i lettori di codici a barre perché ignorano porzione e lavorazione: usa colori e voto come promemoria, non come verdetto.</p></details></header>
+  <section id="classifiche" aria-labelledby="tit-classifiche"><h2 id="tit-classifiche">Sono al supermercato</h2>
+    <p class="piccolo">I prodotti con il voto più alto fra quelli di Open Food Facts venduti in Italia, di qualunque marca. I dati li scrivono gli utenti: l'elenco dei negozi è incompleto.</p>
+    <label for="negozio">In quale supermercato sei?</label><select id="negozio"><option value="">Tutti</option></select>
+    <p id="negozio-avviso" class="piccolo" hidden></p>
+    <label for="testo-classifica">Che cosa cerchi? (facoltativo)</label><input id="testo-classifica" type="search" autocomplete="off" placeholder="es. biscotti con cioccolato">
+    <label for="tipologia">Tipo di prodotto</label><select id="tipologia"></select>
+    <button type="button" id="apri-classifica" class="grande">Mostra i migliori</button>
+    <p id="classifica-stato" role="status" class="piccolo"></p><button type="button" id="classifica-senza-negozio" class="secondario-chiaro" hidden>Cerca senza il filtro supermercato</button><div id="classifica-risultati"></div><button type="button" id="classifica-altri" class="secondario-chiaro" hidden>Mostra altri</button></section>
+  <section aria-labelledby="tit-cerca"><h2 id="tit-cerca">Cerca un prodotto singolo</h2>
     <button type="button" id="scansiona" class="grande">Scansiona il codice a barre</button>
     <form id="codice-form"><label for="codice">Codice a barre</label><div class="riga"><input id="codice" inputmode="numeric" autocomplete="off" required><button>Cerca</button></div></form>
     <form id="nome-form"><label for="nome-cerca">Oppure cerca per nome (Open Food Facts, serve internet)</label><div class="riga"><input id="nome-cerca" type="search" autocomplete="off" placeholder="es. nutella" required><button>Cerca per nome</button></div></form>
     <div id="nome-risultati"></div>
     <p id="messaggio" role="status"></p>
   </section>
-  <section aria-labelledby="tit-foto-sempre"><h2 id="tit-foto-sempre">Fotografa un'etichetta</h2><p>Per un prodotto non in banca dati: fotografa l'elenco ingredienti.</p><button type="button" id="apri-foto">Fotografa l'etichetta</button></section>
+  <section><details><summary id="tit-foto-sempre">Fotografa un'etichetta</summary><p>Per un prodotto non in banca dati: fotografa l'elenco ingredienti.</p><button type="button" id="apri-foto">Fotografa l'etichetta</button></details></section>
   <section id="leggenda" aria-labelledby="tit-leggenda"><details id="leggenda-box"><summary id="tit-leggenda"><strong>Leggenda: cosa significano colori, lettere e voto</strong></summary>
     <h3>Voto da 0 a 100</h3>
     <p>Un solo numero per scegliere in fretta. Più è alto, meglio è per te. Fasce: <span class="chip" style="background:#1e8f4e">75-100 Eccellente</span> <span class="chip" style="background:#85bb2f">50-74 Buono</span> <span class="chip" style="background:#ee8100">25-49 Mediocre</span> <span class="chip" style="background:#e63e11">0-24 Scarso</span></p>
@@ -32,14 +40,8 @@
     <div class="affiancati"><img id="anteprima" alt="Foto dell'etichetta" hidden><div><label for="testo-etichetta">Ingredienti trascritti</label><textarea id="testo-etichetta" rows="8"></textarea><p id="ocr-avviso">Se il riconoscimento locale non è disponibile, trascrivi gli ingredienti a mano.</p></div></div>
     <label for="nome-manuale">Nome prodotto</label><input id="nome-manuale"><button id="conferma-foto" type="button">Conferma e salva</button>
   </section>
-  <section id="classifiche" aria-labelledby="tit-classifiche"><h2 id="tit-classifiche">Classifiche per tipologia</h2>
-    <p class="piccolo">I prodotti con il voto più alto per tipologia, fra quelli di Open Food Facts venduti in Italia. Non sono tutti i prodotti esistenti: i dati li scrivono gli utenti e l'elenco dei negozi è incompleto.</p>
-    <label for="negozio">Supermercato (vale anche per le alternative)</label><select id="negozio"><option value="">Tutti</option></select>
-    <p id="negozio-avviso" class="piccolo" hidden></p>
-    <label for="tipologia">Tipologia</label><div class="riga"><select id="tipologia"></select><button type="button" id="apri-classifica">Mostra classifica</button></div>
-    <p id="classifica-stato" role="status" class="piccolo"></p><div id="classifica-risultati"></div><button type="button" id="classifica-altri" class="secondario-chiaro" hidden>Mostra altri</button></section>
-  <section aria-labelledby="tit-offline"><h2 id="tit-offline">Uso senza internet</h2><p>Le schede salvate si vedono anche senza internet. Per leggere le etichette fotografate senza internet, scarica in anticipo il lettore (circa 15 MB, meglio con il Wi-Fi).</p><button type="button" id="prepara-offline">Prepara l'uso senza internet</button><p id="offline-stato" role="status"></p></section>
-  <section aria-labelledby="tit-archivio"><h2 id="tit-archivio">Archivio</h2><label for="ricerca">Cerca fra i prodotti salvati sul telefono</label><input id="ricerca" type="search"><div id="risultati"></div>
+  <section><details><summary id="tit-offline">Uso senza internet</summary><p>Le schede salvate si vedono anche senza internet. Per leggere le etichette fotografate senza internet, scarica in anticipo il lettore (circa 15 MB, meglio con il Wi-Fi).</p><button type="button" id="prepara-offline">Prepara l'uso senza internet</button><p id="offline-stato" role="status"></p></details></section>
+  <section><details><summary id="tit-archivio">Archivio</summary><label for="ricerca">Cerca fra i prodotti salvati sul telefono</label><input id="ricerca" type="search"><div id="risultati"></div>
     <div class="riga"><button id="esporta" type="button">Esporta</button><label class="bottone" for="importa">Importa</label><input id="importa" type="file" accept="application/json,.json"></div>
-    <p>Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></section>
+    <p>Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></details></section>
 </main><div id="scanner" hidden role="dialog" aria-label="Scansione del codice a barre"><video id="video" autoplay playsinline muted></video><div class="mirino" aria-hidden="true"></div><p id="scanner-msg" role="status">Inquadra il codice a barre.</p><button type="button" id="scanner-chiudi">Chiudi</button></div><button type="button" id="apri-leggenda" class="leggenda-fissa" aria-label="Apri la leggenda">Leggenda</button><script type="module" src="./app.js"></script></body></html>

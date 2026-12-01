@@ -1,4 +1,4 @@
-const CACHE = 'app-cibo-static-v19';
+const CACHE = 'app-cibo-static-v20';
 const FILE = ['./', './index.html', './style.css', './app.js', './motore.js', './voto.js', './nutrienti.js', './alternative.js', './negozi.js', './classifiche.js', './scansione.js', './archivio.js',
   './archivio_dati.js', './ocr.js', './offline.js', './miniatura.js', './regole_fodmap.json', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', evento => {
