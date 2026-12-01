@@ -155,8 +155,9 @@ async function cercaCodice(codice, origine = 'elenco') {
   try {
     const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(codice)}.json?fields=${fields}`;
     const risposta = await scarica(url);
-    if (!risposta.ok) throw new Error(`Servizio non disponibile (${risposta.status})`);
-    const scheda = costruisciScheda(await risposta.json(), regole);
+    // Open Food Facts risponde 404 a un codice che non conosce: è «non trovato», non un guasto del servizio (fase 9, riga datata in CRITERI).
+    if (!risposta.ok && risposta.status !== 404) throw new Error(`Servizio non disponibile (${risposta.status})`);
+    const scheda = costruisciScheda(risposta.status === 404 ? { status: 0 } : await risposta.json(), regole);
     if (!scheda.trovato) { registra(localStorage, { codice, origine, esito: 'non_trovato', mostrato: false }); aggiornaRegistro(); corrente = { codice }; $('scheda').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
     mostraScheda(scheda);
     registra(localStorage, { codice, origine, esito: 'trovato', mostrato: true, scheda }); aggiornaRegistro();
