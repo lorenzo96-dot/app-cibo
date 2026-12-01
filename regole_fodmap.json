@@ -1122,6 +1122,45 @@
     "wine vinegar"
    ],
    "fonte_diretta": false
+  },
+  {
+   "id": "R19",
+   "gruppo": "generico",
+   "livello": "arancione",
+   "livello_video": "medio",
+   "solo_se_primi": 3,
+   "termini": [
+    "vegetale",
+    "vegetali",
+    "verdura",
+    "verdure",
+    "ortaggi",
+    "vegetable",
+    "vegetables"
+   ],
+   "esclusioni": [
+    "olio",
+    "oli",
+    "grasso",
+    "grassi",
+    "fibra",
+    "fibre",
+    "proteine",
+    "proteina",
+    "estratto",
+    "estratti",
+    "carbone",
+    "colorante",
+    "coloranti",
+    "vegetable oil",
+    "vegetable fat",
+    "vegetable protein",
+    "vegetable oils"
+   ],
+   "note": "Ingrediente troppo generico (per esempio «Vegetale 100%»): non si può dire cosa contiene, quindi il prodotto resta medio se compare fra le prime 3 voci. Regola prudenziale della fase 10, non dal video.",
+   "fonte": "Stima dal video Fomappi per la logica (livello per alimento); regola prudenziale della fase 10 per gli ingredienti generici, nessuna fonte pubblica",
+   "fonte_diretta": false,
+   "data_fonte": "2026-12-01"
   }
  ],
  "traduzioni": "termini_tradotti, esclusioni_tradotte e frasi_neutre_tradotte (fr, es, de) sono la traduzione dei termini italiani della stessa regola, con lo stesso livello e la stessa fonte. Un termine con «~» vale anche dentro una parola (composti tedeschi). Generati da fase3/traduzioni_regole.mjs; revisione di altra famiglia in fase3/PARERE.md."

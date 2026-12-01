@@ -69,3 +69,9 @@ test('L2 il grano pesa per posizione', () => {
   assert.equal(st('semola di grano duro, acqua'), 'rosso');
   assert.equal(st('acqua, sale, olio, zucchero, semola di grano duro'), 'arancione');
 });
+test('L7 ingrediente generico «vegetale» o «verdura» fra i primi: incerto (medio), non basso', () => {
+  assert.equal(st('Vegetale 100%'), 'arancione');
+  assert.equal(st('verdure, acqua'), 'arancione');
+  assert.equal(st('riso, olio vegetale, sale'), 'grigio');
+  assert.equal(st('riso, acqua, sale, olio, aceto, zucchero, verdura'), 'grigio');
+});
