@@ -8,6 +8,7 @@ import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
 import { AVVISO_CLASSIFICA } from './idoneita.js';
 import { TIPOLOGIE, TUTTI, cercaClassifica, blocco, sottotipi, trovaTipologia } from './classifiche.js';
+import { registra, leggiRegistro, distinti, inCsv } from './registro.js';
 import { parametroScan, codiceValido, vibra } from './scansione.js';
 
 const $ = id => document.getElementById(id);
@@ -145,7 +146,7 @@ function apriFoto(base) {
   $('foto-sezione').hidden = false; $('foto-sezione').scrollIntoView({ behavior: 'smooth' }); $('foto').click();
 }
 
-async function cercaCodice(codice) {
+async function cercaCodice(codice, origine = 'elenco') {
   if (!db || !regole) return msg('App non pronta. Ricarica la pagina.');
   if (!/^\d{8,14}$/.test(codice)) return msg('Inserisci un codice a barre di 8–14 cifre.');
   fermaCamera();
@@ -156,12 +157,13 @@ async function cercaCodice(codice) {
     const risposta = await scarica(url);
     if (!risposta.ok) throw new Error(`Servizio non disponibile (${risposta.status})`);
     const scheda = costruisciScheda(await risposta.json(), regole);
-    if (!scheda.trovato) { corrente = { codice }; $('scheda').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
+    if (!scheda.trovato) { registra(localStorage, { codice, origine, esito: 'non_trovato', mostrato: false }); aggiornaRegistro(); corrente = { codice }; $('scheda').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
     mostraScheda(scheda);
+    registra(localStorage, { codice, origine, esito: 'trovato', mostrato: true, scheda }); aggiornaRegistro();
     await salvaProdotto(db, { ...scheda, fonte: 'Open Food Facts', salvato_il: new Date().toISOString() });
     await aggiornaArchivio();
     msg('Scheda salvata sul telefono.');
-  } catch (errore) { msg(`Ricerca non riuscita: ${errore.message}. I prodotti salvati restano nell’archivio.`); }
+  } catch (errore) { registra(localStorage, { codice, origine, esito: 'errore', mostrato: false }); aggiornaRegistro(); msg(`Ricerca non riuscita: ${errore.message}. I prodotti salvati restano nell’archivio.`); }
 }
 
 $('nome-form').addEventListener('submit', async e => {
@@ -186,7 +188,7 @@ $('nome-form').addEventListener('submit', async e => {
 $('apri-foto').addEventListener('click', () => apriFoto(null));
 
 function fermaCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('video').srcObject = null; $('scanner').hidden = true; document.body.style.overflow = ''; }
-$('codice-form').addEventListener('submit', e => { e.preventDefault(); cercaCodice($('codice').value.trim()); });
+$('codice-form').addEventListener('submit', e => { e.preventDefault(); cercaCodice($('codice').value.trim(), 'digitato'); });
 async function avviaScansione() {
   if (!('BarcodeDetector' in window) || !navigator.mediaDevices?.getUserMedia) return msg('Scansione non disponibile in questo browser. Inserisci il codice a mano.');
   try {
@@ -198,7 +200,7 @@ async function avviaScansione() {
       try {
         const codici = await detector.detect($('video'));
         const codice = codici.map(c => codiceValido(c.rawValue)).find(Boolean);
-        if (codice) { vibra(navigator); $('codice').value = codice; fermaCamera(); await cercaCodice(codice); return; } // ricerca subito alla lettura
+        if (codice) { vibra(navigator); $('codice').value = codice; fermaCamera(); await cercaCodice(codice, 'camera'); return; } // ricerca subito alla lettura
       } catch { fermaCamera(); msg('Scansione non riuscita. Inserisci il codice a mano.'); return; }
       if (stream) setTimeout(tenta, 150);
     };
@@ -293,6 +295,22 @@ async function aggiornaArchivio() {
   }
 }
 $('ricerca').addEventListener('input', () => aggiornaArchivio().catch(e => msg(e.message)));
+// Fase 9 (D1313): registro automatico dei codici cercati; unico gesto di Lorenzo: «Esporta registro» a fine raccolta.
+const OBIETTIVO_CODICI = 120;
+function aggiornaRegistro() {
+  try { const l = leggiRegistro(localStorage); $('registro-conta').textContent = `Registrati ${distinti(l)} codici su circa ${OBIETTIVO_CODICI} (${l.length} ricerche in tutto).`; } catch { /* mai bloccare */ }
+}
+function scarica_file(nome, testo, tipo) {
+  const url = URL.createObjectURL(new Blob([testo], { type: tipo })); const a = document.createElement('a'); a.href = url; a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('esporta-registro').addEventListener('click', () => {
+  const l = leggiRegistro(localStorage); if (!l.length) return msg('Il registro è ancora vuoto.');
+  const giorno = new Date().toISOString().slice(0, 10);
+  scarica_file(`registro-codici-${giorno}.json`, JSON.stringify(l, null, 1), 'application/json');
+  setTimeout(() => scarica_file(`registro-codici-${giorno}.csv`, inCsv(l), 'text/csv'), 400);
+  msg(`Registro esportato: ${l.length} righe (due file, JSON e CSV).`);
+});
+aggiornaRegistro();
 $('esporta').addEventListener('click', async () => {
   try { const blob = new Blob([await esportaDati(db)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'app-cibo-archivio.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
   catch (e) { msg(`Esportazione non riuscita: ${e.message}`); }

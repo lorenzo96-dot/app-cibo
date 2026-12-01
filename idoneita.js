@@ -1,4 +1,4 @@
-// Fase 8 (D1305): chi può entrare in classifiche e alternative. Criteri I e C in work/app-cibo-fase8-20261201/CRITERI.md della Control Room.
+// Fase 9 (D1313): la foto non è più nella soglia (CRITERI F1). Fase 8 (D1305): chi può entrare in classifiche e alternative. Criteri I e C in work/app-cibo-fase8-20261201/CRITERI.md della Control Room.
 import { nomiNegozi, NEGOZI } from './negozi.js';
 const norm = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const lista = v => (Array.isArray(v) ? v : []);
@@ -20,7 +20,6 @@ export function completezza(p) {
   if (!String(p?.ingredients_text_it || p?.ingredients_text || p?.ingredients_text_en || '').trim()) mancanti.push('ingredienti');
   if (!/^[a-e]$/i.test(String(p?.nutriscore_grade ?? ''))) mancanti.push('Nutri-Score');
   if (!/^[1-4]$/.test(String(p?.nova_group ?? ''))) mancanti.push('NOVA');
-  if (!(p?.image_front_small_url || p?.image_front_thumb_url || p?.image_front_url)) mancanti.push('foto');
   const n = p?.nutriments ?? {};
   const trovati = new Set();
   for (const c of CAMPI_NUTRIENTI) if (c === 'energy' ? (num(n['energy-kcal_100g']) || num(n['energy-kj_100g'])) : num(n[`${c}_100g`])) trovati.add(c);
@@ -32,7 +31,7 @@ export function completezza(p) {
   return { ok: mancanti.length === 0, mancanti };
 }
 export const idoneo = p => !!provaItalia(p) && completezza(p).ok;
-export const AVVISO_CLASSIFICA = 'Compaiono solo prodotti con prove di vendita in Italia e dati completi (ingredienti, Nutri-Score, NOVA, foto, valori nutrizionali). Gli altri si trovano cercando per codice o per nome, ma restano fuori dalle classifiche.';
+export const AVVISO_CLASSIFICA = 'Compaiono solo prodotti con prove di vendita in Italia e dati completi (ingredienti, Nutri-Score, NOVA, valori nutrizionali). Gli altri si trovano cercando per codice o per nome, ma restano fuori dalle classifiche.';
 // Avviso sulla scheda di un singolo prodotto (null se è idoneo).
 export function avvisoScheda(p) {
   const motivi = [];

@@ -36,7 +36,7 @@ test('C1 ogni mancanza è nominata', () => {
   assert.deepEqual(completezza(p('1', { ingredients_text_it: '', ingredients_text: '' })).mancanti, ['ingredienti']);
   assert.deepEqual(completezza(p('1', { nutriscore_grade: 'unknown' })).mancanti, ['Nutri-Score']);
   assert.deepEqual(completezza(p('1', { nova_group: undefined })).mancanti, ['NOVA']);
-  assert.deepEqual(completezza(p('1', { image_front_small_url: '' })).mancanti, ['foto']);
+  assert.deepEqual(completezza(p('1', { image_front_small_url: '' })).mancanti, []); // fase 9 (F1): la foto non è più richiesta
   const poche = completezza(p('1', { nutriments: { 'energy-kcal_100g': 400, fat_100g: 10, sugars_100g: 3 } }));
   assert.equal(poche.ok, false); assert.deepEqual(poche.mancanti, ['valori nutrizionali (3 su 8, ne servono 4)']);
 });
@@ -48,18 +48,18 @@ test('C1 l’energia in kJ conta come energia, ma una sola volta', () => {
 });
 test('idoneo = italiano e completo', () => {
   assert.equal(idoneo(p('8001')), true);
-  assert.equal(idoneo(p('8001', { image_front_small_url: '' })), false);
+  assert.equal(idoneo(p('8001', { nova_group: undefined })), false);
   assert.equal(idoneo(p('3001', { lang: 'fr', ingredients_text_it: '' })), false);
 });
 // classifiche: scarti
 test('I1/C1 la classifica scarta stranieri e incompleti, tiene gli idonei', async () => {
-  const f = finto([[p('8001'), p('3002', { lang: 'fr', ingredients_text_it: '', ingredients_text: 'farine, sucre' }), p('8003', { image_front_small_url: '' }), p('8004', { nutriments: {} })]]);
+  const f = finto([[p('8001'), p('3002', { lang: 'fr', ingredients_text_it: '', ingredients_text: 'farine, sucre' }), p('8003', { nova_group: undefined }), p('8004', { nutriments: {} })]]);
   const r = await cercaClassifica(TUTTI, regole, f, { pausa: 0 });
   assert.deepEqual(r.righe.map(x => x.codice), ['8001']);
 });
 test('I1/C1 le alternative scartano stranieri e incompleti anche senza filtro Italia', async () => {
   const base = { codice: '8999', categorie: ['en:biscuits'], fodmap: { stato: 'arancione' }, nutriscore: 'E', nova: 4 };
-  const f = finto([[p('8001', { nutriscore_grade: 'a', nova_group: 1 }), p('3002', { lang: 'fr', ingredients_text_it: '', ingredients_text: 'farine', nutriscore_grade: 'a', nova_group: 1 }), p('8003', { nutriscore_grade: 'a', nova_group: 1, image_front_small_url: '' })], [], []]);
+  const f = finto([[p('8001', { nutriscore_grade: 'a', nova_group: 1 }), p('3002', { lang: 'fr', ingredients_text_it: '', ingredients_text: 'farine', nutriscore_grade: 'a', nova_group: 1 }), p('8003', { nutriscore_grade: 'a', nova_group: undefined })], [], []]);
   const alt = await cercaAlternative(base, regole, f);
   assert.deepEqual(alt.map(x => x.codice), ['8001']);
 });
@@ -116,12 +116,12 @@ test('C2 la scheda di un prodotto incompleto o non italiano porta un avviso', as
   const { costruisciScheda } = await import('../motore.js');
   assert.equal(costruisciScheda({ status: 1, product: p('8001') }, regole).avvisoIdoneita, null);
   const a = costruisciScheda({ status: 1, product: p('8001', { image_front_small_url: '', nova_group: undefined }) }, regole).avvisoIdoneita;
-  assert.ok(/foto/.test(a) && /NOVA/.test(a) && /classifiche/.test(a));
+  assert.ok(!/foto/.test(a) && /NOVA/.test(a) && /classifiche/.test(a));
   assert.ok(/prove forti di vendita in Italia/.test(costruisciScheda({ status: 1, product: p('3001', { lang: 'fr', ingredients_text_it: '' }) }, regole).avvisoIdoneita));
 });
 test('T pagina: tipo specifico presente e classifica lo usa', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
-  assert.ok(html.includes('id="sottotipo"') && app.includes('sottotipi')); assert.ok(/v2[23]/.test(readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));
+  assert.ok(html.includes('id="sottotipo"') && app.includes('sottotipi')); assert.ok(/v2[234]/.test(readFileSync(new URL('../sw.js', import.meta.url), 'utf8')));
   assert.ok(readFileSync(new URL('../sw.js', import.meta.url), 'utf8').includes('idoneita.js'));
 });
 test('C2 la richiesta della scheda chiede i campi usati dall’avviso (paesi, negozi, valori Nutri-Score)', () => {
