@@ -70,6 +70,22 @@ export function analizzaIngredienti(testo, regole, opzioni = {}) {
   return { stato, motivi, messaggio };
 }
 
+const ALLERGENI = { milk: 'latte', gluten: 'glutine', eggs: 'uova', soybeans: 'soia', nuts: 'frutta a guscio', peanuts: 'arachidi', fish: 'pesce', crustaceans: 'crostacei', molluscs: 'molluschi', celery: 'sedano', mustard: 'senape', 'sesame-seeds': 'semi di sesamo', 'sulphur-dioxide-and-sulphites': 'anidride solforosa e solfiti', lupin: 'lupini' };
+export const nomeAllergene = tag => { const c = String(tag ?? '').replace(/^[a-z]{2}:/i, ''); return ALLERGENI[c] ?? c.replace(/-/g, ' '); };
+const LINGUE = { it: 'italiano', en: 'inglese', fr: 'francese', es: 'spagnolo', de: 'tedesco', nl: 'olandese', pt: 'portoghese', pl: 'polacco', ru: 'russo', sv: 'svedese', da: 'danese', fi: 'finlandese', cs: 'ceco', hu: 'ungherese', ro: 'rumeno', el: 'greco', tr: 'turco', ar: 'arabo', ja: 'giapponese', zh: 'cinese' };
+export const nomeLingua = codice => LINGUE[String(codice ?? '').toLowerCase()] ?? String(codice ?? '');
+const urlFoto = u => { try { const x = new URL(String(u ?? '')); return x.protocol === 'https:' && x.hostname === 'images.openfoodfacts.org' ? x.href : ''; } catch { return ''; } };
+export function fotoProdotto(p) {
+  const d = p?.selected_images?.front?.display ?? {};
+  const daSelezione = urlFoto(d.it) || urlFoto(d.en) || urlFoto(Object.values(d)[0]);
+  return urlFoto(p?.image_front_url) || daSelezione || urlFoto(p?.image_ingredients_url) || urlFoto(p?.image_url);
+}
+export const nomeProdotto = p => [p?.product_name_it, p?.generic_name_it, p?.product_name, p?.generic_name].map(x => String(x ?? '').trim()).find(Boolean) ?? '';
+export function normalizzaRisultato(h) {
+  const marca = (Array.isArray(h?.brands) ? h.brands.join(', ') : String(h?.brands ?? '')).replace(/(^|,\s*)[a-z]{2}:/gi, '$1');
+  return { codice: String(h?.code ?? ''), nome: nomeProdotto(h), marca, miniatura: urlFoto(h?.image_front_small_url) || urlFoto(h?.image_front_thumb_url) };
+}
+
 export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
   if (rispostaOFF?.status !== 1 || !rispostaOFF.product) return { trovato: false };
   const p = rispostaOFF.product;
@@ -84,10 +100,11 @@ export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
     nutriscore: /^[A-E]$/.test(grade) ? grade : 'non determinabile',
     nova: /^[1-4]$/.test(String(p.nova_group ?? '')) ? Number(p.nova_group) : 'non determinabile',
     additivi: { elenco: additivi.map(x => String(x).replace(/^[a-z]{2}:/i, '').toUpperCase()).filter(x => /^E\d{3,4}[A-Z]?$/.test(x)) },
-    allergeni: { stato: tags.length ? 'noti' : 'sconosciuti', elenco: tags.map(x => String(x).replace(/^[a-z]{2}:/i, '')) },
+    allergeni: { stato: tags.length ? 'noti' : 'sconosciuti', elenco: tags.map(nomeAllergene) },
     trovato: true,
     codice: String(p.code ?? rispostaOFF.code ?? ''),
-    nome: String(p.product_name ?? ''),
+    nome: nomeProdotto(p),
+    foto_url: fotoProdotto(p),
     ingredienti
   };
 }
@@ -95,5 +112,5 @@ export function costruisciScheda(rispostaOFF, regole, opzioni = {}) {
 function avvisoLingua(analisi, nonCoperta, lingua) {
   if (!nonCoperta) return analisi;
   if (analisi.stato === 'rosso') return { ...analisi, lingua_non_coperta: true };
-  return { ...analisi, lingua_non_coperta: true, stato: 'arancione', messaggio: `Ingredienti in lingua «${lingua}»: l’app controlla italiano, inglese, francese, spagnolo e tedesco, quindi il risultato non è affidabile. Fotografa l’etichetta italiana o controlla a mano.` };
+  return { ...analisi, lingua_non_coperta: true, stato: 'arancione', messaggio: `Ingredienti in lingua ${nomeLingua(lingua)}: l’app controlla italiano, inglese, francese, spagnolo e tedesco, quindi il risultato non è affidabile. Fotografa l’etichetta italiana o controlla a mano.` };
 }

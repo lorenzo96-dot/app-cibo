@@ -1,6 +1,8 @@
 {
   "name": "App cibo",
   "short_name": "Cibo",
+  "description": "Scansiona un prodotto e guarda ingredienti, colore FODMAP e Nutri-Score.",
+  "lang": "it",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

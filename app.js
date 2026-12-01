@@ -1,4 +1,4 @@
-import { costruisciScheda, analizzaIngredienti } from './motore.js';
+import { costruisciScheda, analizzaIngredienti, normalizzaRisultato } from './motore.js';
 import { apriArchivio, salvaProdotto, salvaOsservazione, cercaProdotti, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { leggiTestoFoto } from './ocr.js';
 import { GRUPPI, STATI, FASI, normalizzaProfilo, applicaProfilo, coloreNutriscore } from './profilo.js';
@@ -7,6 +7,20 @@ const $ = id => document.getElementById(id);
 const msg = testo => { $('messaggio').textContent = testo; };
 const escape = testo => String(testo ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 let db, regole, corrente = null, stream = null, fotoUrl = null;
+// Foto del prodotto: se manca o non si carica resta un segnaposto, mai un errore (fase 4).
+function segnaposto(classe) { const s = document.createElement('span'); s.className = `${classe} segnaposto`; s.textContent = 'Nessuna foto'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Nessuna foto disponibile'); return s; }
+function immagine(url, classe, alt) {
+  if (!url) return segnaposto(classe);
+  const img = document.createElement('img'); img.className = classe; img.alt = alt; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+  img.addEventListener('error', () => img.replaceWith(segnaposto(classe)), { once: true });
+  img.src = url; return img;
+}
+async function scarica(url) {
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 15000);
+  try { return await fetch(url, { signal: ctrl.signal }); }
+  catch (e) { throw e.name === 'AbortError' ? new Error('il servizio non risponde, riprova fra poco') : e; }
+  finally { clearTimeout(t); }
+}
 const CHIAVE_PROFILO = 'app-cibo-profilo';
 let profilo = normalizzaProfilo((() => { try { return JSON.parse(localStorage.getItem(CHIAVE_PROFILO)); } catch { return null; } })());
 const NOME_GRUPPO = { fruttosio: 'Fruttosio (miele, mela, pera, mango)', mannitolo: 'Mannitolo (funghi, alcuni dolcificanti)', sorbitolo: 'Sorbitolo (frutta a nocciolo, dolcificanti)', lattosio: 'Lattosio (latte, yogurt, formaggi freschi)', fruttani: 'Fruttani (aglio, cipolla, grano, inulina)', gos: 'GOS (legumi, soia)' };
@@ -50,6 +64,7 @@ function mostraScheda(s) {
   const nutri = coloreNutriscore(s.nutriscore);
   const motivi = f.motivi.length ? `<ul>${f.motivi.map(m => `<li><strong>${escape(m.termine)}</strong> (${escape(m.gruppo)}, ${escape(m.colore ?? m.livello)})<br><span class="piccolo">Fonte: ${escape(m.fonte)}</span></li>`).join('')}</ul>` : '';
   $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2><div class="indicatore ${escape(f.stato)}"><strong>FODMAP: ${escape(f.stato)}</strong><p>${escape(f.messaggio)}</p>${motivi}<p class="piccolo">Stima dagli ingredienti, non misura di laboratorio. Conta anche la porzione.</p></div><div class="nutri" aria-label="Nutri-Score ${escape(nutri.lettera)}"><span class="nutri-lettera" style="background:${nutri.colore}">${escape(nutri.lettera)}</span><span><strong>Nutri-Score</strong><br><span class="piccolo">${nutri.lettera === '?' ? 'non determinabile dai dati disponibili' : 'da A (migliore) a E'}</span></span></div><p class="scheda-riga"><strong>NOVA:</strong> ${escape(s.nova)}</p><p class="scheda-riga"><strong>Additivi:</strong> ${escape(s.additivi.elenco.join(', ') || 'nessuno dichiarato')}</p><p class="scheda-riga"><strong>Allergeni:</strong> ${escape(s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', '))}</p><details><summary>Ingredienti</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p></details>`;
+  $('scheda').prepend(immagine(s.foto_url, 'foto-prodotto', `Foto del prodotto ${s.nome || ''}`.trim()));
   if (s.foto?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = s.foto; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
   if (!String(s.ingredienti ?? '').trim()) {
     const box = document.createElement('div'); box.className = 'indicatore arancione'; box.id = 'ingredienti-mancanti';
@@ -72,10 +87,10 @@ async function cercaCodice(codice) {
   if (!/^\d{8,14}$/.test(codice)) return msg('Inserisci un codice a barre di 8–14 cifre.');
   fermaCamera();
   msg('Ricerca in corso…');
-  const fields = 'code,product_name,lang,ingredients_text,ingredients_text_it,ingredients_text_en,nutriscore_grade,nova_group,additives_tags,allergens_tags';
+  const fields = 'code,product_name,product_name_it,generic_name_it,generic_name,lang,ingredients_text,ingredients_text_it,ingredients_text_en,nutriscore_grade,nova_group,additives_tags,allergens_tags,image_front_url,image_front_small_url,image_ingredients_url,image_url,selected_images';
   try {
     const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(codice)}.json?fields=${fields}`;
-    const risposta = await fetch(url);
+    const risposta = await scarica(url);
     if (!risposta.ok) throw new Error(`Servizio non disponibile (${risposta.status})`);
     const scheda = costruisciScheda(await risposta.json(), regole);
     if (!scheda.trovato) { corrente = { codice }; $('scheda').hidden = true; $('osservazioni-sezione').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
@@ -91,16 +106,16 @@ $('nome-form').addEventListener('submit', async e => {
   const q = $('nome-cerca').value.trim(); if (q.length < 2) return;
   const box = $('nome-risultati'); box.replaceChildren(); msg('Ricerca per nome in corso…');
   try {
-    const r = await fetch(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=10&fields=code,product_name,brands`);
+    const r = await scarica(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=10&fields=code,product_name,product_name_it,generic_name_it,generic_name,brands,image_front_small_url,image_front_thumb_url`);
     if (!r.ok) throw new Error(`Servizio non disponibile (${r.status})`);
     const hits = (await r.json()).hits ?? [];
     if (!hits.length) return msg('Nessun prodotto con questo nome. Prova un altro nome o fotografa l’etichetta.');
-    for (const h of hits) {
-      const b = document.createElement('button'); b.type = 'button';
-      const marca = (Array.isArray(h.brands) ? h.brands.join(', ') : (h.brands || '')).replace(/(^|,\s*)[a-z]{2}:/gi, '$1');
-      b.textContent = `${h.product_name || 'Senza nome'}${marca ? ' · ' + marca : ''} (${h.code})`;
-      b.addEventListener('click', () => { box.replaceChildren(); cercaCodice(String(h.code)); });
-      box.append(b, document.createTextNode(' '));
+    for (const h of hits.map(normalizzaRisultato)) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
+      const testo = document.createElement('span'); testo.textContent = `${h.nome || 'Senza nome'}${h.marca ? ' · ' + h.marca : ''} (${h.codice})`;
+      b.append(immagine(h.miniatura, 'miniatura', ''), testo);
+      b.addEventListener('click', () => { box.replaceChildren(); cercaCodice(h.codice); });
+      box.append(b);
     }
     msg('Scegli il prodotto giusto dall’elenco.');
   } catch (errore) { msg(`Ricerca per nome non riuscita: ${errore.message}. Riprova o usa il codice a barre.`); }
@@ -119,9 +134,9 @@ $('scansiona').addEventListener('click', async () => {
       if (!stream) return;
       try { const codici = await detector.detect($('video')); if (codici.length) { const codice = codici[0].rawValue; $('codice').value = codice; await cercaCodice(codice); return; } }
       catch { fermaCamera(); msg('Scansione non riuscita. Inserisci il codice a mano.'); return; }
-      if (stream) requestAnimationFrame(tenta);
+      if (stream) setTimeout(tenta, 200); // un controllo ogni 200 ms: meno batteria e telefono meno caldo
     };
-    requestAnimationFrame(tenta);
+    setTimeout(tenta, 200);
   } catch { fermaCamera(); msg('Fotocamera non disponibile. Inserisci il codice a mano.'); }
 });
 
@@ -160,10 +175,13 @@ async function aggiornaArchivio() {
   const prodotti = await cercaProdotti(db, $('ricerca').value);
   const contenitore = $('risultati'); contenitore.replaceChildren();
   if (!prodotti.length) { contenitore.textContent = 'Nessun prodotto trovato.'; return; }
+  prodotti.sort((a, b) => String(b.salvato_il ?? '').localeCompare(String(a.salvato_il ?? ''))); // i più recenti per primi
   for (const p of prodotti) {
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = `${p.nome || 'Senza nome'} (${p.codice})`;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
+    const testo = document.createElement('span'); testo.textContent = `${p.nome || 'Senza nome'} (${p.codice})`;
+    b.append(immagine(p.foto_url, 'miniatura', ''), testo);
     b.addEventListener('click', () => { mostraScheda(p); $('scheda').scrollIntoView({ behavior: 'smooth' }); });
-    contenitore.append(b, document.createTextNode(' '));
+    contenitore.append(b);
   }
 }
 $('ricerca').addEventListener('input', () => aggiornaArchivio().catch(e => msg(e.message)));

@@ -107,7 +107,7 @@ test('C5 allergeni mancanti = sconosciuti', () => {
   const s2 = costruisciScheda(off({ allergens_tags: [] }), regole);
   assert.equal(s2.allergeni.stato, 'sconosciuti'); // lista vuota non prova l'assenza
   const s3 = costruisciScheda(off(), regole);
-  assert.deepEqual(s3.allergeni.elenco, ['milk']);
+  assert.deepEqual(s3.allergeni.elenco, ['latte']); // fase 4: allergeni in italiano (cambio dichiarato)
 });
 
 test('C6 nutriscore assente = non determinabile', () => {
