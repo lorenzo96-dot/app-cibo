@@ -252,7 +252,7 @@ $('apri-classifica').addEventListener('click', async () => {
   $('classifica-stato').textContent = 'Cerco i prodotti… (può richiedere qualche secondo)'; $('apri-classifica').disabled = true;
   const r = await cercaClassifica(tip, negozio, regole, scarica, { testo: $('testo-classifica').value });
   $('apri-classifica').disabled = false;
-  if (!r.righe.length) { $('classifica-stato').textContent = r.errore ? `Classifica non disponibile: ${r.errore}. Riprova fra poco.` : `Nessun prodotto con dati completi trovato${negozio ? ' per questo supermercato (il campo negozi è incompleto: non vuol dire che non ci sia)' : ''}.`; $('classifica-senza-negozio').hidden = !negozio; return; }
+  if (!r.righe.length) { $('classifica-stato').textContent = r.errore ? `Classifica non disponibile: ${r.errore}. Riprova fra poco.` : `Nessun prodotto trovato nei dati disponibili${negozio ? ' per questo supermercato. Questo non significa che il supermercato non lo venda' : ''}.`; $('classifica-senza-negozio').hidden = !negozio; return; }
   classifica = { righe: r.righe, pagina: 0 }; mostraBloccoClassifica();
 });
 $('classifica-altri').addEventListener('click', () => { if (classifica) mostraBloccoClassifica(); });

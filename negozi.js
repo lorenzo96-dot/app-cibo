@@ -4,7 +4,7 @@ export const NEGOZI = [
   { id: 'carrefour', nome: 'Carrefour' }, { id: 'iper', nome: 'Iper' }, { id: 'coop', nome: 'Coop' }, { id: 'lidl', nome: 'Lidl' },
   { id: 'aldi', nome: 'Aldi' }, { id: 'tigros', nome: 'Tigros' }, { id: 'pam', nome: 'Pam' }, { id: 'penny', nome: 'Penny' }
 ];
-export const AVVISO_NEGOZI = 'Il negozio viene da Open Food Facts: è un testo libero scritto dagli utenti, incompleto. Un prodotto può essere in vendita anche se non risulta qui.';
+export const AVVISO_NEGOZI = "Prodotti segnalati per questo supermercato su Open Food Facts (testo libero scritto dagli utenti). L'elenco è incompleto e non garantisce la disponibilità in negozio.";
 const ID = new Set(NEGOZI.map(n => n.id));
 export const clausolaNegozio = id => (ID.has(id) ? ` AND stores:"${id}"` : '');
 const norm = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
