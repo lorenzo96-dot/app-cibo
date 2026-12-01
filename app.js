@@ -1,7 +1,7 @@
 import { costruisciScheda, analizzaIngredienti, normalizzaRisultato, servePrimaFoto, fotoProdotto } from './motore.js';
 import { creaMiniatura } from './miniatura.js';
 import { preparaOffline } from './offline.js';
-import { apriArchivio, salvaProdotto, salvaOsservazione, cercaProdotti, eliminaProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
+import { apriArchivio, salvaProdotto, salvaOsservazione, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { leggiTestoFoto } from './ocr.js';
 import { GRUPPI, STATI, FASI, normalizzaProfilo, applicaProfilo, coloreNutriscore } from './profilo.js';
 
@@ -90,6 +90,7 @@ async function completaFoto(p) {
   }
   if (nuovo.foto_url && !nuovo.foto_miniatura) { const m = await creaMiniatura(nuovo.foto_url); if (m) { nuovo.foto_miniatura = m; cambiato = true; } }
   if (!cambiato) return;
+  if (!await esisteProdotto(db, p.codice)) return; // eliminato nel frattempo: non risalvarlo
   await salvaProdotto(db, nuovo);
   Object.assign(p, nuovo);
   if (corrente?.codice === p.codice) { const vecchia = $('scheda').querySelector('.foto-prodotto'); if (vecchia) vecchia.replaceWith(immagine(nuovo.foto_url, 'foto-prodotto', `Foto del prodotto ${nuovo.nome || ''}`.trim(), nuovo.foto_miniatura)); }

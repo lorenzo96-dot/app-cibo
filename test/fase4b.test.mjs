@@ -30,3 +30,8 @@ test('G4 elimina: testo e funzione presenti', () => {
   assert.match(readFileSync(new URL('../archivio.js', import.meta.url), 'utf8'), /export (async )?function eliminaProdotto|export const eliminaProdotto/);
   assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8') + readFileSync(new URL('../app.js', import.meta.url), 'utf8'), /Elimina questo prodotto/);
 });
+test('G4b non risalva un prodotto eliminato mentre la foto si scarica', () => {
+  assert.match(readFileSync(new URL('../archivio.js', import.meta.url), 'utf8'), /export const esisteProdotto/);
+  const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+  assert.ok(app.indexOf('esisteProdotto(db, p.codice)') > 0 && app.indexOf('esisteProdotto(db, p.codice)') < app.indexOf('await salvaProdotto(db, nuovo)'));
+});

@@ -40,6 +40,7 @@ export function eliminaProdotto(db, codice) {
     tx.onabort = () => reject(tx.error || new Error('Eliminazione interrotta'));
   });
 }
+export const esisteProdotto = (db, codice) => operazione(db, 'prodotti', 'readonly', store => store.count(codice)).then(n => n > 0);
 export const tutti = (db, tabella) => {
   if (!tabelle.includes(tabella)) throw new Error('Tabella non valida');
   return operazione(db, tabella, 'readonly', store => store.getAll());
