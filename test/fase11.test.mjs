@@ -73,3 +73,9 @@ test('D1 niente classifiche né supermercati', () => {
 test('E2 un solo campo nome o codice', () => {
   assert.ok(html.includes('id="cerca"') && !html.includes('id="codice-form"') && !html.includes('id="nome-form"'));
 });
+
+test('A6 polioli: eritritolo medio, gli altri rossi', () => {
+  assert.equal(st('acqua, eritritolo'), 'arancione');
+  assert.equal(st('acqua, E968'), 'arancione');
+  for (const p of ['sorbitolo', 'xilitolo', 'maltitolo', 'mannitolo', 'isomalto']) assert.equal(st(`acqua, ${p}`), 'rosso', p);
+});

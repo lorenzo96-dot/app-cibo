@@ -26,6 +26,10 @@
   {
    "id": "MONASH-LECITINA-2024",
    "testo": "Monash University, «Soy lecithin - what is it? Low FODMAP?» (Jimmy Lee, 20/08/2024), https://monashfodmap.com/blog/soy-lecithin-what-is-it-low-fodmap/, letto il 30/11/2026"
+  },
+  {
+   "id": "MONASH-DOLCIFICANTI-2020",
+   "testo": "Monash University, «Sweeteners and the low FODMAP diet» (Rhys-Jones, 20/05/2020), https://monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/, letto il 01/12/2026"
   }
  ],
  "regole": [
@@ -469,14 +473,11 @@
     "e953",
     "e967",
     "e966",
-    "e968",
-    "eritritolo",
-    "erythritol",
     "polioli",
     "sciroppo di maltitolo"
    ],
-   "note": "Polioli (Monash). Eritritolo è E968: Monash lo cita con il numero 96…, il valore completo nell'estratto era troncato: tenuto prudente, da verificare.",
-   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
+   "note": "Polioli: la guida Monash sui dolcificanti (2020) mostra sintomi con 10 g di sorbitolo o mannitolo; xilitolo, maltitolo, isomalto e lattitolo restano alti come da etichetta Monash.",
+   "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026; Monash University, «Sweeteners and the low FODMAP diet» (Rhys-Jones, 20/05/2020), https://monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/, letto il 01/12/2026",
    "data_fonte": "2021-09-03",
    "fonte_diretta": true,
    "termini_tradotti": [
@@ -486,7 +487,6 @@
     "xylitol",
     "isomalt",
     "lactitol",
-    "érythritol",
     "polyols",
     "sirop de maltitol",
     "sorbitol",
@@ -496,7 +496,6 @@
     "xilitol",
     "isomalt",
     "lactitol",
-    "eritritol",
     "polioles",
     "jarabe de maltitol",
     "sorbit",
@@ -512,12 +511,30 @@
     "isomalt",
     "laktit",
     "lactitol",
-    "erythrit",
     "erythritol",
     "polyole",
     "zuckeralkohole",
     "zuckeralkohol"
    ]
+  },
+  {
+   "id": "R09b",
+   "gruppo": "polioli",
+   "livello": "arancione",
+   "termini": [
+    "eritritolo",
+    "erythritol",
+    "e968"
+   ],
+   "termini_tradotti": [
+    "eritritol",
+    "erythrit",
+    "érythritol"
+   ],
+   "note": "Eritritolo: Monash lo elenca fra i polioli ma i sintomi misurati sono solo per sorbitolo e mannitolo e la fonte non lo dà come alto: livello medio, mai rosso.",
+   "fonte": "Monash University, «Sweeteners and the low FODMAP diet» (Rhys-Jones, 20/05/2020), https://monashfodmap.com/blog/sweeteners-and-low-fodmap-diet/, letto il 01/12/2026",
+   "data_fonte": "2020-05-20",
+   "fonte_diretta": false
   },
   {
    "id": "R10",
