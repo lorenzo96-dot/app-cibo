@@ -1,4 +1,4 @@
-const CACHE = 'app-cibo-static-v18';
+const CACHE = 'app-cibo-static-v19';
 const FILE = ['./', './index.html', './style.css', './app.js', './motore.js', './voto.js', './nutrienti.js', './alternative.js', './negozi.js', './classifiche.js', './scansione.js', './archivio.js',
   './archivio_dati.js', './ocr.js', './offline.js', './miniatura.js', './regole_fodmap.json', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', evento => {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', evento => {
         if (r.ok) { const copia = r.clone(); caches.open(CACHE).then(c => c.put(evento.request, copia)); }
         return r;
       }))
-    : fetch(evento.request).then(r => {
+    : fetch(evento.request, { cache: 'no-cache' }).then(r => { // controlla sempre il server: niente app.js vecchio con index.html nuovo (cache HTTP di GitHub Pages)
         if (r.ok) { const copia = r.clone(); caches.open(CACHE).then(c => c.put(evento.request, copia)); }
         return r;
       }).catch(() => caches.match(evento.request)));
