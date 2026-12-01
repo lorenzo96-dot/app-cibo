@@ -17,3 +17,14 @@ details summary{cursor:pointer;padding:.3rem 0}
 .nutrienti{width:100%;border-collapse:collapse;margin:.4rem 0}.nutrienti th,.nutrienti td{border-bottom:1px solid #d8dfd9;padding:.35rem .4rem;text-align:right}.nutrienti th[scope=row],.nutrienti thead th:first-child{text-align:left}.nutrienti tr.sub th{padding-left:1.2rem;font-weight:400}
 .leggenda-fissa{position:fixed;right:.7rem;bottom:.7rem;border-radius:999px;box-shadow:0 2px 8px #0004;z-index:5}
 #alternative h3{margin-bottom:.3rem}
+
+.grande{display:block;width:100%;font-size:1.25rem;padding:1rem;margin:.4rem 0 .8rem}
+#scanner{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#scanner[hidden]{display:none}
+#scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scanner .mirino{position:relative;width:78%;max-width:420px;height:36%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 100vmax #0006}
+#scanner p{position:absolute;left:0;right:0;bottom:5.5rem;margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}
+#scanner-chiudi{position:absolute;left:50%;transform:translateX(-50%);bottom:1.2rem;font-size:1.1rem;padding:.8rem 2rem}
+.secondario-chiaro{background:#fff;color:#20332f;border:1px solid #c9d4cc;width:100%;margin-top:.5rem}
+.piccolo{font-size:.85rem}
+.riga-dett{display:block;font-size:.8rem;color:#3b5149;margin-top:.15rem}

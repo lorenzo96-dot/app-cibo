@@ -1,8 +1,9 @@
 // Alternative: stessa categoria Open Food Facts, voto più alto (criteri A in CRITERI.md). Solo API pubblica di OFF.
 import { costruisciScheda } from './motore.js';
 import { calcolaVoto } from './voto.js';
+import { clausolaNegozio, negozioCorrisponde } from './negozi.js';
 const URL_RICERCA = 'https://search.openfoodfacts.org/search';
-const CAMPI = 'categories,countries,code,product_name,product_name_it,generic_name_it,generic_name,brands,lang,ingredients_text,ingredients_text_it,ingredients_text_en,nutriscore_grade,nova_group,additives_tags,allergens_tags,image_front_small_url,image_front_url,image_front_thumb_url';
+const CAMPI = 'categories,countries,stores,code,product_name,product_name_it,generic_name_it,generic_name,brands,lang,ingredients_text,ingredients_text_it,ingredients_text_en,nutriscore_grade,nova_group,additives_tags,allergens_tags,image_front_small_url,image_front_url,image_front_thumb_url';
 export const MINIMO_MIGLIORAMENTO = 10;
 const ORDINE_FODMAP = { rosso: 0, arancione: 1, grigio: 2, verde: 3 };
 
@@ -16,8 +17,8 @@ export function motivoAlternativa(base, alt) {
 }
 const tagCategorie = categorie => (Array.isArray(categorie) ? categorie : []).filter(t => /^en:[a-z0-9-]+$/.test(t)).slice(-3).reverse();
 
-async function candidati(tagList, soloItalia, scarica) {
-  const q = `${tagList.map(t => `categories:"${t}"`).join(' AND ')}${soloItalia ? ' AND countries:"en:italy"' : ''} AND nutriscore_grade:(a OR b OR c OR d OR e)`;
+async function candidati(tagList, soloItalia, scarica, negozio = '') {
+  const q = `${tagList.map(t => `categories:"${t}"`).join(' AND ')}${soloItalia ? ' AND countries:"en:italy"' : ''}${clausolaNegozio(negozio)} AND nutriscore_grade:(a OR b OR c OR d OR e)`;
   const url = `${URL_RICERCA}?q=${encodeURIComponent(q)}&page_size=60&fields=${CAMPI}`;
   const r = await scarica(url);
   if (!r.ok) throw new Error(`servizio ${r.status}`);
@@ -25,7 +26,7 @@ async function candidati(tagList, soloItalia, scarica) {
 }
 
 // scheda: la scheda corrente (con .categorie, .codice, .fodmap, .nutriscore, .nova). Ritorna fino a 5 alternative, mai un errore.
-export async function cercaAlternative(scheda, regole, scarica, massimo = 5) {
+export async function cercaAlternative(scheda, regole, scarica, massimo = 5, negozio = '') {
   const trovati = new Map();
   const votoBase = calcolaVoto(scheda).voto;
   const tags = tagCategorie(scheda.categorie ?? scheda.categorie_tags);
@@ -35,6 +36,7 @@ export async function cercaAlternative(scheda, regole, scarica, massimo = 5) {
       const codice = String(h.code ?? '');
       const cat = Array.isArray(h.categories) ? h.categories : [];
       if (tags.filter(t => cat.includes(t)).length < Math.min(2, tags.length)) continue;
+      if (!negozioCorrisponde(h.stores, negozio)) continue;
       const italia = Array.isArray(h.countries) && h.countries.includes('en:italy');
       if (!s.trovato || !codice || codice === String(scheda.codice) || trovati.has(codice)) continue;
       if (!String(s.ingredienti ?? '').trim() || s.nutriscore === 'non determinabile' || s.fodmap.stato === 'rosso') continue;
@@ -49,8 +51,8 @@ export async function cercaAlternative(scheda, regole, scarica, massimo = 5) {
   try {
     // La ricerca di OFF è per parole, quindi si controlla qui che il candidato abbia davvero almeno 2 delle ultime 3 categorie del prodotto (1 se il prodotto ne ha una sola).
     for (const tag of tags) {
-      metti(await candidati([tag], true, scarica));
-      if (trovati.size < 3) metti(await candidati([tag], false, scarica));
+      metti(await candidati([tag], true, scarica, negozio));
+      if (trovati.size < 3) metti(await candidati([tag], false, scarica, negozio));
       if (trovati.size >= 3) break;
     }
   } catch { /* rete assente o servizio fermo: nessuna alternativa, la scheda resta intera */ }

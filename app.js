@@ -1,16 +1,20 @@
 import { costruisciScheda, analizzaIngredienti, normalizzaRisultato, servePrimaFoto, fotoProdotto } from './motore.js';
 import { creaMiniatura } from './miniatura.js';
 import { preparaOffline } from './offline.js';
-import { apriArchivio, salvaProdotto, salvaOsservazione, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
+import { apriArchivio, salvaProdotto, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { leggiTestoFoto } from './ocr.js';
 import { calcolaVoto, coloreNutriscore, FASCE, PESI } from './voto.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
+import { NEGOZI, AVVISO_NEGOZI } from './negozi.js';
+import { TIPOLOGIE, cercaClassifica, blocco } from './classifiche.js';
+import { parametroScan, codiceValido, vibra } from './scansione.js';
 
 const $ = id => document.getElementById(id);
 const msg = testo => { $('messaggio').textContent = testo; };
 const escape = testo => String(testo ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 let db, regole, corrente = null, stream = null, fotoUrl = null;
+let negozio = (() => { try { return localStorage.getItem('negozio') || ''; } catch { return ''; } })();
 // Foto del prodotto: se manca o non si carica resta un segnaposto, mai un errore (fase 4).
 function segnaposto(classe) { const s = document.createElement('span'); s.className = `${classe} segnaposto`; s.textContent = 'Nessuna foto'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Nessuna foto disponibile'); return s; }
 function immagine(url, classe, alt, riserva = '') {
@@ -40,7 +44,6 @@ function mostraScheda(s) {
   corrente = s;
   $('foto-sezione').hidden = true;
   $('scheda').hidden = false;
-  $('osservazioni-sezione').hidden = false;
   const f = s.fodmap;
   const nutri = coloreNutriscore(s.nutriscore);
   const v = calcolaVoto(s);
@@ -63,7 +66,6 @@ function mostraScheda(s) {
     if (s.fonte === 'Open Food Facts') completaFoto(s).catch(() => {});
     await caricaAlternative(s);
   })().catch(() => {});
-  $('data').value = new Date().toISOString().slice(0, 10);
 }
 function tabellaHtml(n) {
   if (!haNutrienti(n)) return '<p class="piccolo">Dato mancante: Open Food Facts non ha la tabella nutrizionale di questo prodotto (o è un prodotto salvato prima di questa versione: riaprilo con internet).</p>';
@@ -77,7 +79,7 @@ async function caricaAlternative(s) {
   if (!navigator.onLine) { box.innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Servono internet.</p>'; return; }
   box.innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Cerco prodotti simili con voto più alto. Controlla sempre gli ingredienti…</p>';
   const codice = s.codice;
-  const alt = await cercaAlternative(s, regole, scarica);
+  const alt = await cercaAlternative(s, regole, scarica, 5, negozio);
   if (corrente?.codice !== codice || !$('alternative')) return;
   if (!alt.length) { $('alternative').innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Nessun prodotto simile con un voto chiaramente più alto trovato in Open Food Facts (o il servizio non risponde).</p>'; return; }
   $('alternative').replaceChildren();
@@ -123,10 +125,10 @@ async function completaFoto(p) {
 }
 async function eliminaCorrente(s) {
   if (!db || !s?.codice) return;
-  if (!confirm(`Eliminare «${s.nome || 'questo prodotto'}» e le sue osservazioni dall'archivio? Non si può annullare.`)) return;
+  if (!confirm(`Eliminare «${s.nome || 'questo prodotto'}» dall'archivio? Non si può annullare.`)) return;
   try {
     await eliminaProdotto(db, s.codice);
-    corrente = null; $('scheda').hidden = true; $('scheda').replaceChildren(); $('osservazioni-sezione').hidden = true;
+    corrente = null; $('scheda').hidden = true; $('scheda').replaceChildren();
     await aggiornaArchivio(); msg('Prodotto eliminato dall’archivio.');
   } catch (errore) { msg(`Eliminazione non riuscita: ${errore.message}`); }
 }
@@ -139,7 +141,7 @@ $('prepara-offline').addEventListener('click', async () => {
 function apriFoto(base) {
   corrente = base ?? { codice: `foto-${Date.now()}` };
   $('nome-manuale').value = base?.nome ?? '';
-  $('scheda').hidden = !base; $('osservazioni-sezione').hidden = true;
+  $('scheda').hidden = !base;
   $('foto-sezione').hidden = false; $('foto-sezione').scrollIntoView({ behavior: 'smooth' }); $('foto').click();
 }
 
@@ -154,7 +156,7 @@ async function cercaCodice(codice) {
     const risposta = await scarica(url);
     if (!risposta.ok) throw new Error(`Servizio non disponibile (${risposta.status})`);
     const scheda = costruisciScheda(await risposta.json(), regole);
-    if (!scheda.trovato) { corrente = { codice }; $('scheda').hidden = true; $('osservazioni-sezione').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
+    if (!scheda.trovato) { corrente = { codice }; $('scheda').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
     mostraScheda(scheda);
     await salvaProdotto(db, { ...scheda, fonte: 'Open Food Facts', salvato_il: new Date().toISOString() });
     await aggiornaArchivio();
@@ -183,23 +185,75 @@ $('nome-form').addEventListener('submit', async e => {
 });
 $('apri-foto').addEventListener('click', () => apriFoto(null));
 
-function fermaCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('video').hidden = true; }
+function fermaCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('video').srcObject = null; $('scanner').hidden = true; document.body.style.overflow = ''; }
 $('codice-form').addEventListener('submit', e => { e.preventDefault(); cercaCodice($('codice').value.trim()); });
-$('scansiona').addEventListener('click', async () => {
-  if (!('BarcodeDetector' in window)) return msg('Scansione non disponibile in questo browser. Inserisci il codice a mano.');
+async function avviaScansione() {
+  if (!('BarcodeDetector' in window) || !navigator.mediaDevices?.getUserMedia) return msg('Scansione non disponibile in questo browser. Inserisci il codice a mano.');
   try {
     const detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e'] });
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    $('video').srcObject = stream; $('video').hidden = false; await $('video').play(); msg('Inquadra il codice a barre.');
+    $('video').srcObject = stream; $('scanner').hidden = false; document.body.style.overflow = 'hidden'; $('scanner-msg').textContent = 'Inquadra il codice a barre.'; await $('video').play();
     const tenta = async () => {
       if (!stream) return;
-      try { const codici = await detector.detect($('video')); if (codici.length) { const codice = codici[0].rawValue; $('codice').value = codice; await cercaCodice(codice); return; } }
-      catch { fermaCamera(); msg('Scansione non riuscita. Inserisci il codice a mano.'); return; }
-      if (stream) setTimeout(tenta, 200); // un controllo ogni 200 ms: meno batteria e telefono meno caldo
+      try {
+        const codici = await detector.detect($('video'));
+        const codice = codici.map(c => codiceValido(c.rawValue)).find(Boolean);
+        if (codice) { vibra(navigator); $('codice').value = codice; fermaCamera(); await cercaCodice(codice); return; } // ricerca subito alla lettura
+      } catch { fermaCamera(); msg('Scansione non riuscita. Inserisci il codice a mano.'); return; }
+      if (stream) setTimeout(tenta, 150);
     };
-    setTimeout(tenta, 200);
-  } catch { fermaCamera(); msg('Fotocamera non disponibile. Inserisci il codice a mano.'); }
+    setTimeout(tenta, 150);
+  } catch { fermaCamera(); msg('Fotocamera non disponibile o non consentita. Inserisci il codice a mano.'); }
+}
+$('scansiona').addEventListener('click', avviaScansione);
+$('scanner-chiudi').addEventListener('click', fermaCamera);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && stream) fermaCamera(); });
+if (parametroScan(location.search)) avviaScansione(); // ?scan=1: scansione subito all'apertura (il browser può chiedere il permesso della fotocamera)
+
+// Supermercato e classifiche (fase 6)
+const selNegozio = $('negozio'), avvisoNegozio = $('negozio-avviso');
+for (const n of NEGOZI) { const o = document.createElement('option'); o.value = n.id; o.textContent = n.nome; selNegozio.append(o); }
+selNegozio.value = negozio; if (selNegozio.value !== negozio) negozio = '';
+const mostraAvvisoNegozio = () => { avvisoNegozio.hidden = !negozio; avvisoNegozio.textContent = negozio ? AVVISO_NEGOZI : ''; };
+mostraAvvisoNegozio();
+selNegozio.addEventListener('change', () => {
+  negozio = selNegozio.value; try { localStorage.setItem('negozio', negozio); } catch { /* memoria piena o bloccata: il filtro vale solo per questa visita */ }
+  mostraAvvisoNegozio(); classifica = null; $('classifica-risultati').replaceChildren(); $('classifica-altri').hidden = true; $('classifica-stato').textContent = '';
+  if (corrente?.codice && !$('scheda').hidden && corrente.categorie?.length) caricaAlternative(corrente).catch(() => {});
 });
+for (const t of TIPOLOGIE) { const o = document.createElement('option'); o.value = t.id; o.textContent = t.nome; $('tipologia').append(o); }
+let classifica = null;
+function rigaClassifica(r, posizione) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
+  const t = document.createElement('span');
+  const nome = document.createElement('strong'); nome.textContent = `${posizione}. ${r.nome}${r.marca ? ' · ' + r.marca : ''}`;
+  const voto = document.createElement('span'); voto.className = 'voto-mini'; voto.style.background = r.fascia.colore; voto.textContent = r.voto;
+  const nutri = coloreNutriscore(r.nutriscore);
+  const d1 = document.createElement('span'); d1.className = 'riga-dett'; d1.textContent = `${r.fascia.nome} · Nutri-Score ${nutri.lettera} · NOVA ${r.nova}`;
+  const d2 = document.createElement('span'); d2.className = 'riga-dett'; d2.textContent = `FODMAP ${r.fodmap.stato === 'grigio' ? 'non verificato' : r.fodmap.stato}${r.rischi.length ? ': ' + r.rischi.join(', ') : ''}`;
+  const d3 = document.createElement('span'); d3.className = 'riga-dett'; d3.textContent = r.negozi.length ? `Negozi (da Open Food Facts): ${r.negozi.join(', ')}` : 'Negozi: non indicati';
+  t.append(nome, document.createElement('br'), voto, d1, d2, d3);
+  b.append(immagine(r.foto, 'miniatura', ''), t);
+  b.addEventListener('click', () => { $('codice').value = r.codice; cercaCodice(r.codice); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  return b;
+}
+function mostraBloccoClassifica() {
+  const c = classifica; const b = blocco(c.righe, c.pagina);
+  b.righe.forEach((r, i) => $('classifica-risultati').append(rigaClassifica(r, c.pagina * 10 + i + 1)));
+  c.pagina++; $('classifica-altri').hidden = !b.ancora;
+  $('classifica-stato').textContent = `${Math.min(c.pagina * 10, c.righe.length)} di ${c.righe.length} prodotti trovati.${negozio ? ' ' + AVVISO_NEGOZI : ''}`;
+}
+$('apri-classifica').addEventListener('click', async () => {
+  const tip = TIPOLOGIE.find(t => t.id === $('tipologia').value); if (!tip || !regole) return;
+  const box = $('classifica-risultati'); box.replaceChildren(); $('classifica-altri').hidden = true; classifica = null;
+  if (!navigator.onLine) { $('classifica-stato').textContent = 'Servono internet.'; return; }
+  $('classifica-stato').textContent = 'Cerco i prodotti… (può richiedere qualche secondo)'; $('apri-classifica').disabled = true;
+  const r = await cercaClassifica(tip, negozio, regole, scarica);
+  $('apri-classifica').disabled = false;
+  if (!r.righe.length) { $('classifica-stato').textContent = r.errore ? `Classifica non disponibile: ${r.errore}. Riprova fra poco.` : `Nessun prodotto con dati completi trovato${negozio ? ' per questo supermercato (il campo negozi è incompleto)' : ''}.`; return; }
+  classifica = { righe: r.righe, pagina: 0 }; mostraBloccoClassifica();
+});
+$('classifica-altri').addEventListener('click', () => { if (classifica) mostraBloccoClassifica(); });
 
 $('foto').addEventListener('change', async e => {
   const file = e.target.files?.[0]; if (!file) return;
@@ -226,11 +280,6 @@ $('conferma-foto').addEventListener('click', async () => {
   catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }
 });
 
-$('osservazione-form').addEventListener('submit', async e => {
-  e.preventDefault(); if (!corrente || !db) return;
-  try { await salvaOsservazione(db, { codice: corrente.codice, data: $('data').value, quantita: $('quantita').value.trim(), sintomi: $('sintomi').value.trim(), livello: $('livello').value }); e.target.reset(); msg('Osservazione salvata.'); }
-  catch (errore) { msg(`Osservazione non salvata: ${errore.message}`); }
-});
 async function aggiornaArchivio() {
   if (!db) return;
   const prodotti = await cercaProdotti(db, $('ricerca').value);
