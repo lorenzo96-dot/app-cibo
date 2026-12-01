@@ -150,7 +150,7 @@ async function cercaCodice(codice) {
   if (!/^\d{8,14}$/.test(codice)) return msg('Inserisci un codice a barre di 8–14 cifre.');
   fermaCamera();
   msg('Ricerca in corso…');
-  const fields = 'code,product_name,product_name_it,generic_name_it,generic_name,lang,ingredients_text,ingredients_text_it,ingredients_text_en,nutriscore_grade,nova_group,additives_tags,allergens_tags,image_front_url,image_front_small_url,image_ingredients_url,image_url,selected_images,categories_tags,nutriments,serving_size';
+  const fields = 'code,product_name,product_name_it,generic_name_it,generic_name,lang,ingredients_text,ingredients_text_it,ingredients_text_en,nutriscore_grade,nova_group,additives_tags,allergens_tags,image_front_url,image_front_small_url,image_ingredients_url,image_url,selected_images,categories_tags,nutriments,nutriscore_data,countries_tags,stores,serving_size';
   try {
     const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(codice)}.json?fields=${fields}`;
     const risposta = await scarica(url);
