@@ -3,7 +3,7 @@
 <meta name="theme-color" content="#245b50"><link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><title>App cibo</title></head>
 <body><main>
-  <header><h1>App cibo</h1><p>Consulta gli ingredienti e conserva le tue osservazioni sul telefono.</p><p>Stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Monash sconsiglia i lettori di codici a barre perché ignorano porzione e lavorazione: usa i colori come promemoria, non come verdetto.</p></header>
+  <header><h1>App cibo</h1><p>Consulta gli ingredienti e conserva le tue osservazioni sul telefono.</p><p>Stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Monash sconsiglia i lettori di codici a barre perché ignorano porzione e lavorazione: usa colori e voto come promemoria, non come verdetto.</p></header>
   <section aria-labelledby="tit-cerca"><h2 id="tit-cerca">Cerca un prodotto</h2>
     <form id="codice-form"><label for="codice">Codice a barre</label><div class="riga"><input id="codice" inputmode="numeric" autocomplete="off" required><button>Cerca</button><button type="button" id="scansiona">Scansiona</button></div></form>
     <video id="video" autoplay playsinline hidden></video>
@@ -12,9 +12,20 @@
     <p id="messaggio" role="status"></p>
   </section>
   <section aria-labelledby="tit-foto-sempre"><h2 id="tit-foto-sempre">Fotografa un'etichetta</h2><p>Per un prodotto non in banca dati: fotografa l'elenco ingredienti.</p><button type="button" id="apri-foto">Fotografa l'etichetta</button></section>
-  <section aria-labelledby="tit-profilo"><details><summary id="tit-profilo"><strong>Il mio profilo FODMAP</strong></summary>
-    <p>Dì all'app come stai con ogni gruppo: i colori seguono il tuo profilo. «Non verificato» resta prudente in ogni fase (stessi colori di prima). La fase è un promemoria: i colori dipendono dai gruppi. Maltitolo, xilitolo ed eritritolo non hanno un gruppo qui e restano sempre rossi. Il verde non tiene conto della porzione. Il profilo resta su questo telefono e non viene inviato a nessuno. Non sostituisce il dietista.</p>
-    <div id="profilo-campi"></div></details></section>
+  <section id="leggenda" aria-labelledby="tit-leggenda"><details id="leggenda-box"><summary id="tit-leggenda"><strong>Leggenda: cosa significano colori, lettere e voto</strong></summary>
+    <h3>Voto da 0 a 100</h3>
+    <p>Un solo numero per scegliere in fretta. Più è alto, meglio è per te. Fasce: <span class="chip" style="background:#1e8f4e">75-100 Eccellente</span> <span class="chip" style="background:#85bb2f">50-74 Buono</span> <span class="chip" style="background:#ee8100">25-49 Mediocre</span> <span class="chip" style="background:#e63e11">0-24 Scarso</span></p>
+    <p>Come si calcola: FODMAP pesa 50, Nutri-Score 30, NOVA 20. Se un dato manca conta come il caso peggiore e il voto è «provvisorio». Limiti: FODMAP rosso, voto al massimo 39; arancione, al massimo 49; non verificato, al massimo 74 (mai «Eccellente»); Nutri-Score D o E, al massimo 49. Il voto non misura la tolleranza: conta prima di tutto il riquadro FODMAP. In ogni scheda, «Perché questo voto» mostra i numeri. Le fasce usano la stessa scala pubblica di Yuka; la formula è un'altra, pensata per i FODMAP.</p>
+    <h3>FODMAP (colore del riquadro)</h3>
+    <ul><li><strong>Rosso</strong>: c'è un ingrediente ad alto rischio FODMAP (per esempio aglio, cipolla, miele, polioli).</li><li><strong>Arancione</strong>: ingrediente da valutare, oppure ingredienti mancanti o in una lingua che l'app non legge bene.</li><li><strong>Grigio, «non verificato»</strong>: nessun ingrediente a rischio trovato, ma l'app non può garantire che sia sicuro.</li><li><strong>Verde</strong>: si usa solo con porzione e fonte registrate. Quasi mai compare.</li></ul>
+    <p>È una stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Conta anche la porzione. Non sostituisce il dietista.</p>
+    <h3>Nutri-Score (lettera colorata)</h3>
+    <p>Da <strong>A</strong> (migliore, verde scuro) a <strong>E</strong> (peggiore, rosso) per grassi, zuccheri, sale, fibre e proteine. «?» = non calcolabile.</p>
+    <h3>NOVA (da 1 a 4)</h3>
+    <p><strong>1</strong> alimenti naturali o poco trattati, <strong>2</strong> ingredienti da cucina (olio, sale, zucchero), <strong>3</strong> alimenti lavorati, <strong>4</strong> ultra-lavorati (molti additivi, aromi, ingredienti industriali).</p>
+    <h3>Altre voci</h3>
+    <ul><li><strong>Dato mancante</strong>: Open Food Facts non ha quel valore. Non vuol dire zero.</li><li><strong>Nessuna foto</strong>: il prodotto non ha una foto nella banca dati.</li><li><strong>Possibili alternative</strong>: prodotti della stessa categoria con voto più alto, con il motivo; vanno controllate, il colore FODMAP è una stima. Non compaiono prodotti rossi, con dati mancanti o con ingredienti in una lingua non letta. Si cercano solo con internet.</li><li><strong>Additivi</strong>: elencati nella scheda, non entrano nel voto.</li></ul>
+  </details></section>
   <section id="scheda" hidden aria-live="polite"></section>
   <section id="foto-sezione" hidden aria-labelledby="tit-foto"><h2 id="tit-foto">Etichetta del prodotto</h2><p>Prodotto non trovato. Fotografa l'etichetta e controlla il testo prima di salvare.</p>
     <label for="foto">Foto etichetta</label><input id="foto" type="file" accept="image/*" capture="environment">
@@ -31,4 +42,4 @@
   <section aria-labelledby="tit-archivio"><h2 id="tit-archivio">Archivio</h2><label for="ricerca">Cerca fra i prodotti salvati sul telefono</label><input id="ricerca" type="search"><div id="risultati"></div>
     <div class="riga"><button id="esporta" type="button">Esporta</button><label class="bottone" for="importa">Importa</label><input id="importa" type="file" accept="application/json,.json"></div>
     <p>Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></section>
-</main><script type="module" src="./app.js"></script></body></html>
+</main><button type="button" id="apri-leggenda" class="leggenda-fissa" aria-label="Apri la leggenda">Leggenda</button><script type="module" src="./app.js"></script></body></html>
