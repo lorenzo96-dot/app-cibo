@@ -10,12 +10,12 @@ const stato = (testo, lang) => costruisciScheda(off({ ingredients_text: testo, l
 
 const ESCLUSI = ['2050001123817', '7613032316815'];
 const ATTESO = {
-  '20093709': 'rosso', '0628110146113': 'rosso', '2183838005350': 'arancione', '8436039434998': 'arancione',
-  '0063211214420': 'rosso', '3497911105127': 'arancione', '6134602000190': 'rosso', '5400101260269': 'grigio',
+  '20093709': 'arancione', '0628110146113': 'rosso', '2183838005350': 'arancione', '8436039434998': 'arancione',
+  '0063211214420': 'rosso', '3497911105127': 'arancione', '6134602000190': 'arancione', '5400101260269': 'grigio',
   '7804630010285': 'grigio', '7798116166507': 'grigio', '2406681048849': 'rosso', '8437014839432': 'arancione',
   '8402001017896': 'rosso', '8410199380111': 'grigio', '7792260000052': 'arancione',
   '4750271400028': 'arancione', '0054047439071': 'grigio', '4337256994682': 'rosso', '4104420235472': 'arancione',
-  '4003586105660': 'rosso', '4009249023227': 'rosso', '4002575311129': 'grigio'
+  '4003586105660': 'rosso', '4009249023227': 'arancione', '4002575311129': 'grigio'
 };
 test('C1 22 prodotti veri: colore atteso 22 su 22', () => {
   const usati = corpus.filter(p => !ESCLUSI.includes(p.code));
@@ -36,8 +36,8 @@ const SINTETICI = [
   ['R02', 'rosso', { fr: 'eau, inuline', es: 'agua, inulina', de: 'Wasser, Inulin' }],
   ['R02', 'rosso', { fr: 'eau, racine de chicorée', es: 'agua, raíz de achicoria', de: 'Wasser, Chicorée-Wurzel' }],
   ['R03', 'rosso', { fr: 'eau, galacto-oligosaccharides', es: 'agua, galactooligosacáridos', de: 'Wasser, Galactooligosaccharide' }],
-  ['R04', 'rosso', { fr: 'eau, farine de blé', es: 'agua, harina de trigo', de: 'Wasser, Weizenmehl' }],
-  ['R04', 'rosso', { fr: 'eau, seigle, orge', es: 'agua, centeno, cebada', de: 'Wasser, Roggen, Gerste' }],
+  ['R04', 'arancione', { fr: 'eau, farine de blé', es: 'agua, harina de trigo', de: 'Wasser, Weizenmehl' }],
+  ['R04', 'arancione', { fr: 'eau, seigle, orge', es: 'agua, centeno, cebada', de: 'Wasser, Roggen, Gerste' }],
   ['R05', 'arancione', { fr: 'eau, pois chiches, lentilles', es: 'agua, garbanzos, lentejas', de: 'Wasser, Kichererbsen, Linsen' }],
   ['R05', 'arancione', { fr: 'eau, soja', es: 'agua, soja', de: 'Wasser, Sojabohnen' }],
   ['R06', 'arancione', { fr: 'eau, légumes déshydratés', es: 'agua, verduras deshidratadas', de: 'Wasser, Gemüsepulver' }],
@@ -98,5 +98,5 @@ test('C3c parere: falsi allarmi dei termini con ~ e termini brevi', () => {
     ['fr', 'noix de pomme de cajou, crème de tartre'], ['fr', 'semoule de maïs, eau'], ['es', 'sémola de maíz, agua'], ['fr', 'fruits secs, eau']])
     assert.equal(stato(t, lang), 'grigio', t);
   assert.equal(stato('getrocknetes Gemüse, Wasser', 'de'), 'arancione');
-  assert.equal(stato('semoule de blé dur, eau', 'fr'), 'rosso');
+  assert.equal(stato('semoule de blé dur, eau', 'fr'), 'arancione');
 });

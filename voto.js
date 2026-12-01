@@ -1,5 +1,5 @@
 // Voto 0-100 originale (non una copia di Yuka). Formula e pesi: fase 5 e fase 6 CRITERI.md (work/app-cibo-fase6-20261201). Fasce con soglie simili a quelle pubbliche di Yuka (fonti di terzi, non lette dalla fonte ufficiale).
-// Fase 10: nessuna porzione registrata. Stati automatici: rosso (alto), arancione (medio o incerto), grigio (basso, stimato dagli ingredienti).
+// Nessuna porzione. Stati automatici: rosso (alto), arancione (medio o incerto), grigio (basso, stimato dagli ingredienti).
 const FODMAP = { rosso: 0, arancione: 40, grigio: 90 };
 const NUTRI_PUNTI = { A: 100, B: 80, C: 60, D: 30, E: 5 };
 const NOVA_PUNTI = { 1: 100, 2: 85, 3: 55, 4: 10 };
@@ -36,11 +36,11 @@ export function calcolaVoto(scheda) {
   const SCALA = { rosso: [50, 39], arancione: [70, 49] };
   if (SCALA[stato]) { const [maxGrezzo, tettoStato] = SCALA[stato]; voto = voto * tettoStato / maxGrezzo; tetti.push({ max: tettoStato, perche: `FODMAP ${NOME_FODMAP[stato]}: il voto è riscalato in proporzione fino a un massimo di ${tettoStato}` }); }
   if ((ns === 'D' || ns === 'E') && voto > 49) { voto = 49; tetti.push({ max: 49, perche: `Nutri-Score ${ns}: il voto non supera 49` }); }
-  const provvisorio = componenti.some(c => c.mancante);
-  if (provvisorio && voto > 74) { voto = 74; tetti.push({ max: 74, perche: 'dato mancante: il voto non supera 74 (mai «Eccellente»)' }); }
+  const incompleto = componenti.some(c => c.mancante);
+  if (incompleto && voto > 74) { voto = 74; tetti.push({ max: 74, perche: 'dato mancante: il voto non supera 74 (mai «Eccellente»)' }); }
   voto = Math.max(0, Math.min(100, Math.round(voto)));
   const fascia = fasciaVoto(voto);
   const mancanti = componenti.filter(c => c.mancante).map(c => c.nome);
-  const motivo = `${componenti.map(c => `${c.nome}: ${c.punti}/100 (peso ${c.peso})${c.mancante ? ' dato mancante, conta come il caso peggiore' : ''}`).join(' · ')}.${tetti.length ? ' Limiti applicati: ' + tetti.map(t => t.perche).join('; ') + '.' : ''}${mancanti.length ? ' Voto provvisorio: ' + mancanti.join(' e ') + ' non disponibile.' : ''}`;
-  return { voto, fascia, componenti, tetti, motivo, provvisorio: mancanti.length > 0 };
+  const motivo = `${componenti.map(c => `${c.nome}: ${c.punti}/100 (peso ${c.peso})${c.mancante ? ' dato mancante, conta come il caso peggiore' : ''}`).join(' · ')}.${tetti.length ? ' Limiti applicati: ' + tetti.map(t => t.perche).join('; ') + '.' : ''}${mancanti.length ? ' Dato mancante: ' + mancanti.join(' e ') + '.' : ''}`;
+  return { voto, fascia, componenti, tetti, motivo, mancanti };
 }

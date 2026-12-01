@@ -12,7 +12,7 @@ const STATI = ['rosso', 'arancione', 'grigio'], NS = ['A', 'B', 'C', 'D', 'E', '
 
 test('V1 rosso mai sopra 39', () => { for (const n of NS) for (const v of NV) assert.ok(calcolaVoto(S('rosso', n, v)).voto <= 39, `${n}${v}`); });
 test('V2 arancione mai sopra 49', () => { for (const n of NS) for (const v of NV) assert.ok(calcolaVoto(S('arancione', n, v)).voto <= 49); });
-test('V9 (fase 10) dato mancante mai sopra 74, mai Eccellente', () => { for (const n of NS) for (const v of NV) { const r = calcolaVoto(S('grigio', n, v)); if (r.provvisorio) assert.ok(r.voto <= 74); } });
+test('V9 (fase 10) dato mancante mai sopra 74, mai Eccellente', () => { for (const n of NS) for (const v of NV) { const r = calcolaVoto(S('grigio', n, v)); if (r.mancanti.length > 0) assert.ok(r.voto <= 74); } });
 test('V10 un dato mancante non alza mai il voto', () => {
   for (const s of STATI) { for (const v of NV) for (const n of ['A', 'B', 'C']) assert.ok(calcolaVoto(S(s, 'non determinabile', v)).voto <= calcolaVoto(S(s, n, v)).voto); for (const n of NS) for (const v of [1, 2, 3, 4]) assert.ok(calcolaVoto(S(s, n, 'non determinabile')).voto <= calcolaVoto(S(s, n, v)).voto); }
 });
@@ -20,7 +20,7 @@ test('V3 Nutri-Score D/E mai sopra 49', () => { for (const s of STATI) for (cons
 test('V4 mancanti: intero 0-100, caso peggiore', () => {
   for (const s of STATI) for (const n of NS) for (const v of NV) { const x = calcolaVoto(S(s, n, v)).voto; assert.ok(Number.isInteger(x) && x >= 0 && x <= 100); }
   assert.equal(calcolaVoto(S('grigio', 'non determinabile', 'non determinabile')).voto, 49);
-  assert.equal(calcolaVoto(S('grigio', 'non determinabile', 'non determinabile')).provvisorio, true);
+  assert.equal(calcolaVoto(S('grigio', 'non determinabile', 'non determinabile')).mancanti.length > 0, true);
 });
 test('V5 monotonia', () => {
   for (const s of STATI) for (const v of NV) for (let i = 0; i < 4; i++) assert.ok(calcolaVoto(S(s, 'ABCDE'[i], v)).voto >= calcolaVoto(S(s, 'ABCDE'[i + 1], v)).voto);

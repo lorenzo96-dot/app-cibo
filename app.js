@@ -3,11 +3,9 @@ import { creaMiniatura } from './miniatura.js';
 import { preparaOffline } from './offline.js';
 import { apriArchivio, salvaProdotto, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { leggiTestoFoto } from './ocr.js';
-import { calcolaVoto, coloreNutriscore, FASCE, PESI } from './voto.js';
+import { calcolaVoto, coloreNutriscore } from './voto.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
-import { AVVISO_CLASSIFICA } from './idoneita.js';
-import { TIPOLOGIE, TUTTI, cercaClassifica, blocco, sottotipi, trovaTipologia } from './classifiche.js';
 import { registra, leggiRegistro, distinti, inCsv } from './registro.js';
 import { parametroScan, codiceValido, vibra } from './scansione.js';
 
@@ -15,6 +13,7 @@ const $ = id => document.getElementById(id);
 const msg = testo => { $('messaggio').textContent = testo; };
 const escape = testo => String(testo ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 let db, regole, corrente = null, stream = null, fotoUrl = null;
+const COLORE_TESTO = { Eccellente: '#fff', Buono: '#111', Mediocre: '#111', Scarso: '#fff' };
 // Foto del prodotto: se manca o non si carica resta un segnaposto, mai un errore (fase 4).
 function segnaposto(classe) { const s = document.createElement('span'); s.className = `${classe} segnaposto`; s.textContent = 'Nessuna foto'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Nessuna foto disponibile'); return s; }
 function immagine(url, classe, alt, riserva = '') {
@@ -33,7 +32,8 @@ async function scarica(url) {
 try {
   const [risposta, archivio] = await Promise.all([fetch('./regole_fodmap.json'), apriArchivio()]);
   if (!risposta.ok) throw new Error('Regole non disponibili');
-  regole = (await risposta.json()).regole;
+  const dati = await risposta.json(); regole = dati.regole;
+  for (const f of dati.fonti ?? []) { const li = document.createElement('li'); li.textContent = f.testo; $('fonti-elenco').append(li); }
   db = archivio;
   await aggiornaArchivio();
   chiediMemoriaPersistente().catch(() => {});
@@ -41,6 +41,13 @@ try {
 } catch (errore) { msg(`Avvio non riuscito: ${errore.message}`); }
 
 const FRASE_FODMAP = { rosso: 'FODMAP alto', arancione: 'FODMAP medio', grigio: 'FODMAP basso (stimato)' };
+const GRUPPI = { fruttani: 'fruttani', gos: 'GOS', fruttosio: 'fruttosio', polioli: 'polioli', lattosio: 'lattosio', generico: 'ingrediente generico' };
+function righeSpiega(f) {
+  const nomi = [...new Set(f.motivi.map(m => m.termine))];
+  if (f.stato === 'grigio') return 'Nessun ingrediente a rischio FODMAP trovato.';
+  if (!nomi.length) return f.messaggio;
+  return `Da controllare: ${nomi.slice(0, 4).join(', ')}${nomi.length > 4 ? ` e altri ${nomi.length - 4}` : ''}.`;
+}
 function mostraScheda(s) {
   corrente = s;
   $('foto-sezione').hidden = true;
@@ -48,20 +55,28 @@ function mostraScheda(s) {
   const f = s.fodmap;
   const nutri = coloreNutriscore(s.nutriscore);
   const v = calcolaVoto(s);
-  const motivi = f.motivi.length ? `<ul>${f.motivi.map(m => `<li><strong>${escape(m.termine)}</strong> (${escape(m.gruppo)}, ${escape(m.livello)})<br><span class="piccolo">Fonte: ${escape(m.fonte)}</span></li>`).join('')}</ul>` : '';
-  const tab = tabellaHtml(s.nutrienti);
-  $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2><div class="voto" aria-label="Voto ${v.voto} su 100, ${escape(v.fascia.nome)}"><span class="voto-numero" style="background:${v.fascia.colore}">${v.voto}</span><span><strong>Voto ${v.voto}/100 · ${escape(v.fascia.nome)}${f.stato === 'grigio' ? ' (FODMAP stimato basso)' : ''}</strong><br><span class="piccolo">Combina FODMAP, Nutri-Score e NOVA. È un promemoria, non un verdetto medico.${v.provvisorio ? ' <strong>Voto provvisorio: manca un dato.</strong>' : ''} FODMAP stimato dagli ingredienti, non verificato sulla porzione.</span></span></div><details class="perche"><summary>Perché questo voto</summary><p class="piccolo">${escape(v.motivo)}</p><p class="piccolo">Formula: voto = media pesata di FODMAP (peso ${PESI.fodmap}), Nutri-Score (${PESI.nutriscore}) e NOVA (${PESI.nova}); un dato mancante conta come il caso peggiore e il voto è «provvisorio». Limiti: FODMAP rosso al massimo 39, arancione al massimo 49, Nutri-Score D o E al massimo 49, dato mancante al massimo 74 (mai «Eccellente»). Gli additivi si vedono sotto ma non cambiano il voto. Il voto non misura la tolleranza: conta il riquadro FODMAP.</p></details><div class="indicatore ${escape(f.stato)}"><strong>${escape(FRASE_FODMAP[f.stato] ?? 'FODMAP medio')}</strong><p>${escape(f.messaggio)}</p>${motivi}<p class="piccolo">FODMAP stimato dagli ingredienti, non verificato sulla porzione.</p></div><div class="nutri" aria-label="Nutri-Score ${escape(nutri.lettera)}"><span class="nutri-lettera" style="background:${nutri.colore}">${escape(nutri.lettera)}</span><span><strong>Nutri-Score</strong><br><span class="piccolo">${nutri.lettera === '?' ? 'non determinabile dai dati disponibili' : 'da A (migliore) a E'}</span></span></div><p class="scheda-riga"><strong>NOVA:</strong> ${escape(s.nova)}</p><p class="scheda-riga"><strong>Additivi:</strong> ${escape(s.additivi.elenco.join(', ') || 'nessuno dichiarato')}</p><p class="scheda-riga"><strong>Allergeni:</strong> ${escape(s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', '))}</p><details open id="tabella-nutrizionale"><summary><strong>Tabella nutrizionale</strong></summary>${tab}</details><details><summary>Ingredienti</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p></details><div id="alternative"></div>`;
-  if (s.avvisoIdoneita) { const av = document.createElement('p'); av.className = 'piccolo'; av.setAttribute('role', 'note'); av.textContent = s.avvisoIdoneita; $('scheda').querySelector('h2').after(av); }
+  const unici = [...new Map(f.motivi.map(m => [m.termine, m])).values()];
+  const motivi = unici.length ? `<ul>${unici.map(m => `<li><strong>${escape(m.termine)}</strong> <span class="piccolo">${escape(GRUPPI[m.gruppo] ?? m.gruppo)}, livello ${escape(m.livello)}</span></li>`).join('')}</ul>` : '';
+  const extra = [`Additivi: ${s.additivi.elenco.join(', ') || 'nessuno dichiarato'}`, `Allergeni: ${s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', ')}`];
+  $('scheda').className = 'scheda';
+  $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2>`
+    + `<div class="voto-card" style="--c:${v.fascia.colore};--t:${COLORE_TESTO[v.fascia.nome] ?? '#111'}" aria-label="Voto ${v.voto} su 100, ${escape(v.fascia.nome)}"><span class="voto-numero">${v.voto}</span><span><span class="voto-fascia">${escape(v.fascia.nome)}</span><br><span class="voto-sub">su 100</span></span></div>`
+    + `<div class="pastiglie"><span class="pill ${escape(f.stato)}">${escape(FRASE_FODMAP[f.stato] ?? 'FODMAP medio')}</span><span class="pill nutri"><span class="punto" style="background:${nutri.colore}">${escape(nutri.lettera)}</span>Nutri-Score</span><span class="pill nova">NOVA ${escape(s.nova)}</span></div>`
+    + `<p class="spiega">${escape(righeSpiega(f))}</p>`
+    + `<details class="perche"><summary>Perché questo voto</summary><p class="piccolo">${escape(v.motivo)}</p>${motivi}<p class="piccolo">FODMAP stimato dagli ingredienti, non verificato sulla porzione.</p></details>`
+    + `<details id="tabella-nutrizionale"><summary>Tabella nutrizionale</summary>${tabellaHtml(s.nutrienti)}</details>`
+    + `<details><summary>Ingredienti, additivi e allergeni</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p><p class="piccolo">${extra.map(escape).join('<br>')}</p></details>`
+    + `<div id="alternative"></div>`;
   $('scheda').prepend(immagine(s.foto_url, 'foto-prodotto', `Foto del prodotto ${s.nome || ''}`.trim(), s.foto_miniatura));
   const el = document.createElement('button'); el.type = 'button'; el.id = 'elimina-prodotto'; el.className = 'secondario'; el.textContent = 'Elimina questo prodotto';
   el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);
   if (s.foto?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = s.foto; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
   if (!String(s.ingredienti ?? '').trim()) {
-    const box = document.createElement('div'); box.className = 'indicatore arancione'; box.id = 'ingredienti-mancanti';
+    const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'ingredienti-mancanti';
     box.innerHTML = '<p><strong>Gli ingredienti di questo prodotto non sono nella banca dati.</strong> Fotografa l’elenco ingredienti sulla confezione: l’app legge il testo e calcola il colore.</p>';
     const b = document.createElement('button'); b.type = 'button'; b.id = 'foto-mancanti'; b.textContent = 'Fotografa gli ingredienti';
     b.addEventListener('click', () => apriFoto(s));
-    box.append(b); $('scheda').prepend(box);
+    box.append(b); $('scheda').querySelector('.voto-card').before(box);
   }
   (async () => { // in fila: una sola scrittura alla volta sul prodotto salvato
     if (s.fonte === 'Open Food Facts' && !s.nutrienti) await completaNutrienti(s).catch(() => {});
@@ -73,19 +88,20 @@ function tabellaHtml(n) {
   if (!haNutrienti(n)) return '<p class="piccolo">Dato mancante: Open Food Facts non ha la tabella nutrizionale di questo prodotto (o è un prodotto salvato prima di questa versione: riaprilo con internet).</p>';
   const conPorzione = !!n.porzione;
   const righe = righeTabella(n).map(r => `<tr class="${r.nome.startsWith('di cui') ? 'sub' : ''}"><th scope="row">${escape(r.nome)}</th><td>${escape(r.per100)}</td>${conPorzione ? `<td>${escape(r.porzione)}</td>` : ''}</tr>`).join('');
-  return `<table class="nutrienti"><thead><tr><th></th><th scope="col">per 100 g</th>${conPorzione ? `<th scope="col">per porzione${n.porzione.etichetta ? ' (' + escape(n.porzione.etichetta) + ')' : ''}</th>` : ''}</tr></thead><tbody>${righe}</tbody></table><p class="piccolo">Fonte: Open Food Facts. «Dato mancante» = non indicato, non zero.</p>`;
+  return `<table class="nutrienti"><thead><tr><th></th><th scope="col">per 100 g</th>${conPorzione ? `<th scope="col">per porzione${n.porzione.etichetta ? ' (' + escape(n.porzione.etichetta) + ')' : ''}</th>` : ''}</tr></thead><tbody>${righe}</tbody></table>`;
 }
+const TITOLO_ALT = '<h3>Alternative con voto più alto</h3>';
 async function caricaAlternative(s) {
   const box = $('alternative'); if (!box) return;
-  if (!(s.categorie?.length)) { box.innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Non disponibili: categoria del prodotto sconosciuta.</p>'; return; }
-  if (!navigator.onLine) { box.innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Servono internet.</p>'; return; }
-  box.innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Cerco prodotti simili con voto più alto. Controlla sempre gli ingredienti…</p>';
+  if (!(s.categorie?.length)) { box.innerHTML = TITOLO_ALT + '<p class="piccolo">Non disponibili: categoria del prodotto sconosciuta.</p>'; return; }
+  if (!navigator.onLine) { box.innerHTML = TITOLO_ALT + '<p class="piccolo">Servono internet.</p>'; return; }
+  box.innerHTML = TITOLO_ALT + '<p class="piccolo">Cerco prodotti simili…</p>';
   const codice = s.codice;
   const alt = await cercaAlternative(s, regole, scarica, 5);
   if (corrente?.codice !== codice || !$('alternative')) return;
-  if (!alt.length) { $('alternative').innerHTML = '<h3>Possibili alternative (da verificare)</h3><p class="piccolo">Nessun prodotto simile con un voto chiaramente più alto trovato in Open Food Facts (o il servizio non risponde).</p>'; return; }
+  if (!alt.length) { $('alternative').innerHTML = TITOLO_ALT + '<p class="piccolo">Nessuna alternativa chiaramente migliore trovata. Controlla sempre gli ingredienti.</p>'; return; }
   $('alternative').replaceChildren();
-  const h = document.createElement('h3'); h.textContent = 'Possibili alternative (da verificare)'; $('alternative').append(h);
+  const h = document.createElement('h3'); h.textContent = 'Alternative con voto più alto'; $('alternative').append(h);
   for (const a of alt) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
     const t = document.createElement('span');
@@ -94,7 +110,7 @@ async function caricaAlternative(s) {
     const m = document.createElement('span'); m.className = 'piccolo'; m.textContent = ` ${a.fascia.nome}. ${a.motivo}${a.italia ? '' : ' (non risulta venduto in Italia)'}`;
     t.append(nome, document.createElement('br'), voto, m);
     b.append(immagine(a.foto, 'miniatura', ''), t);
-    b.addEventListener('click', () => { $('codice').value = a.codice; cercaCodice(a.codice); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    b.addEventListener('click', () => { $('cerca').value = a.codice; cercaCodice(a.codice); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     $('alternative').append(b);
   }
 }
@@ -160,7 +176,7 @@ async function cercaCodice(codice, origine = 'elenco') {
     if (!risposta.ok && risposta.status !== 404) throw new Error(`Servizio non disponibile (${risposta.status})`);
     const scheda = costruisciScheda(risposta.status === 404 ? { status: 0 } : await risposta.json(), regole);
     if (!scheda.trovato) { registra(localStorage, { codice, origine, esito: 'non_trovato', mostrato: false }); aggiornaRegistro(); corrente = { codice }; $('scheda').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
-    mostraScheda(scheda);
+    mostraScheda(scheda); $('scheda').scrollIntoView({ behavior: 'smooth' });
     registra(localStorage, { codice, origine, esito: 'trovato', mostrato: true, scheda }); aggiornaRegistro();
     await salvaProdotto(db, { ...scheda, fonte: 'Open Food Facts', salvato_il: new Date().toISOString() });
     await aggiornaArchivio();
@@ -168,9 +184,8 @@ async function cercaCodice(codice, origine = 'elenco') {
   } catch (errore) { registra(localStorage, { codice, origine, esito: 'errore', mostrato: false }); aggiornaRegistro(); msg(`Ricerca non riuscita: ${errore.message}. I prodotti salvati restano nell’archivio.`); }
 }
 
-$('nome-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const q = $('nome-cerca').value.trim(); if (q.length < 2) return;
+async function cercaPerNome(q) {
+  if (q.length < 2) return;
   const box = $('nome-risultati'); box.replaceChildren(); msg('Ricerca per nome in corso…');
   try {
     const r = await scarica(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=10&fields=code,product_name,product_name_it,generic_name_it,generic_name,brands,image_front_small_url,image_front_thumb_url`);
@@ -186,11 +201,15 @@ $('nome-form').addEventListener('submit', async e => {
     }
     msg('Scegli il prodotto giusto dall’elenco.');
   } catch (errore) { msg(`Ricerca per nome non riuscita: ${errore.message}. Riprova o usa il codice a barre.`); }
+}
+$('cerca-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('cerca').value.trim();
+  if (/^\d{8,14}$/.test(q)) cercaCodice(q, 'digitato'); else cercaPerNome(q);
 });
 $('apri-foto').addEventListener('click', () => apriFoto(null));
 
 function fermaCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('video').srcObject = null; $('scanner').hidden = true; document.body.style.overflow = ''; }
-$('codice-form').addEventListener('submit', e => { e.preventDefault(); cercaCodice($('codice').value.trim(), 'digitato'); });
 async function avviaScansione() {
   if (!('BarcodeDetector' in window) || !navigator.mediaDevices?.getUserMedia) return msg('Scansione non disponibile in questo browser. Inserisci il codice a mano.');
   try {
@@ -202,7 +221,7 @@ async function avviaScansione() {
       try {
         const codici = await detector.detect($('video'));
         const codice = codici.map(c => codiceValido(c.rawValue)).find(Boolean);
-        if (codice) { vibra(navigator); $('codice').value = codice; fermaCamera(); await cercaCodice(codice, 'camera'); return; } // ricerca subito alla lettura
+        if (codice) { vibra(navigator); $('cerca').value = codice; fermaCamera(); await cercaCodice(codice, 'camera'); return; } // ricerca subito alla lettura
       } catch { fermaCamera(); msg('Scansione non riuscita. Inserisci il codice a mano.'); return; }
       if (stream) setTimeout(tenta, 150);
     };
@@ -213,49 +232,6 @@ $('scansiona').addEventListener('click', avviaScansione);
 $('scanner-chiudi').addEventListener('click', fermaCamera);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && stream) fermaCamera(); });
 if (parametroScan(location.search)) avviaScansione(); // ?scan=1: scansione subito all'apertura (il browser può chiedere il permesso della fotocamera)
-
-// Supermercato e classifiche (fase 6)
-for (const t of [TUTTI, ...TIPOLOGIE]) { const o = document.createElement('option'); o.value = t.id; o.textContent = t.nome; $('tipologia').append(o); }
-// Tipo specifico (fase 8): compare solo se la tipologia ha sottovoci misurate (per la pasta: secca, integrale, all'uovo, fresca, ripiena, senza glutine, gnocchi).
-function aggiornaSottotipi() {
-  const sel = $('sottotipo'); const t = TIPOLOGIE.find(x => x.id === $('tipologia').value); const lista = t ? sottotipi(t) : [];
-  sel.replaceChildren(); const tutte = document.createElement('option'); tutte.value = ''; tutte.textContent = 'Tutti i tipi'; sel.append(tutte);
-  for (const s of lista) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.nome; sel.append(o); }
-  $('sottotipo-riga').hidden = !lista.length;
-}
-$('tipologia').addEventListener('change', aggiornaSottotipi); aggiornaSottotipi();
-let classifica = null;
-function rigaClassifica(r, posizione) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
-  const t = document.createElement('span');
-  const nome = document.createElement('strong'); nome.textContent = `${posizione}. ${r.nome}${r.marca ? ' · ' + r.marca : ''}`;
-  const voto = document.createElement('span'); voto.className = 'voto-mini'; voto.style.background = r.fascia.colore; voto.textContent = r.voto;
-  const nutri = coloreNutriscore(r.nutriscore);
-  const d1 = document.createElement('span'); d1.className = 'riga-dett'; d1.textContent = `${r.fascia.nome} · Nutri-Score ${nutri.lettera} · NOVA ${r.nova}`;
-  const d2 = document.createElement('span'); d2.className = 'riga-dett'; d2.textContent = `${FRASE_FODMAP[r.fodmap.stato] ?? 'FODMAP medio'}${r.rischi.length ? ': ' + r.rischi.join(', ') : ''}`;
-  const d3 = document.createElement('span'); d3.className = 'riga-dett'; d3.textContent = r.negozi.length ? `Negozi (da Open Food Facts): ${r.negozi.join(', ')}` : 'Negozi: non indicati';
-  t.append(nome, document.createElement('br'), voto, d1, d2, d3);
-  b.append(immagine(r.foto, 'miniatura', ''), t);
-  b.addEventListener('click', () => { $('codice').value = r.codice; cercaCodice(r.codice); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  return b;
-}
-function mostraBloccoClassifica() {
-  const c = classifica; const b = blocco(c.righe, c.pagina);
-  b.righe.forEach((r, i) => $('classifica-risultati').append(rigaClassifica(r, c.pagina * 10 + i + 1)));
-  c.pagina++; $('classifica-altri').hidden = !b.ancora;
-  $('classifica-stato').textContent = `${Math.min(c.pagina * 10, c.righe.length)} di ${c.righe.length} prodotti trovati. ${AVVISO_CLASSIFICA}`;
-}
-$('apri-classifica').addEventListener('click', async () => {
-  const tip = trovaTipologia($('sottotipo').value ? `${$('tipologia').value}:${$('sottotipo').value}` : $('tipologia').value); if (!tip || !regole) return;
-  const box = $('classifica-risultati'); box.replaceChildren(); $('classifica-altri').hidden = true; classifica = null;
-  if (!navigator.onLine) { $('classifica-stato').textContent = 'Servono internet.'; return; }
-  $('classifica-stato').textContent = 'Cerco i prodotti… (può richiedere qualche secondo)'; $('apri-classifica').disabled = true;
-  const r = await cercaClassifica(tip, regole, scarica, { testo: $('testo-classifica').value });
-  $('apri-classifica').disabled = false;
-  if (!r.righe.length) { $('classifica-stato').textContent = r.errore ? `Classifica non disponibile: ${r.errore}. Riprova fra poco.` : `Nessun prodotto trovato nei dati disponibili. ${AVVISO_CLASSIFICA}`; return; }
-  classifica = { righe: r.righe, pagina: 0 }; mostraBloccoClassifica();
-});
-$('classifica-altri').addEventListener('click', () => { if (classifica) mostraBloccoClassifica(); });
 
 $('foto').addEventListener('change', async e => {
   const file = e.target.files?.[0]; if (!file) return;
@@ -325,4 +301,3 @@ $('importa').addEventListener('change', async e => {
   e.target.value = '';
 });
 
-$('apri-leggenda').addEventListener('click', () => { $('leggenda-box').open = true; $('leggenda').scrollIntoView({ behavior: 'smooth' }); });

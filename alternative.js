@@ -43,7 +43,7 @@ export async function cercaAlternative(scheda, regole, scarica, massimo = 5) {
       if ((ORDINE_FODMAP[s.fodmap.stato] ?? 1) < (ORDINE_FODMAP[scheda.fodmap?.stato] ?? 1)) continue; // mai una compatibilità FODMAP meno verificata (parere 01/12)
       if (s.fodmap.lingua_non_coperta) continue; // analisi non affidabile: mai proposta
       const v = calcolaVoto(s);
-      if (v.provvisorio) continue; // voto provvisorio: non basta per dire «meglio»
+      if (v.mancanti.length) continue; // dato mancante: non basta per dire «meglio»
       if (v.voto < votoBase + MINIMO_MIGLIORAMENTO) continue;
       trovati.set(codice, { codice, nome: s.nome || 'Senza nome', marca: (Array.isArray(h.brands) ? h.brands.join(', ') : String(h.brands ?? '')).replace(/(^|,\s*)[a-z]{2}:/gi, '$1'), foto: h.image_front_small_url || h.image_front_thumb_url || '', voto: v.voto, fascia: v.fascia, fodmap: s.fodmap, nutriscore: s.nutriscore, nova: s.nova, italia, motivo: motivoAlternativa(scheda, s) });
     }

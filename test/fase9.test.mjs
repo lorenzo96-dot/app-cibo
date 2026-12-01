@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { completezza, idoneo, AVVISO_CLASSIFICA, avvisoScheda } from '../idoneita.js';
+import { completezza, idoneo, avvisoScheda } from '../idoneita.js';
 import { aggiungi, distinti, inCsv, nuovaVoce, registra, leggiRegistro, LIMITE } from '../registro.js';
 
 const nutri = { 'energy-kcal_100g': 400, fat_100g: 10, 'saturated-fat_100g': 3, carbohydrates_100g: 60, sugars_100g: 20, proteins_100g: 6, salt_100g: 0.5 };
@@ -17,7 +17,7 @@ test('F1 senza foto ma con il resto completo: idoneo', () => {
 test('F2 NOVA resta obbligatoria', () => { assert.deepEqual(completezza(p({ nova_group: undefined })).mancanti, ['NOVA']); });
 test('F3 né mancanti né avvisi citano la foto', () => {
   const m = completezza(p({ nova_group: undefined, nutriscore_grade: 'unknown', ingredients_text_it: '', nutriments: {} })).mancanti.join(' ');
-  assert.ok(!/foto/i.test(m)); assert.ok(!/foto/i.test(AVVISO_CLASSIFICA)); assert.ok(!/foto/i.test(avvisoScheda(p({ nova_group: undefined }))));
+  assert.ok(!/foto/i.test(m)); assert.ok(!/foto/i.test(avvisoScheda(p({ nova_group: undefined }))));
 });
 
 // R: registro dei codici a barre
@@ -63,7 +63,7 @@ test('R1/R2 pagina e app: registro collegato, pulsante esporta, conteggio, SW v2
   const html = file('index.html'), app = file('app.js'), sw = file('sw.js');
   assert.ok(html.includes('id="esporta-registro"') && html.includes('id="registro-conta"'));
   assert.ok(app.includes("from './registro.js'") && /registra\(/.test(app));
-  assert.ok(/app-cibo-static-v2[4-9]/.test(sw) && sw.includes('registro.js'));
+  assert.ok(/app-cibo-static-v(2[4-9]|3[0-9])/.test(sw) && sw.includes('registro.js'));
 });
 test('R1 un 404 di Open Food Facts è «non trovato», non un errore del servizio', () => {
   const app = file('app.js'); assert.ok(/risposta\.status !== 404/.test(app) && /status === 404 \? \{ status: 0 \}/.test(app));

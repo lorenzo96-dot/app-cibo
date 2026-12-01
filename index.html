@@ -1,47 +1,43 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#245b50"><link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1b5e4f"><link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><title>App cibo</title></head>
 <body><main>
-  <header><h1>App cibo</h1><p>Il voto dei prodotti per te: FODMAP, Nutri-Score e NOVA.</p><details><summary>Come leggere il voto</summary><p class="piccolo">Stima dagli ingredienti scritti in etichetta, non dal contenuto reale. Monash sconsiglia i lettori di codici a barre perché ignorano porzione e lavorazione: usa colori e voto come promemoria, non come verdetto.</p></details></header>
-  <section id="classifiche" aria-labelledby="tit-classifiche"><h2 id="tit-classifiche">Sono al supermercato</h2>
-    <p class="piccolo">I prodotti con il voto più alto fra quelli noti a Open Food Facts e segnalati in Italia, di qualunque marca. Solo prodotti italiani con dati completi. Non sono tutti i prodotti in vendita: i dati li scrivono gli utenti.</p>
-    <label for="testo-classifica">Che cosa cerchi? (facoltativo)</label><input id="testo-classifica" type="search" autocomplete="off" placeholder="es. biscotti con cioccolato">
-    <label for="tipologia">Tipo di prodotto</label><select id="tipologia"></select>
-    <div id="sottotipo-riga" hidden><label for="sottotipo">Tipo specifico</label><select id="sottotipo"></select></div>
-    <button type="button" id="apri-classifica" class="grande">Mostra i migliori</button>
-    <p id="classifica-stato" role="status" class="piccolo"></p><div id="classifica-risultati"></div><button type="button" id="classifica-altri" class="secondario-chiaro" hidden>Mostra altri</button></section>
-  <section aria-labelledby="tit-cerca"><h2 id="tit-cerca">Cerca un prodotto singolo</h2>
+  <header class="testa"><h1>App cibo</h1><p>Un voto da 0 a 100 per ogni prodotto, pensato per te.</p></header>
+  <section class="cerca" aria-label="Cerca un prodotto">
     <button type="button" id="scansiona" class="grande">Scansiona il codice a barre</button>
-    <form id="codice-form"><label for="codice">Codice a barre</label><div class="riga"><input id="codice" inputmode="numeric" autocomplete="off" required><button>Cerca</button></div></form>
-    <form id="nome-form"><label for="nome-cerca">Oppure cerca per nome (Open Food Facts, serve internet)</label><div class="riga"><input id="nome-cerca" type="search" autocomplete="off" placeholder="es. nutella" required><button>Cerca per nome</button></div></form>
+    <form id="cerca-form"><label for="cerca">Oppure scrivi il nome o il codice</label><div class="riga"><input id="cerca" type="search" inputmode="search" autocomplete="off" placeholder="nome o codice a barre" required><button>Cerca</button></div></form>
     <div id="nome-risultati"></div>
     <p id="messaggio" role="status"></p>
   </section>
-  <section><details><summary id="tit-foto-sempre">Fotografa un'etichetta</summary><p>Per un prodotto non in banca dati: fotografa l'elenco ingredienti.</p><button type="button" id="apri-foto">Fotografa l'etichetta</button></details></section>
-  <section id="leggenda" aria-labelledby="tit-leggenda"><details id="leggenda-box"><summary id="tit-leggenda"><strong>Leggenda: cosa significano colori, lettere e voto</strong></summary>
-    <h3>Voto da 0 a 100</h3>
-    <p>Un solo numero per scegliere in fretta. Più è alto, meglio è per te. Fasce: <span class="chip" style="background:#1e8f4e">75-100 Eccellente</span> <span class="chip" style="background:#85bb2f">50-74 Buono</span> <span class="chip" style="background:#ee8100">25-49 Mediocre</span> <span class="chip" style="background:#e63e11">0-24 Scarso</span></p>
-    <p>Come si calcola: FODMAP pesa 50, Nutri-Score 30, NOVA 20. Se un dato manca conta come il caso peggiore e il voto è «provvisorio». Il colore FODMAP fissa il massimo possibile, in scala proporzionale (non un taglio secco): rosso (alto) fino a 39, arancione (medio) fino a 49, basso (stimato) fino a 100 (un voto con un dato mancante resta sotto 75, mai «Eccellente»); il voto grezzo viene riportato in proporzione dentro quel massimo, così prodotti diversi restano distinguibili. Nutri-Score D o E: al massimo 49. Il voto non misura la tolleranza: conta prima di tutto il riquadro FODMAP. In ogni scheda, «Perché questo voto» mostra i numeri. Le fasce hanno soglie simili a quelle pubbliche di Yuka (secondo fonti di terzi, non lette dalla fonte ufficiale); la formula è un'altra, pensata per i FODMAP.</p>
-    <h3>FODMAP (colore del riquadro)</h3>
-    <ul><li><strong>FODMAP alto (rosso)</strong>: c'è un ingrediente ad alto rischio (per esempio aglio, cipolla, miele, polioli) oppure un alimento alto fra i primi 3 ingredienti (per esempio frumento, farro, fagioli).</li><li><strong>FODMAP medio (arancione)</strong>: ingrediente da valutare, alimento alto dopo i primi 3 ingredienti o medio fra i primi 5, oppure ingredienti mancanti o in una lingua che l'app non legge bene.</li><li><strong>FODMAP basso (stimato, verde)</strong>: nessun ingrediente a rischio trovato.</li></ul>
-    <p>È una stima dagli ingredienti scritti in etichetta, non dal contenuto reale. FODMAP stimato dagli ingredienti, non verificato sulla porzione. I livelli alto e medio degli alimenti nuovi sono una stima dal video di un'altra app, non verificata su fonti pubbliche. Non sostituisce il dietista.</p>
-    <h3>Nutri-Score (lettera colorata)</h3>
-    <p>Da <strong>A</strong> (migliore, verde scuro) a <strong>E</strong> (peggiore, rosso) per grassi, zuccheri, sale, fibre e proteine. «?» = non calcolabile.</p>
-    <h3>NOVA (da 1 a 4)</h3>
-    <p><strong>1</strong> alimenti naturali o poco trattati, <strong>2</strong> ingredienti da cucina (olio, sale, zucchero), <strong>3</strong> alimenti lavorati, <strong>4</strong> ultra-lavorati (molti additivi, aromi, ingredienti industriali).</p>
-    <h3>Altre voci</h3>
-    <ul><li><strong>Dato mancante</strong>: Open Food Facts non ha quel valore. Non vuol dire zero.</li><li><strong>Nessuna foto</strong>: il prodotto non ha una foto nella banca dati.</li><li><strong>Possibili alternative</strong>: prodotti della stessa categoria con voto più alto, con il motivo; vanno controllate, il colore FODMAP è una stima. Non compaiono prodotti rossi, con dati mancanti o con ingredienti in una lingua non letta. Si cercano solo con internet.</li><li><strong>Additivi</strong>: elencati nella scheda, non entrano nel voto.</li></ul>
-  </details></section>
   <section id="scheda" hidden aria-live="polite"></section>
   <section id="foto-sezione" hidden aria-labelledby="tit-foto"><h2 id="tit-foto">Etichetta del prodotto</h2><p>Prodotto non trovato. Fotografa l'etichetta e controlla il testo prima di salvare.</p>
     <label for="foto">Foto etichetta</label><input id="foto" type="file" accept="image/*" capture="environment">
-    <div class="affiancati"><img id="anteprima" alt="Foto dell'etichetta" hidden><div><label for="testo-etichetta">Ingredienti trascritti</label><textarea id="testo-etichetta" rows="8"></textarea><p id="ocr-avviso">Se il riconoscimento locale non è disponibile, trascrivi gli ingredienti a mano.</p></div></div>
+    <div class="affiancati"><img id="anteprima" alt="Foto dell'etichetta" hidden><div><label for="testo-etichetta">Ingredienti trascritti</label><textarea id="testo-etichetta" rows="8"></textarea><p id="ocr-avviso" class="piccolo">Se il riconoscimento locale non è disponibile, trascrivi gli ingredienti a mano.</p></div></div>
     <label for="nome-manuale">Nome prodotto</label><input id="nome-manuale"><button id="conferma-foto" type="button">Conferma e salva</button>
   </section>
-  <section><details><summary id="tit-offline">Uso senza internet</summary><p>Le schede salvate si vedono anche senza internet. Per leggere le etichette fotografate senza internet, scarica in anticipo il lettore (circa 15 MB, meglio con il Wi-Fi).</p><button type="button" id="prepara-offline">Prepara l'uso senza internet</button><p id="offline-stato" role="status"></p></details></section>
-  <section><details><summary id="tit-registro">Registro dei codici cercati</summary><p id="registro-conta" role="status">Registrati 0 codici su circa 120.</p><p>L'app registra da sola, sul telefono, ogni codice che cerchi (data, codice, se è stato trovato e mostrato). Non invia nulla. A fine raccolta tocca «Esporta registro» e dammi i due file.</p><div class="riga"><button id="esporta-registro" type="button">Esporta registro</button></div></details></section>
-  <section><details><summary id="tit-archivio">Archivio</summary><label for="ricerca">Cerca fra i prodotti salvati sul telefono</label><input id="ricerca" type="search"><div id="risultati"></div>
-    <div class="riga"><button id="esporta" type="button">Esporta</button><label class="bottone" for="importa">Importa</label><input id="importa" type="file" accept="application/json,.json"></div>
-    <p>Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></details></section>
-</main><div id="scanner" hidden role="dialog" aria-label="Scansione del codice a barre"><video id="video" autoplay playsinline muted></video><div class="mirino" aria-hidden="true"></div><p id="scanner-msg" role="status">Inquadra il codice a barre.</p><button type="button" id="scanner-chiudi">Chiudi</button></div><button type="button" id="apri-leggenda" class="leggenda-fissa" aria-label="Apri la leggenda">Leggenda</button><script type="module" src="./app.js"></script></body></html>
+  <section id="leggenda" class="menu" aria-labelledby="tit-leggenda"><details id="leggenda-box"><summary id="tit-leggenda">Come si legge il voto</summary>
+    <div class="dentro">
+    <h3>Il voto</h3>
+    <p>Un solo numero da 0 a 100: più è alto, meglio è per te.</p>
+    <p><span class="chip" style="background:#1e8f4e;color:#fff">75-100 Eccellente</span> <span class="chip" style="background:#85bb2f">50-74 Buono</span> <span class="chip" style="background:#ee8100">25-49 Mediocre</span> <span class="chip" style="background:#e63e11;color:#fff">0-24 Scarso</span></p>
+    <p>Si calcola con FODMAP (peso 50), Nutri-Score (30) e NOVA (20). Se un dato manca conta come il caso peggiore e il voto non arriva mai a «Eccellente». Il colore FODMAP fissa il massimo possibile, in scala proporzionale: alto (rosso) fino a 39, medio (arancione) fino a 49, basso fino a 100. Nutri-Score D o E: al massimo 49. Pesi e limiti sono scelte di questa app, non soglie mediche.</p>
+    <h3>FODMAP</h3>
+    <ul><li><strong>Alto (rosso)</strong>: aglio, cipolla, inulina, miele, polioli, oppure un alimento alto (per esempio legumi, asparagi, anacardi) fra i primi 3 ingredienti.</li><li><strong>Medio (arancione)</strong>: ingrediente da valutare (per esempio grano, frutta, latticini), oppure ingredienti mancanti o in una lingua che l'app non legge bene.</li><li><strong>Basso (stimato)</strong>: nessun ingrediente a rischio trovato.</li></ul>
+    <p>È una stima dagli ingredienti scritti in etichetta, senza porzione né quantità. Un promemoria, non un verdetto: non sostituisce il dietista.</p>
+    <h3>Nutri-Score e NOVA</h3>
+    <p><strong>Nutri-Score</strong> da A (migliore) a E (peggiore). <strong>NOVA</strong> da 1 (alimenti naturali) a 4 (ultra-lavorati).</p>
+    <p>«Dato mancante» vuol dire che Open Food Facts non ha quel valore, non che sia zero. Gli additivi si elencano ma non entrano nel voto.</p>
+    <h3 id="fonti">Fonti</h3>
+    <ul id="fonti-elenco" class="piccolo"></ul>
+    </div>
+  </details></section>
+  <section class="menu" aria-label="Altro">
+    <details><summary id="tit-foto-sempre">Fotografa un'etichetta</summary><div class="dentro"><p>Per un prodotto non in banca dati: fotografa l'elenco ingredienti.</p><button type="button" id="apri-foto">Fotografa l'etichetta</button></div></details>
+    <details><summary id="tit-archivio">Archivio</summary><div class="dentro"><label for="ricerca">Cerca fra i prodotti salvati sul telefono</label><input id="ricerca" type="search"><div id="risultati"></div>
+      <div class="riga"><button id="esporta" type="button">Esporta</button><label class="bottone" for="importa">Importa</label><input id="importa" type="file" accept="application/json,.json"></div>
+      <p class="piccolo">Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></div></details>
+    <details><summary id="tit-offline">Uso senza internet</summary><div class="dentro"><p>Le schede salvate si vedono anche senza internet. Per leggere le etichette fotografate senza internet, scarica in anticipo il lettore (circa 15 MB, meglio con il Wi-Fi).</p><button type="button" id="prepara-offline">Prepara l'uso senza internet</button><p id="offline-stato" role="status" class="piccolo"></p></div></details>
+    <details><summary id="tit-registro">Registro dei codici cercati</summary><div class="dentro"><p id="registro-conta" role="status">Registrati 0 codici su circa 120.</p><p class="piccolo">L'app registra da sola, sul telefono, ogni codice che cerchi (data, codice, se è stato trovato e mostrato). Non invia nulla. A fine raccolta tocca «Esporta registro» e dammi i due file.</p><div class="riga"><button id="esporta-registro" type="button">Esporta registro</button></div></div></details>
+  </section>
+</main><div id="scanner" hidden role="dialog" aria-label="Scansione del codice a barre"><video id="video" autoplay playsinline muted></video><div class="mirino" aria-hidden="true"></div><p id="scanner-msg" role="status">Inquadra il codice a barre.</p><button type="button" id="scanner-chiudi">Chiudi</button></div><script type="module" src="./app.js"></script></body></html>

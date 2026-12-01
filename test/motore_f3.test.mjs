@@ -14,7 +14,7 @@ test('G1 lecitina di soia da sola non fa scattare la soia (Monash 20/08/2024: gr
 test('G2 la soia vera resta segnalata anche con la lecitina presente', () => {
   assert.equal(st('lecitina di soia, farina di soia'), 'arancione');
   assert.equal(st('soia, lecitina di soia'), 'arancione');
-  assert.equal(st('latte di soia, acqua'), 'rosso'); // fase 10: latte di soia «alto» per il video
+  assert.equal(st('latte di soia, acqua'), 'arancione'); // fase 11: la fonte Monash lo dà «dipende dal tipo di soia»
 });
 test('G3 il motivo di ogni regola con frasi neutre è scritto', () => {
   for (const r of regole.filter(r => r.frasi_neutre)) assert.ok(/Monash/.test(r.note) && r.note.length > 60, r.id);

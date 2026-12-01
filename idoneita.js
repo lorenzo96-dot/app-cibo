@@ -31,11 +31,10 @@ export function completezza(p) {
   return { ok: mancanti.length === 0, mancanti };
 }
 export const idoneo = p => !!provaItalia(p) && completezza(p).ok;
-export const AVVISO_CLASSIFICA = 'Compaiono solo prodotti con prove di vendita in Italia e dati completi (ingredienti, Nutri-Score, NOVA, valori nutrizionali). Gli altri si trovano cercando per codice o per nome, ma restano fuori dalle classifiche.';
 // Avviso sulla scheda di un singolo prodotto (null se è idoneo).
 export function avvisoScheda(p) {
   const motivi = [];
   if (!provaItalia(p)) motivi.push('mancano prove forti di vendita in Italia');
   const c = completezza(p); if (!c.ok) motivi.push(`dati incompleti: ${c.mancanti.join(', ')}`);
-  return motivi.length ? `Non entra nelle classifiche né fra le alternative: ${motivi.join('; ')}.` : null;
+  return motivi.length ? `Non entra fra le alternative: ${motivi.join('; ')}.` : null;
 }

@@ -24,7 +24,7 @@ test('V4 nessun tetto 74 per nessun rischio trovato: Eccellente raggiungibile', 
 });
 test('V5 provvisorio mai sopra 74', () => {
   for (const n of ['A', 'B', 'C', 'D', 'E', 'non determinabile']) for (const v of [1, 2, 3, 4, 'non determinabile']) {
-    const r = calcolaVoto(S('grigio', n, v)); if (r.provvisorio) assert.ok(r.voto <= 74, `${n}${v}`);
+    const r = calcolaVoto(S('grigio', n, v)); if (r.mancanti.length > 0) assert.ok(r.voto <= 74, `${n}${v}`);
   }
   assert.ok(calcolaVoto(S('grigio', 'A', 'non determinabile')).tetti.some(t => t.max === 74));
 });
@@ -46,11 +46,11 @@ test('U3 etichette basso medio alto', () => {
 });
 // L: livelli per alimento
 test('L4 esempi di combinazione', () => {
-  assert.equal(st('farina di farro, acqua, sale'), 'rosso');
-  assert.equal(st('acqua, sale, farro'), 'rosso');
+  assert.equal(st('farina di farro, acqua, sale'), 'arancione'); // fase 11: nessuna fonte pubblica, medio
+  assert.equal(st('acqua, sale, farro'), 'arancione');
   assert.equal(st('acqua, sale, zucchero, farro'), 'arancione');
   assert.equal(st('riso, acqua, sale'), 'grigio');
-  assert.equal(st('farina di frumento, zucchero, burro'), 'rosso');
+  assert.equal(st('farina di frumento, zucchero, burro'), 'arancione'); // fase 11: grano medio
   assert.equal(st('zucchero, olio, sale, acqua, farina di frumento'), 'arancione');
   assert.equal(st('riso, mais dolce, sale'), 'arancione');
   assert.equal(st('riso, acqua, sale, olio, aceto, zucchero, mais dolce'), 'grigio');
@@ -60,13 +60,13 @@ test('L4 esempi di combinazione', () => {
 test('L1 lacune della fase 6 coperte', () => {
   for (const t of ['kamut', 'cous cous', 'semolino', 'scalogno', 'asparagi', 'carciofi', 'cavolfiore', 'datteri', 'anacardi', 'pistacchi', 'agave', 'kefir', 'latticello', 'uvetta', 'susine', 'more', 'fave', 'taccole', 'falafel', 'tortellini']) assert.notEqual(st(`${t}, acqua`), 'grigio', t);
 });
-test('L1b regole nuove con fonte «stima dal video»', () => {
+test('L1b regole nuove: ogni regola dice la sua fonte (fase 11: nessuna «stima dal video»)', () => {
   const nuove = regole.filter(r => /^R(1[3-9]|2\d)/.test(r.id));
   assert.ok(nuove.length >= 5);
-  for (const r of nuove) { assert.ok(/stima dal video/i.test(r.fonte), r.id); assert.ok(['alto', 'medio'].includes(r.livello_video), r.id); }
+  for (const r of nuove) assert.ok(r.fonte && !/video/i.test(r.fonte), r.id);
 });
 test('L2 il grano pesa per posizione', () => {
-  assert.equal(st('semola di grano duro, acqua'), 'rosso');
+  assert.equal(st('semola di grano duro, acqua'), 'arancione'); // fase 11: il grano non pesa più per posizione
   assert.equal(st('acqua, sale, olio, zucchero, semola di grano duro'), 'arancione');
 });
 test('L7 ingrediente generico «vegetale» o «verdura» fra i primi: incerto (medio), non basso', () => {

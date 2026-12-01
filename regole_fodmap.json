@@ -1,7 +1,7 @@
 {
- "versione": "0.5",
- "stato": "BOZZA 0.5 (fase 10, 01/12/2026): livelli alto/medio per alimento da stima dal video (R13-R18), grano rosso se fra le prime 3 voci; prima BOZZA 0.4 (traduzioni) e BOZZA 0.3 (30/11/2026: frutta, funghi e lattosio sempre arancioni per scelta di Lorenzo, Per te 16 = B). Mai verdetto clinico.",
- "nota": "Il motore cerca i termini nel testo degli ingredienti. Non misura il FODMAP: stima dagli ingredienti.",
+ "versione": "0.6",
+ "stato": "Versione 0.6 (fase 11, 01/12/2026): grano e cereali con fruttani sempre medi (la fonte Monash dà cautela, non una classe); rosso per posizione solo dove la pagina Monash «High and low FODMAP foods» dà l'alimento come alto; senza fonte pubblica letta il livello è medio e mai rosso. Mai verdetto clinico.",
+ "nota": "Il motore cerca i termini nel testo degli ingredienti. Non misura il FODMAP: lo stima dagli ingredienti, senza porzione né quantità. Rosso ovunque: aglio, cipolla, inulina, FOS, GOS (eccezioni dette da Monash), miele, sciroppo glucosio-fruttosio, polioli. Frutta, funghi, lattosio: medi ovunque per scelta di Lorenzo (Per te 16 = B).",
  "fonti": [
   {
    "id": "MONASH-2021",
@@ -13,7 +13,7 @@
   },
   {
    "id": "MONASH-ALIMENTI",
-   "testo": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)"
+   "testo": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 e il 01/12/2026 (la pagina non riporta una data di pubblicazione)"
   },
   {
    "id": "MONASH-LATTOSIO-2018",
@@ -168,7 +168,7 @@
     "farina d'orzo",
     "malto d'orzo"
    ],
-   "note": "Cereali con fruttani: dipende da quantità e porzione, non si può stimare dagli ingredienti.",
+   "note": "Cereali con fruttani: livello medio. Monash (2021) dice di fare attenzione se sono fra i primi ingredienti, ma la classe dipende da porzione e lavorazione, che l'app non conosce.",
    "fonte": "Monash University, «Label Reading and FODMAPs» (Rhys-Jones e Collins, 03/09/2021), https://www.monashfodmap.com/blog/update-label-reading/, letto il 30/11/2026",
    "data_fonte": "2021-09-03",
    "fonte_diretta": true,
@@ -203,8 +203,7 @@
     "sémola de maíz",
     "sémola de arroz",
     "~buchweizen"
-   ],
-   "rosso_se_primi": 3
+   ]
   },
   {
    "id": "R05",
@@ -654,7 +653,7 @@
     "cream cheese"
    ],
    "note": "DEDOTTO, non scritto per nome: Monash (pagina alimenti, senza data) dice che i formaggi molli (soft cheeses) sono alti in lattosio. Ricotta, mascarpone e simili non sono nominati uno a uno. Resta arancione perché il contenuto di lattosio varia per prodotto e porzione.",
-   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)",
+   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 e il 01/12/2026 (la pagina non riporta una data di pubblicazione)",
    "data_fonte": "",
    "fonte_diretta": false,
    "esclusioni": [
@@ -761,7 +760,7 @@
     "dried fruit"
    ],
    "note": "Frutta alta in fruttosio in eccesso e/o sorbitolo (Monash, pagina alimenti: mele, pere, mango, ciliegie, fichi, anguria, frutta secca disidratata; sorbitolo anche in pesche, prugne, nettarine). Sempre arancione (scelta di Lorenzo 30/11: la quantità non si conosce dall'elenco). Succhi e concentrati di mela e pera restano in R08 (rosso). (data = giorno di lettura: la pagina non ha data di pubblicazione)",
-   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)",
+   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 e il 01/12/2026 (la pagina non riporta una data di pubblicazione)",
    "data_fonte": "2026-11-30",
    "fonte_diretta": true,
    "termini_tradotti": [
@@ -875,7 +874,7 @@
     "shiitake"
    ],
    "note": "Funghi: Monash (pagina alimenti) dice che i funghi sono ricchi di mannitolo e li mette fra le verdure alte. Sempre arancione (scelta di Lorenzo 30/11: la quantità non si conosce dall'elenco). Possibili eccezioni per specie o porzione (per esempio funghi ostrica) vengono da siti non primari e non sono usate: l'app Monash non è stata consultata. (data = giorno di lettura: la pagina non ha data di pubblicazione)",
-   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 (la pagina non riporta una data di pubblicazione)",
+   "fonte": "Monash University, «Where FODMAPs are found in foods» (pagina «High and low FODMAP foods»), https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods, letta il 30/11/2026 e il 01/12/2026 (la pagina non riporta una data di pubblicazione)",
    "data_fonte": "2026-11-30",
    "fonte_diretta": true,
    "termini_tradotti": [
@@ -910,7 +909,6 @@
    "id": "R13",
    "gruppo": "fruttani",
    "livello": "arancione",
-   "livello_video": "alto",
    "termini": [
     "farro",
     "farina di farro",
@@ -936,54 +934,88 @@
     "farina di castagne",
     "castagne"
    ],
-   "note": "Cereali e derivati con fruttani: alto se fra le prime 3 voci, medio dopo. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
-   "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",
+   "note": "Cereali e derivati con fruttani: livello medio ovunque.",
+   "fonte": "Nessuna fonte pubblica letta per questi alimenti: livello medio per prudenza, mai rosso",
    "data_fonte": "2026-12-01",
-   "rosso_se_primi": 3,
    "fonte_diretta": false
   },
   {
    "id": "R14",
    "gruppo": "gos",
    "livello": "arancione",
-   "livello_video": "alto",
    "termini": [
     "fagioli",
-    "fagioli mungo",
     "fave",
-    "taccole",
     "falafel",
-    "semi di soia",
-    "latte di soia",
-    "soy milk",
-    "broad beans",
     "kidney beans",
+    "broad beans",
     "black-eyed peas",
     "fagiolo",
-    "fava"
+    "fava",
+    "piselli",
+    "pisello",
+    "green peas",
+    "split peas"
    ],
-   "note": "Legumi alti per il video: alto se fra le prime 3 voci. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
-   "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",
+   "note": "Legumi: la pagina Monash dice che la maggior parte è alta in GOS (esempi: fagioli rossi, piselli spezzati, falafel, fagioli al forno). Alto se fra i primi 3 ingredienti, medio dopo.",
+   "fonte": "Monash University, pagina «High and low FODMAP foods», https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/, letta il 01/12/2026 (la pagina non riporta una data)",
    "data_fonte": "2026-12-01",
    "rosso_se_primi": 3,
+   "fonte_diretta": true,
+   "esclusioni": [
+    "fagioli mungo",
+    "mung beans",
+    "fagioli verdi",
+    "green beans",
+    "fagiolini"
+   ]
+  },
+  {
+   "id": "R14b",
+   "gruppo": "gos",
+   "livello": "arancione",
+   "termini": [
+    "taccole",
+    "fagioli mungo",
+    "mung beans",
+    "semi di soia",
+    "latte di soia",
+    "soy milk"
+   ],
+   "note": "Legumi senza classe unica nella fonte: livello medio ovunque.",
+   "fonte": "Monash University, pagina «High and low FODMAP foods» (il latte di soia dipende da come è fatto: alto se da soia intera, basso se da proteina di soia): livello medio. Per taccole e fagioli mungo nessuna fonte pubblica letta: livello medio per prudenza, mai rosso",
+   "data_fonte": "2026-12-01",
    "fonte_diretta": false
   },
   {
    "id": "R15",
    "gruppo": "fruttani-polioli",
    "livello": "arancione",
-   "livello_video": "alto",
+   "termini": [
+    "asparagi",
+    "asparagus",
+    "asparago",
+    "carciofi",
+    "carciofo",
+    "artichoke",
+    "artichokes",
+    "porro",
+    "leek"
+   ],
+   "note": "Asparagi, carciofi e porro: la pagina Monash li dà come alti (fruttani). Alto se fra i primi 3 ingredienti, medio dopo.",
+   "fonte": "Monash University, pagina «High and low FODMAP foods», https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/, letta il 01/12/2026 (la pagina non riporta una data)",
+   "data_fonte": "2026-12-01",
+   "rosso_se_primi": 3,
+   "fonte_diretta": true
+  },
+  {
+   "id": "R15b",
+   "gruppo": "fruttani",
+   "livello": "arancione",
    "termini": [
     "scalogno",
     "shallot",
     "shallots",
-    "porro",
-    "leek",
-    "asparagi",
-    "asparagus",
-    "carciofi",
-    "artichoke",
-    "artichokes",
     "cavolfiore",
     "cauliflower",
     "crauti",
@@ -992,36 +1024,54 @@
     "dado per brodo",
     "stock cube",
     "bouillon cube",
-    "taro",
-    "carciofo",
-    "asparago"
+    "taro"
    ],
-   "note": "Verdure alte per il video: alto se fra le prime 3 voci. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
-   "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",
+   "note": "Verdure e preparati senza classe nella fonte letta: livello medio ovunque.",
+   "fonte": "Nessuna fonte pubblica letta per questi alimenti: livello medio per prudenza, mai rosso",
    "data_fonte": "2026-12-01",
-   "rosso_se_primi": 3,
    "fonte_diretta": false
   },
   {
    "id": "R16",
    "gruppo": "fruttosio",
    "livello": "arancione",
-   "livello_video": "alto",
    "termini": [
     "datteri",
     "dates",
+    "dattero",
     "anacardi",
     "cashew",
     "cashews",
+    "anacardo",
+    "noci di acagiù",
+    "acagiù",
+    "noce di anacardo",
+    "noci di anacardio",
+    "anacardio",
     "pistacchi",
     "pistachio",
     "pistachios",
+    "pistacchio",
     "uvetta",
     "uva sultanina",
     "sultanine",
     "raisins",
-    "susine",
     "prugne secche",
+    "succo di mele",
+    "apple juice"
+   ],
+   "note": "Anacardi, pistacchi, frutta secca e succo di mela: la pagina Monash li dà come alti. Alto se fra i primi 3 ingredienti, medio dopo.",
+   "fonte": "Monash University, pagina «High and low FODMAP foods», https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/, letta il 01/12/2026 (la pagina non riporta una data)",
+   "data_fonte": "2026-12-01",
+   "rosso_se_primi": 3,
+   "fonte_diretta": true
+  },
+  {
+   "id": "R16b",
+   "gruppo": "fruttosio",
+   "livello": "arancione",
+   "termini": [
+    "susine",
     "more",
     "blackberries",
     "bacche di goji",
@@ -1031,32 +1081,20 @@
     "agave syrup",
     "melassa",
     "molasses",
-    "succo di mele",
-    "apple juice",
     "cocco farina",
     "farina di cocco",
-    "dattero",
-    "anacardo",
-    "noci di acagiù",
-    "acagiù",
-    "noce di anacardo",
-    "noci di anacardio",
-    "anacardio",
-    "pistacchio",
     "susina",
     "mora"
    ],
-   "note": "Frutta secca, frutta e dolcificanti alti per il video: alto se fra le prime 3 voci. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
-   "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",
+   "note": "Frutta e dolcificanti senza classe nella fonte letta: livello medio ovunque.",
+   "fonte": "Nessuna fonte pubblica letta per questi alimenti: livello medio per prudenza, mai rosso",
    "data_fonte": "2026-12-01",
-   "rosso_se_primi": 3,
    "fonte_diretta": false
   },
   {
    "id": "R17",
    "gruppo": "lattosio",
    "livello": "arancione",
-   "livello_video": "alto",
    "termini": [
     "kefir",
     "latticello",
@@ -1066,17 +1104,15 @@
     "latte di pecora",
     "sheep milk"
    ],
-   "note": "Latticini freschi alti per il video: alto se fra le prime 3 voci. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
-   "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",
+   "note": "Latticini con lattosio: livello medio ovunque.",
+   "fonte": "Nessuna fonte pubblica letta per questi alimenti: livello medio per prudenza, mai rosso",
    "data_fonte": "2026-12-01",
-   "rosso_se_primi": 3,
    "fonte_diretta": false
   },
   {
    "id": "R18",
    "gruppo": "fruttani-gos-misto",
    "livello": "arancione",
-   "livello_video": "medio",
    "termini": [
     "mandorle",
     "almonds",
@@ -1095,9 +1131,6 @@
     "verza",
     "cavoletti di bruxelles",
     "brussels sprouts",
-    "broccoli",
-    "sedano",
-    "celery",
     "barbabietola",
     "beetroot",
     "pomodori secchi",
@@ -1112,10 +1145,6 @@
     "oat drink",
     "amaranto",
     "tahini",
-    "birra",
-    "beer",
-    "vino",
-    "wine",
     "gombo",
     "okra",
     "pompelmo",
@@ -1127,21 +1156,29 @@
     "sweet corn",
     "mais in scatola"
    ],
-   "note": "Alimenti medi per il video: contano solo se fra le prime 5 voci. Livello da stima del video, non da una fonte pubblica letta: da confermare con Monash o letteratura prima di usarlo come fatto.",
-   "fonte": "Stima dal video Fomappi (livello per alimento, lettura OCR fase 5); fonte pubblica non verificata",
+   "note": "Alimenti che possono contenere FODMAP: contano solo se fra i primi 5 ingredienti.",
+   "fonte": "Nessuna fonte pubblica letta per questi alimenti: livello medio per prudenza, mai rosso",
    "data_fonte": "2026-12-01",
    "solo_se_primi": 5,
-   "esclusioni": [
-    "aceto di vino",
-    "wine vinegar"
-   ],
    "fonte_diretta": false
+  },
+  {
+   "id": "R20",
+   "gruppo": "polioli",
+   "livello": "arancione",
+   "termini": [
+    "sedano",
+    "celery"
+   ],
+   "note": "Il sedano è ricco di mannitolo (polialcol).",
+   "fonte": "Monash University, pagina «High and low FODMAP foods», https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/, letta il 01/12/2026 (la pagina non riporta una data)",
+   "data_fonte": "2026-12-01",
+   "fonte_diretta": true
   },
   {
    "id": "R19",
    "gruppo": "generico",
    "livello": "arancione",
-   "livello_video": "medio",
    "solo_se_primi": 3,
    "termini": [
     "vegetale",
@@ -1171,8 +1208,8 @@
     "vegetable protein",
     "vegetable oils"
    ],
-   "note": "Ingrediente troppo generico (per esempio «Vegetale 100%»): non si può dire cosa contiene, quindi il prodotto resta medio se compare fra le prime 3 voci. Regola prudenziale della fase 10, non dal video.",
-   "fonte": "Stima dal video Fomappi per la logica (livello per alimento); regola prudenziale della fase 10 per gli ingredienti generici, nessuna fonte pubblica",
+   "note": "Ingrediente troppo generico (per esempio «Vegetale 100%»): non si può dire cosa contiene, quindi il prodotto resta medio se compare fra le prime 3 voci.",
+   "fonte": "Regola prudenziale per gli ingredienti generici: nessuna fonte pubblica",
    "fonte_diretta": false,
    "data_fonte": "2026-12-01"
   }
