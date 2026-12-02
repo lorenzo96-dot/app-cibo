@@ -1055,7 +1055,9 @@
      "livello": "verde"
     }
    ],
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
    "fonti": [
     "F1",
@@ -1223,7 +1225,9 @@
      "livello": "verde"
     }
    ],
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
    "fonti": [
     "F1",
@@ -2575,7 +2579,9 @@
    "tipo": "calcolato",
    "classe": "alto",
    "porzioni": [],
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
    "fonti": [
     "F1",
@@ -2724,7 +2730,8 @@
    "classe": "alto",
    "porzioni": [],
    "gruppi": [
-    "mannitolo"
+    "mannitolo",
+    "sorbitolo"
    ],
    "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato fra le verdure ricche di mannitolo. Il fungo orecchione ha una voce a parte (basso a 75 g, fonte S2).",
    "fonti": [
@@ -2825,7 +2832,8 @@
    "classe": "alto",
    "porzioni": [],
    "gruppi": [
-    "fruttani"
+    "fruttani",
+    "gos"
    ],
    "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citata fra le verdure ricche di fruttani.",
    "fonti": [
@@ -3198,6 +3206,7 @@
    "classe": "alto",
    "porzioni": [],
    "gruppi": [
+    "fruttani",
     "fruttosio",
     "sorbitolo"
    ],
@@ -3997,7 +4006,9 @@
    "tipo": "calcolato",
    "classe": "alto",
    "porzioni": [],
-   "gruppi": [],
+   "gruppi": [
+    "gos"
+   ],
    "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Alto se fatto con i fagioli interi di soia.",
    "fonti": [
     "F1",
@@ -5473,7 +5484,9 @@
    ],
    "categoria": "verdura",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 66,
@@ -5576,7 +5589,10 @@
    ],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 49,
@@ -5676,7 +5692,9 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttosio"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 52,
@@ -5858,7 +5876,10 @@
    ],
    "categoria": "legumi",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 88,
@@ -6258,7 +6279,9 @@
    ],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 100,
@@ -6331,7 +6354,9 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 179,
@@ -6399,7 +6424,9 @@
    ],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 30,
@@ -6531,7 +6558,9 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 100,
@@ -6598,7 +6627,9 @@
    ],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 100,
@@ -6665,7 +6696,9 @@
    ],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 100,
@@ -6730,7 +6763,9 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 100,
@@ -6798,7 +6833,10 @@
    ],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 40,
@@ -6937,7 +6975,10 @@
    ],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 40,
@@ -7140,7 +7181,10 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 40,
@@ -7211,7 +7255,10 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 15,
@@ -7480,7 +7527,9 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 30,
@@ -7551,7 +7600,9 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 30,
@@ -7622,7 +7673,9 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "gos"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 125,
@@ -7828,7 +7881,12 @@
    ],
    "categoria": "legumi",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos",
+    "mannitolo",
+    "sorbitolo"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 30,
@@ -7911,7 +7969,10 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 30,
@@ -7996,7 +8057,12 @@
    ],
    "categoria": "legumi",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos",
+    "mannitolo",
+    "sorbitolo"
+   ],
    "calcolo": {
     "settore": "cereali",
     "rif_g": 30,
@@ -8079,7 +8145,9 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 250,
@@ -8144,7 +8212,9 @@
    ],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 250,
@@ -8207,7 +8277,9 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 30,
@@ -8272,7 +8344,9 @@
    ],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 50,
@@ -8341,7 +8415,9 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 30,
@@ -8462,7 +8538,9 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 125,
@@ -8527,7 +8605,9 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 200,
@@ -8590,7 +8670,9 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 250,
@@ -8775,7 +8857,9 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 50,
@@ -8840,7 +8924,9 @@
    ],
    "categoria": "latte",
    "tipo": "calcolato",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "calcolo": {
     "settore": "altro",
     "rif_g": 50,
@@ -11031,7 +11117,9 @@
    "categoria": "cereali",
    "tipo": "dedotto",
    "livello": "rosso",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C013",
@@ -11075,7 +11163,10 @@
    "categoria": "cereali",
    "tipo": "dedotto",
    "livello": "rosso",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "dedotto": {
     "regola": "R7",
     "rif_id": "C019",
@@ -11138,7 +11229,10 @@
    "categoria": "cereali",
    "tipo": "dedotto",
    "livello": "giallo",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C025",
@@ -11369,7 +11463,9 @@
    "categoria": "latte",
    "tipo": "dedotto",
    "livello": "rosso",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C038",
@@ -12130,7 +12226,9 @@
    "categoria": "latte",
    "tipo": "dedotto",
    "livello": "rosso",
-   "gruppi": [],
+   "gruppi": [
+    "lattosio"
+   ],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C040",
@@ -12581,7 +12679,9 @@
    "categoria": "cereali",
    "tipo": "dedotto",
    "livello": "giallo",
-   "gruppi": [],
+   "gruppi": [
+    "fruttani"
+   ],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A032",
@@ -12936,7 +13036,8 @@
    "tipo": "dedotto",
    "livello": "rosso",
    "gruppi": [
-    "fruttani"
+    "fruttani",
+    "gos"
    ],
    "dedotto": {
     "regola": "R4",
@@ -13134,7 +13235,9 @@
    "categoria": "legumi",
    "tipo": "dedotto",
    "livello": "rosso",
-   "gruppi": [],
+   "gruppi": [
+    "gos"
+   ],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C029",
@@ -13197,7 +13300,9 @@
    "categoria": "legumi",
    "tipo": "dedotto",
    "livello": "rosso",
-   "gruppi": [],
+   "gruppi": [
+    "gos"
+   ],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C029",
