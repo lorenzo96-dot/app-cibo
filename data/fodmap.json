@@ -1,5 +1,5 @@
 {
- "versione": "2.0",
+ "versione": "2.1",
  "revisione": "2026-12-02",
  "nota": "Guida informativa agli alimenti per la dieta low FODMAP. Tre tipi di voce, sempre dichiarati: «calcolato» (composizione dalla letteratura e soglie per porzione pubblicate), «solo classe» o porzione dell’elenco pubblico Monash, «dedotto» (regola scritta o alimento analogo). Non è una copia di altre app. Non sostituisce dietista o medico. Le voci dedotte sono grigie: il livello non e misurato ne confermato.",
  "fonti": {
@@ -113,6 +113,90 @@
    "url": "https://doi.org/10.1186/s40795-020-00374-3",
    "data": "2020-09-18",
    "tipo": "letteratura",
+   "letta": "2026-12-02"
+  },
+  "S9": {
+   "testo": "Iacovou M, Tan V, Muir JG, Gibson PR (Monash University). The Low FODMAP Diet and Its Application in East and Southeast Asia. J Neurogastroenterol Motil 2015;21(4):459-470, figure 1-4: classi dei dati Monash («per una porzione tipica»); i grammi non sono stampati",
+   "url": "https://doi.org/10.5056/jnm15111",
+   "data": "2015-10",
+   "tipo": "classe",
+   "letta": "2026-12-02"
+  },
+  "S10": {
+   "testo": "Monash University, blog «Guava recipes» (L. Collins)",
+   "url": "https://monashfodmap.com/blog/guava-recipes",
+   "data": "2016-03-22",
+   "tipo": "classe",
+   "letta": "2026-12-02"
+  },
+  "S11": {
+   "testo": "Monash University, blog «Happy Easter low FODMAPpers» (Monash FODMAP Team): cioccolato",
+   "url": "https://www.monashfodmap.com/blog/happy-easter-low-fodmappers/",
+   "data": "2015-04-04",
+   "tipo": "porzione",
+   "letta": "2026-12-02"
+  },
+  "S12": {
+   "testo": "Monash University, blog «Wild Summer berries (Scandinavia)»: analisi preliminari su campioni liofilizzati",
+   "url": "https://www.monashfodmap.com/blog/wild-summer-berries-scandinavia/",
+   "data": "2015-07-09",
+   "tipo": "classe (preliminare)",
+   "letta": "2026-12-02"
+  },
+  "S13": {
+   "testo": "Monash University, blog «Coping with IBS during COVID-19: Part 2» (D. Rhys-Jones): tisane e tè",
+   "url": "http://www.monashfodmap.com/blog/coping-ibs-during-covid-19-part-2-ibs-specific-self-care/",
+   "data": "2020-03-30",
+   "tipo": "classe",
+   "letta": "2026-12-02"
+  },
+  "S14": {
+   "testo": "Monash University, blog «Dairy alternatives (beverage and yoghurt) - low FODMAP options» (J. Lee)",
+   "url": "https://monashfodmap.com/blog/dairy-alternatives-beverage-and-yoghurt-low-fodmap-options/",
+   "data": "2024-02-20",
+   "tipo": "porzione",
+   "letta": "2026-12-02"
+  },
+  "S15": {
+   "testo": "Monash University, blog sulla ricerca di Tuck et al. (J Hum Nutr Diet 2018, doi 10.1111/jhn.12546), parte 1 (C.K. Yao): alimenti vegetali e vegani; valori numerici non riportati nel blog",
+   "url": "https://www.monashfodmap.com/blog/new-research-fermentable-short-chain-carbohydrate-fodmap-content-common-plant-based-foods-and-processed-foods-suitable-vegetarian-and-vegan-based-eating-patterns-part-1/",
+   "data": "2018-04-09",
+   "tipo": "classe",
+   "letta": "2026-12-02"
+  },
+  "S16": {
+   "testo": "Monash University, blog «A low FODMAP Mediterranean-style diet» (J. Varney): noci e semi bassi, senza porzioni",
+   "url": "https://www.monashfodmap.com/blog/a-low-fodmap-mediterranean-style-diet/",
+   "data": "2016-06-25",
+   "tipo": "classe",
+   "letta": "2026-12-02"
+  },
+  "S17": {
+   "testo": "Monash University, blog «Going dry for July? How alcohol can impact IBS» (E. Clarke)",
+   "url": "http://www.monashfodmap.com/blog/going-dry-july-how-alcohol-can-impact-ibs/",
+   "data": "2022-06-23",
+   "tipo": "classe (parziale)",
+   "letta": "2026-12-02"
+  },
+  "F9": {
+   "testo": "Alowo D, Olum S, Mukisa IM, Ongeng D. Effect of thermal and non-thermal processing on FODMAPs content in millet, sorghum, soybean and sesame varieties. Front Nutr 2025 (tabella 3: farina di granella cruda essiccata, g/100 g)",
+   "url": "https://doi.org/10.3389/fnut.2025.1520510",
+   "data": "2025-03-11",
+   "tipo": "letteratura",
+   "letta": "2026-12-02"
+  },
+  "W1": {
+   "testo": "K. Scarlata RDN (dietista), blog «What's in Your Cup? Tea & Coffee options for the FODMAPer»: lista basata sull'app Monash; per oolong, camomilla e finocchio la fonte non è citata",
+   "url": "https://blog.katescarlata.com/2017/02/06/whats-cup-tea-coffee-options-fodmaper/",
+   "data": "2017-02-06",
+   "tipo": "fonte debole (blog di dietista, secondaria)",
+   "letta": "2026-12-02"
+  },
+  "W2": {
+   "testo": "Baptist Medical Center / Stanford Digestive Health Center, «The Low FODMAP Diet» (2012, rivista 01/2023): liste «Foods to Eat» e «Foods to Limit», senza porzioni né misure",
+   "url": "https://cdn.baptistjax.com/image/upload/v1676398898/PDF/BMDA/PatientResourceCenter/The_Low_FODMAP_Diet.pdf",
+   "data": "2012 (revisione 2023-01)",
+   "tipo": "fonte debole (lista ospedaliera 2012, in parte in contrasto con Monash)",
    "letta": "2026-12-02"
   }
  },
@@ -9645,19 +9729,13 @@
    "nome": "Anice stellato",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Sata anise (refuso per star anise)», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -10179,19 +10257,13 @@
    "nome": "Cardamomo",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Cardamom», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -10487,19 +10559,13 @@
    "nome": "Cilantro e coriandolo",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Coriander», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -10678,19 +10744,13 @@
    "nome": "Cumino",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Cumin», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -10786,19 +10846,13 @@
    "nome": "Erba cipollina",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Chives», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -10897,21 +10951,15 @@
    "nome": "Fagioli mungo",
    "sinonimi": [],
    "categoria": "legumi",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [
     "gos"
    ],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "A114",
-    "rif_nome": "Legumi (la maggior parte)",
-    "spiegazione": "legumi con GOS",
-    "stima": "rosso"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. legumi con GOS.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Mung beans», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "S1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -11329,20 +11377,13 @@
    "nome": "Germogli di fagioli",
    "sinonimi": [],
    "categoria": "verdura",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "C032",
-    "rif_nome": "Germogli di soia freschi",
-    "spiegazione": "germogli di leguminose",
-    "stima": "giallo"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. germogli di leguminose.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Bean sprouts», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1",
-    "F3"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -11596,19 +11637,13 @@
    "nome": "Lemongrass",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Lemongrass», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -11638,21 +11673,13 @@
    "nome": "Lime",
    "sinonimi": [],
    "categoria": "frutta",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "A020",
-    "rif_nome": "Arancia",
-    "spiegazione": "agrume",
-    "stima": "giallo"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. agrume.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 2: «Lime juice», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto. Corrispondenza di nome verificata: il dato è per il succo di lime, che è la parte che si usa; la polpa o la scorza non sono indicate.",
    "fonti": [
-    "F1",
-    "F2",
-    "S3"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -11684,21 +11711,23 @@
    "nome": "Litchi",
    "sinonimi": [],
    "categoria": "frutta",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "A090",
-    "rif_nome": "Litchi in scatola",
-    "spiegazione": "stesso frutto del litchi in scatola",
-    "stima": "giallo"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stesso frutto del litchi in scatola.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 2: «Lychee», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "S2"
+    "S9"
    ],
-   "rivista": "2026-12-02"
+   "rivista": "2026-12-02",
+   "confronto": {
+    "rif_opposti": [
+     {
+      "nome": "Litchi",
+      "rif": "rosso"
+     }
+    ]
+   }
   },
   {
    "id": "D102",
@@ -12213,21 +12242,15 @@
    "nome": "Pane di segale",
    "sinonimi": [],
    "categoria": "cereali",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [
     "fruttani"
    ],
-   "dedotto": {
-    "regola": "R7",
-    "rif_id": "A125",
-    "rif_nome": "Pane di frumento, segale o orzo",
-    "spiegazione": "segale",
-    "stima": "rosso"
-   },
-   "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. segale.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 1: «Rye bread», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "S1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -12380,19 +12403,13 @@
    "nome": "Paprika",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Paprika», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -12588,19 +12605,13 @@
    "nome": "Peperoncino",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Chilli», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -12765,21 +12776,13 @@
    "nome": "Pompelmo",
    "sinonimi": [],
    "categoria": "frutta",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "A020",
-    "rif_nome": "Arancia",
-    "spiegazione": "agrume",
-    "stima": "giallo"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. agrume.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 2: «Grapefruit», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1",
-    "F2",
-    "S3"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -12788,33 +12791,15 @@
    "nome": "Porri, foglie",
    "sinonimi": [],
    "categoria": "verdura",
-   "tipo": "dedotto",
-   "livello": "grigio",
-   "gruppi": [
-    "fruttani"
-   ],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "A068",
-    "rif_nome": "Porro",
-    "spiegazione": "stessa pianta del porro",
-    "stima": "rosso"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa pianta del porro.",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Leek leaves», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1",
-    "F2",
-    "S1"
+    "S9"
    ],
-   "rivista": "2026-12-02",
-   "confronto": {
-    "rif_opposti": [
-     {
-      "nome": "Porri, foglie",
-      "rif": "verde"
-     }
-    ]
-   }
+   "rivista": "2026-12-02"
   },
   {
    "id": "D151",
@@ -13193,24 +13178,16 @@
    "nome": "Scalogno",
    "sinonimi": [],
    "categoria": "verdura",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [
     "fruttani",
     "gos"
    ],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "A070",
-    "rif_nome": "Cipolla",
-    "spiegazione": "stessa specie della cipolla",
-    "stima": "rosso"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa specie della cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Shallots», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1",
-    "F2",
-    "S1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -13219,31 +13196,15 @@
    "nome": "Scalogno, parte verde",
    "sinonimi": [],
    "categoria": "verdura",
-   "tipo": "dedotto",
-   "livello": "grigio",
-   "gruppi": [
-    "fruttani"
-   ],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "A071",
-    "rif_nome": "Cipollotto",
-    "spiegazione": "come il cipollotto",
-    "stima": "rosso"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. come il cipollotto.",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Spring onion (green part)», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto. Corrispondenza di nome verificata: la voce è dedotta dal cipollotto (A071, sinonimo «spring onion») e la parte verde è la stessa parte; il bulbo del cipollotto resta alto (fonte S1).",
    "fonti": [
-    "S1"
+    "S9"
    ],
-   "rivista": "2026-12-02",
-   "confronto": {
-    "rif_opposti": [
-     {
-      "nome": "Scalogno, parte verde",
-      "rif": "verde"
-     }
-    ]
-   }
+   "rivista": "2026-12-02"
   },
   {
    "id": "D169",
@@ -13349,9 +13310,10 @@
     "spiegazione": "In quantità d’uso fino a 5 g.",
     "stima": "verde"
    },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla. Fonte debole (blog di dietista, 2017, risposta a un commento): 1 cucchiaino di semi di finocchio low FODMAP; non basta per il verde, la voce resta dedotta e grigia.",
    "fonti": [
-    "F1"
+    "F1",
+    "W1"
    ],
    "rivista": "2026-12-02"
   },
@@ -13402,22 +13364,15 @@
    "nome": "Semi di soia",
    "sinonimi": [],
    "categoria": "legumi",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [
     "gos"
    ],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "C029",
-    "rif_nome": "Farina di soia",
-    "spiegazione": "soia matura",
-    "stima": "rosso"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. soia matura.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Soy beans», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1",
-    "F3"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -13470,22 +13425,15 @@
    "nome": "Soia",
    "sinonimi": [],
    "categoria": "legumi",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [
     "gos"
    ],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "C029",
-    "rif_nome": "Farina di soia",
-    "spiegazione": "soia matura",
-    "stima": "rosso"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. soia matura.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Soy beans», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto. Nome generico: la fonte parla dei semi di soia (soy beans); i prodotti di soia lavorati possono essere diversi.",
    "fonti": [
-    "F1",
-    "F3"
+    "S9"
    ],
    "rivista": "2026-12-02",
    "confronto": {
@@ -13722,23 +13670,15 @@
    "nome": "Tagliatelle di grano",
    "sinonimi": [],
    "categoria": "cereali",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [
     "fruttani"
    ],
-   "dedotto": {
-    "regola": "R7",
-    "rif_id": "A129",
-    "rif_nome": "Pasta di frumento",
-    "spiegazione": "frumento",
-    "stima": "rosso"
-   },
-   "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 1: «Wheat noodles», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1",
-    "F2",
-    "S1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -13747,23 +13687,15 @@
    "nome": "Tagliolini di frumento",
    "sinonimi": [],
    "categoria": "cereali",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [
     "fruttani"
    ],
-   "dedotto": {
-    "regola": "R7",
-    "rif_id": "A129",
-    "rif_nome": "Pasta di frumento",
-    "spiegazione": "frumento",
-    "stima": "rosso"
-   },
-   "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 1: «Wheat noodles», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1",
-    "F2",
-    "S1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -13795,19 +13727,13 @@
    "nome": "Taro (tubero)",
    "sinonimi": [],
    "categoria": "verdura",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R4",
-    "rif_id": "A049",
-    "rif_nome": "Igname",
-    "spiegazione": "tubero come l'igname",
-    "stima": "giallo"
-   },
-   "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. tubero come l'igname.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Taro», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "S2"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -13995,23 +13921,15 @@
    "nome": "Udon (tagliolini)",
    "sinonimi": [],
    "categoria": "cereali",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
    "gruppi": [
     "fruttani"
    ],
-   "dedotto": {
-    "regola": "R7",
-    "rif_id": "A129",
-    "rif_nome": "Pasta di frumento",
-    "spiegazione": "frumento",
-    "stima": "rosso"
-   },
-   "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 1: «Wheat noodles», alto in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1",
-    "F2",
-    "S1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -14140,7 +14058,7 @@
     "spiegazione": "In quantità d’uso fino a 5 g.",
     "stima": "verde"
    },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla. Fonte letta ma non usata: Iacovou 2015 dà «Wasabi powder» rosso; la polvere di wasabi è un prodotto lavorato, la forma non coincide con questa voce.",
    "fonti": [
     "F1"
    ],
@@ -14198,19 +14116,13 @@
    "nome": "Zafferano",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Saffron», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -14219,19 +14131,13 @@
    "nome": "Zenzero",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 3: «Ginger», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -14324,19 +14230,13 @@
    "nome": "Cannella",
    "sinonimi": [],
    "categoria": "condimenti",
-   "tipo": "dedotto",
-   "livello": "grigio",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
    "gruppi": [],
-   "dedotto": {
-    "regola": "R6",
-    "rif_id": null,
-    "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
-   },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Cinnamon», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
    "fonti": [
-    "F1"
+    "S9"
    ],
    "rivista": "2026-12-02"
   },
@@ -14367,19 +14267,705 @@
    "nome": "Coriandolo",
    "sinonimi": [],
    "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash letta nell'articolo di Iacovou e colleghi (2015), figura 4: «Coriander», basso in FODMAP per una porzione tipica (grammi non indicati). Non è più un livello dedotto.",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A168",
+   "nome": "Acqua di cocco",
+   "sinonimi": [
+    "acqua di cocco naturale"
+   ],
+   "categoria": "bevande",
+   "tipo": "classe",
+   "classe": "ricco",
+   "livello": "giallo",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 2: «Coconut water», barra gialla, per una porzione tipica (grammi non indicati). Livello medio.",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A169",
+   "nome": "Cachi e loti",
+   "sinonimi": [
+    "cachi",
+    "kaki",
+    "loti",
+    "persimmon"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 2: «Persimmon», barra rossa, per una porzione tipica (grammi non indicati). La lista ospedaliera del 2012 (fonte debole) lo mette fra gli alimenti da limitare: stessa direzione.",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A170",
+   "nome": "Cherimoya",
+   "sinonimi": [
+    "custard apple",
+    "annona"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 2: «Custard apple», barra rossa, per una porzione tipica (grammi non indicati). Corrispondenza di nome verificata: nella fonte il frutto si chiama «custard apple»; nell'elenco dei nomi c'è un solo frutto di questo tipo (Annona), nessun'altra voce candidata.",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A171",
+   "nome": "Cho cho (chayote)",
+   "sinonimi": [
+    "chayote",
+    "choko",
+    "cho cho"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 3: «Choko», barra rossa, per una porzione tipica (grammi non indicati). «Choko» è il nome australiano del chayote.",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A172",
+   "nome": "Cioccolato al latte",
+   "sinonimi": [
+    "cioccolato al latte"
+   ],
+   "categoria": "dolcificanti",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 30,
+     "misura": "5 quadretti",
+     "livello": "giallo"
+    }
+   ],
+   "gruppi": [
+    "lattosio"
+   ],
+   "nota": "Classe Monash «ambra» (blog Monash del 04/04/2015): 1 porzione = 5 quadretti o 30 g, il lattosio è il FODMAP. Dato del 2015; una porzione più piccola e verde non è indicata.",
+   "fonti": [
+    "S11"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A173",
+   "nome": "Cioccolato bianco",
+   "sinonimi": [
+    "cioccolato bianco"
+   ],
+   "categoria": "dolcificanti",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 30,
+     "misura": "5 quadretti",
+     "livello": "giallo"
+    }
+   ],
+   "gruppi": [
+    "lattosio"
+   ],
+   "nota": "Classe Monash «ambra» (blog Monash del 04/04/2015): 1 porzione = 5 quadretti o 30 g, il lattosio è il FODMAP. Dato del 2015; una porzione più piccola e verde non è indicata.",
+   "fonti": [
+    "S11"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A174",
+   "nome": "Dragon fruit (pitaya)",
+   "sinonimi": [
+    "pitaya",
+    "frutto del drago",
+    "dragonfruit"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 2: «Pitaya (dragon fruit)», barra verde, per una porzione tipica (grammi non indicati).",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A175",
+   "nome": "Gombo",
+   "sinonimi": [
+    "okra"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 3: «Okra», barra verde, per una porzione tipica (grammi non indicati). Contrasto: la lista ospedaliera del 2012 (fonte debole) lo mette fra gli alimenti da limitare; vale la fonte Monash.",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A176",
+   "nome": "Guava matura",
+   "sinonimi": [
+    "guaiava"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Blog Monash del 22/03/2016: «una porzione di guava ben matura è bassa in FODMAP» (grammi non indicati). Anche Iacovou 2015, figura 2: «Guava» verde. La lista ospedaliera del 2012 (fonte debole) lo contraddice; vale Monash.",
+   "fonti": [
+    "S10",
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A177",
+   "nome": "Guava poco matura",
+   "sinonimi": [
+    "guava acerba"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Blog Monash del 22/03/2016: una porzione uguale di guava acerba è alta in FODMAP. La maturazione cambia il livello: valuta con attenzione.",
+   "fonti": [
+    "S10"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A178",
+   "nome": "Latte d'avena",
+   "sinonimi": [
+    "bevanda di avena",
+    "oat milk"
+   ],
+   "categoria": "latte",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 104,
+     "u": "ml",
+     "misura": "104 ml",
+     "livello": "verde"
+    },
+    {
+     "g": 250,
+     "u": "ml",
+     "misura": "250 ml",
+     "livello": "rosso"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Blog Monash del 20/02/2024: il latte d'avena è alto a 250 ml e basso fino a 104 ml. I FODMAP responsabili non sono indicati nella pagina letta. Porzioni in ml.",
+   "fonti": [
+    "S14"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A179",
+   "nome": "Latte di quinoa",
+   "sinonimi": [
+    "bevanda di quinoa"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio",
+    "fruttani"
+   ],
+   "nota": "Blog Monash sulla ricerca di Tuck et al. (09/04/2018): «Quinoa milk (1 serve), agave sweetened»: ALTO, fruttosio in eccesso e fruttani. Un solo campione (n=1) dolcificato con agave: la bevanda senza zucchero non è stata misurata in questa fonte.",
+   "fonti": [
+    "S15"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A180",
+   "nome": "Manioca",
+   "sinonimi": [
+    "cassava",
+    "yuca",
+    "tapioca (radice)"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 3: «Cassava», barra verde, per una porzione tipica (grammi non indicati).",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A181",
+   "nome": "Miso",
+   "sinonimi": [
+    "pasta di miso"
+   ],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 4: «Miso paste», barra verde, per una porzione tipica (grammi non indicati). Dato per la pasta di miso come condimento.",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A182",
+   "nome": "Castagna d'acqua cinese",
+   "sinonimi": [
+    "castagne d'acqua",
+    "water chestnut"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 3: «Water chestnuts», barra verde, per una porzione tipica (grammi non indicati).",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A183",
+   "nome": "Olivello spinoso",
+   "sinonimi": [
+    "sea buckthorn"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio"
+   ],
+   "nota": "Blog Monash del 09/07/2015, analisi preliminare su campioni liofilizzati: «sea buckthorn» sembra alto in fruttosio in eccesso. Dato preliminare; rosso è la scelta prudente.",
+   "fonti": [
+    "S12"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A184",
+   "nome": "Pinoli",
+   "sinonimi": [
+    "pinoli",
+    "pine nuts"
+   ],
+   "categoria": "secca",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Blog Monash del 25/06/2016: i pinoli sono fra le noci e i semi low FODMAP della dieta mediterranea; la porzione non è indicata.",
+   "fonti": [
+    "S16"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A185",
+   "nome": "Ribes nero",
+   "sinonimi": [
+    "ribes nero",
+    "blackcurrant"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "sorbitolo"
+   ],
+   "nota": "Blog Monash del 09/07/2015, analisi preliminare su campioni liofilizzati: il ribes nero contiene molto sorbitolo. Dato preliminare; rosso è la scelta prudente.",
+   "fonti": [
+    "S12"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A186",
+   "nome": "Tamarindo",
+   "sinonimi": [
+    "pasta di tamarindo"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Classe Monash dall'articolo di Iacovou e colleghi (2015), figura 2: «Tamarind», barra verde, per una porzione tipica (grammi non indicati). Anche la pasta di tamarindo (figura 4) è verde.",
+   "fonti": [
+    "S9"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A187",
+   "nome": "Camomilla",
+   "sinonimi": [
+    "tisana di camomilla",
+    "tè di camomilla"
+   ],
+   "categoria": "bevande",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Blog Monash del 30/03/2020: la camomilla (tisana) è alta in fruttani a 1 tazza.",
+   "fonti": [
+    "S13"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "C058",
+   "nome": "Sorgo",
+   "sinonimi": [
+    "sorgo",
+    "saggina",
+    "sorghum"
+   ],
+   "categoria": "cereali",
+   "tipo": "calcolato",
+   "livello": "rosso",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani",
+    "gos"
+   ],
+   "nota": "Calcolato da uno studio con misure (Alowo e colleghi, 2025, tabella 3): farina di granella cruda essiccata, valori in g/100 g, media di tre varietà ugandesi con grande variabilità (fruttani da 0,21 a 1,13). Nessuna porzione nella fonte: si usa la porzione nostra di 40 g a crudo. Il livello lo dà la formula.",
+   "fonti": [
+    "F1",
+    "F9"
+   ],
+   "rivista": "2026-12-02",
+   "calcolo": {
+    "settore": "cereali",
+    "rif_g": 40,
+    "rif_misura": "40 g a crudo (porzione nostra)",
+    "completo": true,
+    "mancanti": [],
+    "contenuti": {
+     "fruttani": {
+      "v": 0.63,
+      "fonte": "F9",
+      "nota": "media; tre varietà ugandesi da 0,21 a 1,13 g/100 g di farina cruda",
+      "altri": []
+     },
+     "gos": {
+      "v": 0.22,
+      "fonte": "F9",
+      "nota": "media; da 0,17 a 0,32 g/100 g",
+      "altri": []
+     },
+     "fruttosio": {
+      "v": 0.2,
+      "fonte": "F9",
+      "nota": "fruttosio in eccesso, media; da 0,09 a 0,26 g/100 g",
+      "altri": []
+     },
+     "sorbitolo": {
+      "v": 0,
+      "fonte": "F9",
+      "nota": "sotto il limite di quantificazione",
+      "altri": []
+     },
+     "mannitolo": {
+      "v": 0,
+      "fonte": "F9",
+      "nota": "sotto il limite di quantificazione",
+      "altri": []
+     },
+     "lattosio": {
+      "v": 0,
+      "fonte": "F9",
+      "nota": "cereale: non presente",
+      "altri": []
+     }
+    },
+    "sul_rif": {
+     "livello": "rosso",
+     "rapporto": 1.133,
+     "gruppo": "oligosaccaridi"
+    },
+    "verde_max_g": 26.5,
+    "porzioni": [
+     {
+      "g": 26.0,
+      "misura": "meno di una porzione",
+      "livello": "verde",
+      "rapporto": 0.737
+     },
+     {
+      "g": 40,
+      "misura": "40 g a crudo (porzione nostra)",
+      "livello": "rosso",
+      "rapporto": 1.133
+     },
+     {
+      "g": 80,
+      "misura": "doppia porzione",
+      "livello": "rosso",
+      "rapporto": 2.267
+     }
+    ],
+    "fonti": [
+     "F9"
+    ]
+   },
+   "calcolo_nota": "Un'altra app di riferimento lo dà come basso (porzione o varietà diverse); qui vale il calcolo sui dati misurati, con la porzione di 40 g.",
+   "confronto": {
+    "rif_opposti": [
+     {
+      "nome": "Sorgo, saggina",
+      "rif": "verde"
+     }
+    ]
+   }
+  },
+  {
+   "id": "D220",
+   "nome": "Bamboo",
+   "sinonimi": [
+    "germogli di bambù",
+    "bambù"
+   ],
+   "categoria": "verdura",
    "tipo": "dedotto",
    "livello": "grigio",
+   "porzioni": [],
    "gruppi": [],
    "dedotto": {
-    "regola": "R6",
+    "regola": "R8",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g.",
-    "stima": "verde"
+    "spiegazione": "Lista ospedaliera 2012, senza misure",
+    "stima": "giallo"
    },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
+   "nota": "Lista ospedaliera del 2012 (Stanford/Baptist, fonte debole): «bamboo shoots» fra gli alimenti da mangiare. La fonte dice «basso» ma è debole (nessuna misura, nessuna porzione): per questo il livello resta grigio e la stima è «giallo».",
    "fonti": [
-    "F1"
+    "W2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "D221",
+   "nome": "Olive",
+   "sinonimi": [
+    "olive"
+   ],
+   "categoria": "condimenti",
+   "tipo": "dedotto",
+   "livello": "grigio",
+   "porzioni": [],
+   "gruppi": [],
+   "dedotto": {
+    "regola": "R8",
+    "rif_id": null,
+    "rif_nome": null,
+    "spiegazione": "Lista ospedaliera 2012, senza misure",
+    "stima": "giallo"
+   },
+   "nota": "Lista ospedaliera del 2012 (Stanford/Baptist, fonte debole): «olives» fra i condimenti da mangiare. La fonte dice «basso» ma è debole (nessuna misura, nessuna porzione): per questo il livello resta grigio e la stima è «giallo».",
+   "fonti": [
+    "W2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "D222",
+   "nome": "Finocchio",
+   "sinonimi": [
+    "finocchi"
+   ],
+   "categoria": "verdura",
+   "tipo": "dedotto",
+   "livello": "grigio",
+   "porzioni": [],
+   "gruppi": [],
+   "dedotto": {
+    "regola": "R8",
+    "rif_id": null,
+    "rif_nome": null,
+    "spiegazione": "Lista ospedaliera 2012: da limitare",
+    "stima": "giallo"
+   },
+   "nota": "Lista ospedaliera del 2012 (Stanford/Baptist, fonte debole): «fennel» fra gli alimenti da limitare; porzione non indicata. Siti secondari parlano di un test Monash più recente (verde a 75 g) che non è stato letto come fonte: da verificare.",
+   "fonti": [
+    "W2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "D223",
+   "nome": "Oolong tea",
+   "sinonimi": [
+    "tè oolong"
+   ],
+   "categoria": "bevande",
+   "tipo": "dedotto",
+   "livello": "grigio",
+   "porzioni": [],
+   "gruppi": [],
+   "dedotto": {
+    "regola": "R8",
+    "rif_id": null,
+    "rif_nome": null,
+    "spiegazione": "Blog di dietista, fonte secondaria",
+    "stima": "rosso"
+   },
+   "nota": "Blog di dietista (Scarlata, 2017, fonte debole): oolong fra i tè alti in FODMAP da evitare in eliminazione. Fonte secondaria, non attribuita a Monash. Rosso è la scelta prudente come stima.",
+   "fonti": [
+    "W1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "D224",
+   "nome": "Tisana al finocchio",
+   "sinonimi": [
+    "tisana di finocchio"
+   ],
+   "categoria": "bevande",
+   "tipo": "dedotto",
+   "livello": "grigio",
+   "porzioni": [],
+   "gruppi": [],
+   "dedotto": {
+    "regola": "R8",
+    "rif_id": null,
+    "rif_nome": null,
+    "spiegazione": "Blog di dietista, fonte secondaria",
+    "stima": "rosso"
+   },
+   "nota": "Blog di dietista (Scarlata, 2017, fonte debole): tisana al finocchio fra le tisane alte in FODMAP da evitare. Fonte secondaria, non attribuita a Monash. Rosso è la scelta prudente come stima.",
+   "fonti": [
+    "W1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "D225",
+   "nome": "Tè chai",
+   "sinonimi": [
+    "chai"
+   ],
+   "categoria": "bevande",
+   "tipo": "dedotto",
+   "livello": "grigio",
+   "porzioni": [],
+   "gruppi": [],
+   "dedotto": {
+    "regola": "R8",
+    "rif_id": null,
+    "rif_nome": null,
+    "spiegazione": "Blog di dietista, fonte parziale",
+    "stima": "giallo"
+   },
+   "nota": "Blog di dietista (Scarlata, 2017, fonte debole, lista dall'app Monash): il chai è basso solo se l'infuso è debole; il chai forte non è trattato. Fonte parziale: la voce resta grigia.",
+   "fonti": [
+    "W1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "D226",
+   "nome": "Tè verde intenso",
+   "sinonimi": [
+    "tè verde forte"
+   ],
+   "categoria": "bevande",
+   "tipo": "dedotto",
+   "livello": "grigio",
+   "porzioni": [],
+   "gruppi": [],
+   "dedotto": {
+    "regola": "R8",
+    "rif_id": null,
+    "rif_nome": null,
+    "spiegazione": "Monash, fonte parziale: intensità non indicata",
+    "stima": "giallo"
+   },
+   "nota": "Blog Monash del 30/03/2020: «i tè verde e menta sono tè low FODMAP»; la fonte non distingue l'infuso forte o debole, quindi per il tè verde intenso il dato è parziale e la voce resta grigia.",
+   "fonti": [
+    "S13"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "D227",
+   "nome": "Vino",
+   "sinonimi": [
+    "vino rosso",
+    "vino bianco"
+   ],
+   "categoria": "bevande",
+   "tipo": "dedotto",
+   "livello": "grigio",
+   "porzioni": [],
+   "gruppi": [],
+   "dedotto": {
+    "regola": "R8",
+    "rif_id": null,
+    "rif_nome": null,
+    "spiegazione": "Monash, fonte parziale: solo oltre 250 ml e vino dolce",
+    "stima": "giallo"
+   },
+   "nota": "Blog Monash del 23/06/2022: il vino rosso oltre 250 ml e il vino dolce sono alti in FODMAP. Per le porzioni più piccole e per gli altri vini la fonte non dice nulla: dato parziale, la voce resta grigia.",
+   "fonti": [
+    "S17"
    ],
    "rivista": "2026-12-02"
   }
@@ -14394,22 +14980,6 @@
    "motivo": "nessuna fonte pubblica letta per questo alimento"
   },
   {
-   "alimento": "tisana al finocchio",
-   "motivo": "nessuna fonte pubblica letta per questo alimento"
-  },
-  {
-   "alimento": "camomilla",
-   "motivo": "nessuna fonte pubblica letta per questo alimento"
-  },
-  {
-   "alimento": "acqua di cocco",
-   "motivo": "nessuna fonte pubblica letta per questo alimento"
-  },
-  {
-   "alimento": "cherimoya",
-   "motivo": "nessuna fonte pubblica letta per questo alimento"
-  },
-  {
    "alimento": "tamarillo",
    "motivo": "nessuna fonte pubblica letta per questo alimento"
   },
@@ -14418,28 +14988,8 @@
    "motivo": "nessuna fonte pubblica letta per questo alimento"
   },
   {
-   "alimento": "pinoli",
-   "motivo": "nessuna fonte pubblica letta per questo alimento"
-  },
-  {
-   "alimento": "gombo",
-   "motivo": "nessuna fonte pubblica letta per questo alimento"
-  },
-  {
-   "alimento": "vino",
-   "motivo": "nessuna fonte pubblica letta per questo alimento"
-  },
-  {
    "alimento": "birra",
    "motivo": "nessuna fonte pubblica letta per questo alimento"
-  },
-  {
-   "alimento": "Bamboo",
-   "motivo": "nessuna fonte letta né alimento analogo"
-  },
-  {
-   "alimento": "Cachi e loti",
-   "motivo": "nessuna fonte letta né analogo"
   },
   {
    "alimento": "Caffè d'orzo",
@@ -14450,24 +15000,8 @@
    "motivo": "nessuna fonte letta né analogo"
   },
   {
-   "alimento": "Castagna d'acqua cinese",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
-   "alimento": "Cho cho (chayote)",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
    "alimento": "Cicoria, foglie",
    "motivo": "le foglie di cicoria non hanno una fonte letta"
-  },
-  {
-   "alimento": "Cioccolato al latte",
-   "motivo": "lattosio e zuccheri non quantificati nelle fonti lette"
-  },
-  {
-   "alimento": "Cioccolato bianco",
-   "motivo": "lattosio non quantificato nelle fonti lette"
   },
   {
    "alimento": "Cotognata",
@@ -14478,10 +15012,6 @@
    "motivo": "le miscele di curry possono contenere aglio o cipolla in polvere"
   },
   {
-   "alimento": "Dragon fruit (pitaya)",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
    "alimento": "Edamame",
    "motivo": "nessuna fonte letta; i semi di soia maturi sono ricchi di GOS ma i baccelli verdi no"
   },
@@ -14490,31 +15020,11 @@
    "motivo": "nessuna fonte letta né analogo"
   },
   {
-   "alimento": "Finocchio",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
    "alimento": "Formaggio Cancoillotte",
    "motivo": "formaggio fuso francese: nessuna fonte letta"
   },
   {
-   "alimento": "Guava matura",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
-   "alimento": "Guava poco matura",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
    "alimento": "Kombucha",
-   "motivo": "nessuna fonte letta"
-  },
-  {
-   "alimento": "Latte d'avena",
-   "motivo": "nessuna fonte letta; il contenuto dipende dal processo di produzione"
-  },
-  {
-   "alimento": "Latte di quinoa",
    "motivo": "nessuna fonte letta"
   },
   {
@@ -14522,32 +15032,12 @@
    "motivo": "dipende dallo zucchero usato; nessuna fonte letta"
   },
   {
-   "alimento": "Manioca",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
-   "alimento": "Miso",
-   "motivo": "pasta di soia fermentata: nessuna fonte letta"
-  },
-  {
-   "alimento": "Olive",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
-   "alimento": "Olivello spinoso",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
-   "alimento": "Oolong tea",
-   "motivo": "infuso: nessuna fonte letta"
-  },
-  {
    "alimento": "Pane d'avena",
    "motivo": "nessuna fonte letta sul pane d'avena"
   },
   {
    "alimento": "Pawpaw",
-   "motivo": "nessuna fonte letta né analogo"
+   "motivo": "«Paw paw (fresh)» di Iacovou 2015 è la papaya australiana, che ha già la voce Papaya; nell'elenco dei nomi «Pawpaw» è una voce separata da «Papaya»: non è provato che sia lo stesso alimento, quindi non si usa."
   },
   {
    "alimento": "Proteine isolate",
@@ -14570,28 +15060,8 @@
    "motivo": "nessuna fonte letta né analogo"
   },
   {
-   "alimento": "Ribes nero",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
    "alimento": "Sorbetto",
    "motivo": "dipende dalla frutta usata"
-  },
-  {
-   "alimento": "Sorgo",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
-   "alimento": "Tamarindo",
-   "motivo": "nessuna fonte letta né analogo"
-  },
-  {
-   "alimento": "Tè chai",
-   "motivo": "infuso speziato: nessuna fonte letta"
-  },
-  {
-   "alimento": "Tè verde intenso",
-   "motivo": "infuso: nessuna fonte letta"
   }
  ],
  "lacune_coperte": [
@@ -14888,6 +15358,238 @@
    ],
    "per_classe": false,
    "nuova_in": "13b"
+  },
+  {
+   "lacuna": "acqua di cocco",
+   "voci": [
+    "A168"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Cachi e loti",
+   "voci": [
+    "A169"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "cherimoya",
+   "voci": [
+    "A170"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Cho cho (chayote)",
+   "voci": [
+    "A171"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Cioccolato al latte",
+   "voci": [
+    "A172"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Cioccolato bianco",
+   "voci": [
+    "A173"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Dragon fruit (pitaya)",
+   "voci": [
+    "A174"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "gombo",
+   "voci": [
+    "A175"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Guava matura",
+   "voci": [
+    "A176"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Guava poco matura",
+   "voci": [
+    "A177"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Latte d'avena",
+   "voci": [
+    "A178"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Latte di quinoa",
+   "voci": [
+    "A179"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Manioca",
+   "voci": [
+    "A180"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Miso",
+   "voci": [
+    "A181"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Castagna d'acqua cinese",
+   "voci": [
+    "A182"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Olivello spinoso",
+   "voci": [
+    "A183"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "pinoli",
+   "voci": [
+    "A184"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Ribes nero",
+   "voci": [
+    "A185"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Tamarindo",
+   "voci": [
+    "A186"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "camomilla",
+   "voci": [
+    "A187"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Sorgo",
+   "voci": [
+    "C058"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Bamboo",
+   "voci": [
+    "D220"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Olive",
+   "voci": [
+    "D221"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Finocchio",
+   "voci": [
+    "D222"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Oolong tea",
+   "voci": [
+    "D223"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "tisana al finocchio",
+   "voci": [
+    "D224"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Tè chai",
+   "voci": [
+    "D225"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "Tè verde intenso",
+   "voci": [
+    "D226"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
+  },
+  {
+   "lacuna": "vino",
+   "voci": [
+    "D227"
+   ],
+   "per_classe": false,
+   "nuova_in": "13d"
   }
  ],
  "soglie": {
@@ -14940,9 +15642,9 @@
    },
    {
     "nome": "Acqua di cocco",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A168",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Agave",
@@ -15001,8 +15703,8 @@
    {
     "nome": "Anice stellato",
     "voce": "D010",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Arachidi",
@@ -15060,9 +15762,9 @@
    },
    {
     "nome": "Bamboo",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "D220",
+    "regola": "R8",
+    "tipo": "dedotto"
    },
    {
     "nome": "Banana matura",
@@ -15210,9 +15912,9 @@
    },
    {
     "nome": "Cachi e loti",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A169",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Caffè d'orzo",
@@ -15252,9 +15954,9 @@
    },
    {
     "nome": "Camomilla",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A187",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Cantalupo",
@@ -15283,8 +15985,8 @@
    {
     "nome": "Cardamomo",
     "voce": "D034",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Carne di agnello",
@@ -15342,9 +16044,9 @@
    },
    {
     "nome": "Castagna d'acqua cinese",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A182",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Castagne",
@@ -15414,9 +16116,9 @@
    },
    {
     "nome": "Cherimoya",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A170",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Chiodi di garofano",
@@ -15426,9 +16128,9 @@
    },
    {
     "nome": "Cho cho (chayote)",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A171",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Chorizo",
@@ -15451,8 +16153,8 @@
    {
     "nome": "Cilantro e coriandolo",
     "voce": "D048",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Ciliegie",
@@ -15468,15 +16170,15 @@
    },
    {
     "nome": "Cioccolato al latte",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A172",
+    "regola": "R3",
+    "tipo": "porzione"
    },
    {
     "nome": "Cioccolato bianco",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A173",
+    "regola": "R3",
+    "tipo": "porzione"
    },
    {
     "nome": "Cioccolato fondente",
@@ -15577,8 +16279,8 @@
    {
     "nome": "Cumino",
     "voce": "D056",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Curcuma",
@@ -15612,9 +16314,9 @@
    },
    {
     "nome": "Dragon fruit (pitaya)",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A174",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Edamame",
@@ -15637,8 +16339,8 @@
    {
     "nome": "Erba cipollina",
     "voce": "D061",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Eritritolo (E968)",
@@ -15679,8 +16381,8 @@
    {
     "nome": "Fagioli mungo",
     "voce": "D066",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Fagioli neri",
@@ -15804,9 +16506,9 @@
    },
    {
     "nome": "Finocchio",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "D222",
+    "regola": "R8",
+    "tipo": "dedotto"
    },
    {
     "nome": "Focaccia",
@@ -15913,8 +16615,8 @@
    {
     "nome": "Germogli di fagioli",
     "voce": "D085",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Glicerolo (E422)",
@@ -15924,9 +16626,9 @@
    },
    {
     "nome": "Gombo",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A175",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Gorgonzola",
@@ -15966,15 +16668,15 @@
    },
    {
     "nome": "Guava matura",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A176",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Guava poco matura",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A177",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Indivia",
@@ -16032,9 +16734,9 @@
    },
    {
     "nome": "Latte d'avena",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A178",
+    "regola": "R3",
+    "tipo": "porzione"
    },
    {
     "nome": "Latte di canapa",
@@ -16056,9 +16758,9 @@
    },
    {
     "nome": "Latte di quinoa",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A179",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Latte di riso",
@@ -16111,8 +16813,8 @@
    {
     "nome": "Lemongrass",
     "voce": "D097",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Lenticchie (piccole quantità)",
@@ -16129,8 +16831,8 @@
    {
     "nome": "Lime",
     "voce": "D099",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Limonata",
@@ -16147,8 +16849,8 @@
    {
     "nome": "Litchi",
     "voce": "D101",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Maionese",
@@ -16182,9 +16884,9 @@
    },
    {
     "nome": "Manioca",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A180",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Margarina",
@@ -16260,9 +16962,9 @@
    },
    {
     "nome": "Miso",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A181",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Montasio",
@@ -16368,21 +17070,21 @@
    },
    {
     "nome": "Olive",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "D221",
+    "regola": "R8",
+    "tipo": "dedotto"
    },
    {
     "nome": "Olivello spinoso",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A183",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Oolong tea",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "D223",
+    "regola": "R8",
+    "tipo": "dedotto"
    },
    {
     "nome": "Orata",
@@ -16441,8 +17143,8 @@
    {
     "nome": "Pane di segale",
     "voce": "D125",
-    "regola": "R7",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Pane con lievito madre e kamut",
@@ -16513,8 +17215,8 @@
    {
     "nome": "Paprika",
     "voce": "D132",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Frutto della passione",
@@ -16609,8 +17311,8 @@
    {
     "nome": "Peperoncino",
     "voce": "D141",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Peperoni (piccole quantità)",
@@ -16656,9 +17358,9 @@
    },
    {
     "nome": "Pinoli",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A184",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Piselli in scatola",
@@ -16717,8 +17419,8 @@
    {
     "nome": "Pompelmo",
     "voce": "D149",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Pop corn",
@@ -16729,8 +17431,8 @@
    {
     "nome": "Porri, foglie",
     "voce": "D150",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Porro (bulbo)",
@@ -16836,9 +17538,9 @@
    },
    {
     "nome": "Ribes nero",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A185",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Ricciola",
@@ -16927,14 +17629,14 @@
    {
     "nome": "Scalogno",
     "voce": "D167",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Scalogno, parte verde",
     "voce": "D168",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Scampi",
@@ -17017,8 +17719,8 @@
    {
     "nome": "Semi di soia",
     "voce": "D176",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Semi di zucca",
@@ -17059,8 +17761,8 @@
    {
     "nome": "Soia",
     "voce": "D179",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Songino",
@@ -17082,9 +17784,9 @@
    },
    {
     "nome": "Sorgo",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "C058",
+    "regola": "R2",
+    "tipo": "calcolato"
    },
    {
     "nome": "Speck",
@@ -17155,8 +17857,8 @@
    {
     "nome": "Tagliatelle di grano",
     "voce": "D190",
-    "regola": "R7",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Tagliolini di grano saraceno",
@@ -17167,8 +17869,8 @@
    {
     "nome": "Tagliolini di frumento",
     "voce": "D191",
-    "regola": "R7",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Tahini",
@@ -17184,9 +17886,9 @@
    },
    {
     "nome": "Tamarindo",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "A186",
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Tangelo",
@@ -17197,14 +17899,14 @@
    {
     "nome": "Taro (tubero)",
     "voce": "D193",
-    "regola": "R4",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Tè chai",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "D225",
+    "regola": "R8",
+    "tipo": "dedotto"
    },
    {
     "nome": "Tempeh",
@@ -17214,9 +17916,9 @@
    },
    {
     "nome": "Tè verde intenso",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "D226",
+    "regola": "R8",
+    "tipo": "dedotto"
    },
    {
     "nome": "Timo",
@@ -17226,9 +17928,9 @@
    },
    {
     "nome": "Tisana al finocchio",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "D224",
+    "regola": "R8",
+    "tipo": "dedotto"
    },
    {
     "nome": "Tofu",
@@ -17287,8 +17989,8 @@
    {
     "nome": "Udon (tagliolini)",
     "voce": "D202",
-    "regola": "R7",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Uova di salmone",
@@ -17328,9 +18030,9 @@
    },
    {
     "nome": "Vino",
-    "voce": null,
-    "regola": "R0",
-    "tipo": "non deducibile"
+    "voce": "D227",
+    "regola": "R8",
+    "tipo": "dedotto"
    },
    {
     "nome": "Vodka",
@@ -17395,14 +18097,14 @@
    {
     "nome": "Zafferano",
     "voce": "D211",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Zenzero",
     "voce": "D212",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Zucca",
@@ -17455,8 +18157,8 @@
    {
     "nome": "Cannella",
     "voce": "D217",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Carciofi",
@@ -17497,8 +18199,8 @@
    {
     "nome": "Coriandolo",
     "voce": "D219",
-    "regola": "R6",
-    "tipo": "dedotto"
+    "regola": "R3",
+    "tipo": "solo classe"
    },
    {
     "nome": "Bietola fresca",
@@ -17509,11 +18211,11 @@
   ],
   "riassunto_confronto": {
    "nomi_confrontati": 433,
-   "uguali": 281,
-   "adiacenti": 86,
+   "uguali": 303,
+   "adiacenti": 93,
    "opposti": 15,
-   "non_confrontabili": 51,
-   "nota": "Confronto con i livelli di una app di riferimento (OCR di un video). Qui solo i casi opposti (rosso contro verde) e i totali; i livelli non si copiano in blocco. Dopo la regola delle fonti (02/12/2026) la mozzarella non e piu fra gli opposti."
+   "non_confrontabili": 22,
+   "nota": "Confronto con i livelli di una app di riferimento (OCR di un video). Qui solo i casi opposti (rosso contro verde) e i totali; i livelli non si copiano in blocco. Dopo la regola delle fonti (02/12/2026) la mozzarella non e piu fra gli opposti; dopo le nuove fonti (fase 13d) Porri (foglie) e Scalogno (parte verde) non lo sono piu, il sorgo (calcolato) lo e."
   }
  },
  "regole_deduzione": {
@@ -17524,7 +18226,8 @@
   "R5": "Composto definito per costituzione chimica.",
   "R6": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
   "R7": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta.",
-  "R0": "Non deducibile: nessuna fonte letta né alimento analogo."
+  "R0": "Non deducibile: nessuna fonte letta né alimento analogo.",
+  "R8": "Indicazione da fonte debole o parziale (lista ospedaliera del 2012, blog di dietista, fonte che non copre tutta la voce): non basta per un livello. La voce resta dedotta e grigia; la stima non è mai verde ed è solo informazione; il dato della fonte è scritto nella nota. Mai «per te: ok». Regola della fonte (Per te 117): prima gli studi, poi la fonte più autorevole, poi il dedotto."
  },
- "regola_fonti": "Regola delle fonti (Lorenzo, 02/12/2026): prevalgono sempre gli studi con misure (calcolo completo); altrimenti la fonte piu autorevole (Monash prima di FODMAP Friendly, poi altre); altrimenti il livello e dedotto e si mostra in grigio (la stima resta scritta nella scheda). Il calcolo parziale puo solo dire alto."
+ "regola_fonti": "Regola delle fonti (Lorenzo, 02/12/2026): prevalgono sempre gli studi con misure (calcolo completo); altrimenti la fonte piu autorevole (Monash prima di FODMAP Friendly, poi altre); altrimenti il livello e dedotto e si mostra in grigio (la stima resta scritta nella scheda). Il calcolo parziale puo solo dire alto. Fase 13d: le fonti deboli (lista ospedaliera 2012, blog di dietista) o parziali non danno un livello: la voce resta dedotta e grigia (regola R8), con la stima mai verde. Le fonti forti (classe Monash, studio con misure) danno una voce vera."
 }

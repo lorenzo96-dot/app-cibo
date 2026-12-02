@@ -19,30 +19,30 @@ test('R117 cavolfiore e goji (119): nessuno studio completo, vale Monash: verdi'
   assert.equal(nome('Cavolfiore').calcolo.completo, false);
 });
 test('R117 le uniche voci non dedotte che cambiano livello sono yogurt greco e le due mozzarelle (rosso -> verde)', () => {
-  const cambiate = guida.alimenti.filter(a => a.tipo !== 'dedotto' && livelloStandard(a) !== vecchi[a.id][1]).map(a => a.nome).sort();
+  const cambiate = guida.alimenti.filter(a => a.id in vecchi && vecchi[a.id][0] !== 'dedotto' && a.tipo !== 'dedotto' && livelloStandard(a) !== vecchi[a.id][1]).map(a => a.nome).sort();
   assert.deepEqual(cambiate, ['Mozzarella di bufala', 'Mozzarella di vacca', 'Yogurt greco']);
-  assert.equal(guida.alimenti.length, Object.keys(vecchi).length);
+  assert.ok(guida.alimenti.length >= Object.keys(vecchi).length); // 13d: voci nuove aggiunte (test/fase13d.test.mjs)
 });
 test('R117 ordine delle fonti: tra le fonti di livello solo Monash e studi, nessuna FODMAP Friendly o altre non lette', () => {
   assert.ok(!/friendly/i.test(JSON.stringify(guida.fonti)));
-  for (const [id, f] of Object.entries(guida.fonti)) assert.ok(/Monash/.test(f.testo) || /^F\d/.test(id), id);
+  for (const [id, f] of Object.entries(guida.fonti)) assert.ok(/Monash/.test(f.testo) || /^F\d/.test(id) || (/^W\d/.test(id) && /debole/.test(f.tipo)), id); // 13d: fonti deboli (W) marcate, solo per dedotte R8
   assert.match(JSON.stringify(guida.regole_fodmap_fonti ?? guida.nota ?? ''), /./);
   assert.ok(guida.regola_fonti && /studi/i.test(guida.regola_fonti) && /Monash/.test(guida.regola_fonti) && /dedott/i.test(guida.regola_fonti));
 });
 test('R117 livelli salvati = ricalcolati con la regola nuova (nessuna incoerenza)', () => { assert.deepEqual(verificaCalcoli(guida), []); });
-test('R118 le 219 dedotte sono tutte grigie, con la stima conservata; nessuna dedotta è verde, gialla o rossa', () => {
-  assert.equal(dedotti.length, 219);
+test('R118 le dedotte sono tutte grigie, con la stima conservata; nessuna dedotta è verde, gialla o rossa (13d: 200 = 219 - 27 + 8)', () => {
+  assert.equal(dedotti.length, 200);
   for (const a of dedotti) { assert.equal(a.livello, 'grigio', a.nome); assert.ok(['verde', 'giallo', 'rosso'].includes(a.dedotto.stima), a.nome); }
   for (const l of ['verde', 'giallo', 'rosso']) assert.ok(cerca(guida, { livello: l }).every(a => a.tipo !== 'dedotto'), l);
-  assert.equal(cerca(guida, { livello: 'grigio' }).length, 219);
+  assert.equal(cerca(guida, { livello: 'grigio' }).length, 200);
   assert.ok(guida.alimenti.filter(a => a.tipo !== 'dedotto').every(a => livelloStandard(a) !== 'grigio'));
 });
 test('R118 la stima segue le regole di prima (R1 e R6 verde, R4 e R7 mai verde, mai più morbida dell’analogo)', () => {
   const GR = { verde: 0, giallo: 1, rosso: 2 };
   for (const a of dedotti) {
-    assert.equal(a.dedotto.stima, vecchi[a.id][1], a.nome);
+    if (a.id in vecchi) assert.equal(a.dedotto.stima, vecchi[a.id][1], a.nome); // 13d: le voci nuove (R8) non sono nei livelli di partenza
     if (['R1', 'R6'].includes(a.dedotto.regola)) assert.equal(a.dedotto.stima, 'verde', a.nome);
-    if (['R4', 'R7'].includes(a.dedotto.regola)) assert.notEqual(a.dedotto.stima, 'verde', a.nome);
+    if (['R4', 'R7', 'R8'].includes(a.dedotto.regola)) assert.notEqual(a.dedotto.stima, 'verde', a.nome);
   }
 });
 test('R118 «per te»: una voce grigia senza tolleranze è «incerto», mai «ok»; il filtro «per te ok» la esclude', () => {
@@ -137,4 +137,4 @@ test('C-FASE tolta la scelta della fase: nessuna traccia nel codice, nello stile
   assert.equal(perTe.length <= 2, true); assert.ok(!/f\.fase/.test(g));
   const r = cerca(guida, { fase: 'eliminazione', soloPerTe: true, tolleranze: { lattosio: 'prova' } }); assert.ok(Array.isArray(r));
 });
-test('SW v35 e file dati del test dei livelli di partenza presente', () => { assert.match(sw, /v35/); });
+test('SW v35 e file dati del test dei livelli di partenza presente', () => { assert.match(sw, /v3[5-9]/); });

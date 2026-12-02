@@ -52,7 +52,7 @@ test('C2 tipi di voce dichiarati e numerosi: calcolato, porzione, classe, dedott
 });
 test('C2 deduzione: regola nota, analogo esistente, livello mai più morbido dell’analogo', () => {
   for (const a of guida.alimenti.filter(x => x.tipo === 'dedotto')) {
-    assert.ok(guida.regole_deduzione[a.dedotto.regola], a.nome); assert.ok(['R1', 'R4', 'R5', 'R6', 'R7'].includes(a.dedotto.regola), a.nome);
+    assert.ok(guida.regole_deduzione[a.dedotto.regola], a.nome); assert.ok(['R1', 'R4', 'R5', 'R6', 'R7', 'R8'].includes(a.dedotto.regola), a.nome);
     if (['R4', 'R7'].includes(a.dedotto.regola)) { const r = per(a.dedotto.rif_id); assert.ok(r, a.nome); assert.ok(GRADO[a.dedotto.stima] >= GRADO[livelloPerRegole(r)], `${a.nome} più morbido di ${r.nome}`); }
     if (['R4', 'R7'].includes(a.dedotto.regola)) assert.notEqual(a.dedotto.stima, 'verde', `${a.nome}: un dedotto per analogia non è mai verde (parere ChatGPT)`);
     if (a.dedotto.regola === 'R1') assert.equal(a.dedotto.stima, 'verde');

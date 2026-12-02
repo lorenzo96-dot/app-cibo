@@ -67,13 +67,13 @@ export async function avviaGuida(radice, scarica = fetch) {
     if (a.tipo === 'porzione') {
       const i0 = st.porzione[a.id] ?? 0; const sceltaBox = el('div', 'porzioni'); sceltaBox.setAttribute('role', 'group'); sceltaBox.setAttribute('aria-label', 'Porzione');
       const esito = el('p', 'esito-porzione');
-      const mostra = i => { st.porzione[a.id] = i; const p = a.porzioni[i]; esito.className = 'esito-porzione ' + p.livello; esito.textContent = `${p.misura} (${p.g} g): ${NOME_LIVELLO[p.livello]} in FODMAP`; [...sceltaBox.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
-      a.porzioni.forEach((p, i) => { const b = el('button', 'chip-porz ' + p.livello, `${p.g} g`); b.type = 'button'; b.addEventListener('click', () => mostra(i)); sceltaBox.append(b); });
+      const mostra = i => { st.porzione[a.id] = i; const p = a.porzioni[i]; esito.className = 'esito-porzione ' + p.livello; esito.textContent = `${p.u ? `${p.g} ${p.u}` : `${p.misura} (${p.g} g)`}: ${NOME_LIVELLO[p.livello]} in FODMAP`; [...sceltaBox.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
+      a.porzioni.forEach((p, i) => { const b = el('button', 'chip-porz ' + p.livello, `${p.g} ${p.u ?? 'g'}`); b.type = 'button'; b.addEventListener('click', () => mostra(i)); sceltaBox.append(b); });
       box.append(sceltaBox, esito); mostra(i0);
       if (a.porzioni.length === 1) box.append(el('p', 'piccolo', 'Per porzioni più grandi la fonte pubblica non dà il livello.'));
     } else if (a.tipo === 'dedotto') {
       box.append(el('p', 'esito-porzione ' + s.livello, `Livello dedotto, non misurato (stima: ${NOME_LIVELLO[a.dedotto.stima]}). Nessuna porzione indicata.`));
-    } else if (a.tipo === 'classe' || (a.tipo === 'calcolato' && a.classe)) box.append(el('p', 'esito-porzione ' + s.livello, a.classe === 'ricco' ? 'Ricco di FODMAP: livello e porzione non indicati dalla fonte.' : `${NOME_LIVELLO[s.livello][0].toUpperCase() + NOME_LIVELLO[s.livello].slice(1)} in FODMAP (classe dell’elenco pubblico, senza porzione).`));
+    } else if (a.tipo === 'classe' || (a.tipo === 'calcolato' && a.classe)) box.append(el('p', 'esito-porzione ' + s.livello, (a.classe === 'ricco' && !a.livello) ? 'Ricco di FODMAP: livello e porzione non indicati dalla fonte.' : `${NOME_LIVELLO[s.livello][0].toUpperCase() + NOME_LIVELLO[s.livello].slice(1)} in FODMAP (classe dell’elenco pubblico, senza porzione).`));
     if (a.calcolo) box.append(bloccoCalcolo(a));
     if (a.dedotto) {
       const d = a.dedotto, t = el('div', 'calcolo-box'); t.append(el('p', 'piccolo', `Regola ${d.regola}: ${guida.regole_deduzione[d.regola]}`));
