@@ -59,6 +59,10 @@ details[open]>summary::after{content:"\2212"}
 .riga-dett{display:block;font-size:.85rem;color:var(--tenue);margin-top:.15rem}
 .secondario{background:var(--carta);color:var(--rosso-testo);border:1.5px solid #b5372e;margin-top:1rem}
 #alternative{margin-top:.6rem}
+.consigli{border-top:1px solid var(--linea);padding:.2rem 0}
+.consigli-btn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:transparent;color:var(--testo);border:0;font-weight:700;padding:.6rem 0;min-height:44px}
+.consigli-btn::after{content:'\25B8';font-size:1.1rem}
+.consigli-btn[aria-expanded=true]::after{content:'\25BE'}
 .indicatore{border-left:6px solid #e59a2f;padding:.6rem .8rem;border-radius:10px;background:#fff1dc;color:#3a2a00;margin:.8rem 0}
 
 /* scansione a schermo pieno */

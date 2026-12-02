@@ -73,7 +73,8 @@ function mostraScheda(s) {
     + `<details class="perche"><summary>Perché questo voto</summary><p class="piccolo">${escape(v.motivo)}</p>${motivi}<p class="piccolo">FODMAP stimato dagli ingredienti, non verificato sulla porzione.</p></details>`
     + `<details id="tabella-nutrizionale"><summary>Tabella nutrizionale</summary>${tabellaHtml(s.nutrienti)}</details>`
     + `<details><summary>Ingredienti, additivi e allergeni</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p><p class="piccolo">${extra.map(escape).join('<br>')}</p></details>`
-    + `<div id="alternative"></div>`;
+    + `<div class="consigli"><button type="button" id="consigli-btn" class="consigli-btn" aria-expanded="false" aria-controls="alternative">Consigli per me: alternative</button><div id="alternative" hidden></div></div>`;
+  { const cb = $('consigli-btn'); cb.addEventListener('click', () => { const apri = cb.getAttribute('aria-expanded') !== 'true'; cb.setAttribute('aria-expanded', String(apri)); $('alternative').hidden = !apri; }); } // D1369: tendina chiusa all'apertura
   $('scheda').prepend(immagine(s.foto_url, 'foto-prodotto', `Foto del prodotto ${s.nome || ''}`.trim(), s.foto_miniatura));
   const el = document.createElement('button'); el.type = 'button'; el.id = 'elimina-prodotto'; el.className = 'secondario'; el.textContent = 'Elimina questo prodotto';
   el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);

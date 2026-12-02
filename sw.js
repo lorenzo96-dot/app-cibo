@@ -1,4 +1,4 @@
-const CACHE = 'app-cibo-static-v40';
+const CACHE = 'app-cibo-static-v41';
 const FILE = ['./', './index.html', './style.css', './app.js', './motore.js', './voto.js', './nutrienti.js', './nutriscore.js', './guida.js', './guida_ui.js', './miaspesa.js', './miaspesa_ui.js', './data/fodmap.json', './data/miaspesa.json', './completa.js', './alternative.js', './ricerca.js', './negozi.js', './idoneita.js', './registro.js', './scansione.js', './archivio.js',
   './archivio_dati.js', './ocr.js', './offline.js', './miniatura.js', './regole_fodmap.json', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', evento => {

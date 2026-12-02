@@ -27,7 +27,7 @@ export async function avviaMiaSpesa(radice, scarica = fetch) {
     const p = d.pasti.find(x => x.id === corrente); corpo.replaceChildren();
     for (const b of nav.children) { const on = b.dataset.id === corrente; b.classList.toggle('attivo', on); b.setAttribute('aria-pressed', String(on)); }
     for (const [chiave, titolo, cls] of ESITI) {
-      const lista = p[chiave]; const det = document.createElement('details'); det.className = `blocco-spesa ${cls}`; if (chiave === 'ok' || chiave === 'alternative') det.open = true;
+      const lista = p[chiave]; const det = document.createElement('details'); det.className = `blocco-spesa ${cls}`; if (chiave === 'ok') det.open = true; // D1369: i consigli (alternative) restano chiusi
       det.append(el('summary', '', `${titolo} (${lista.length})`));
       if (!lista.length) det.append(el('p', 'piccolo', 'Nessuno.'));
       for (const i of lista) {
