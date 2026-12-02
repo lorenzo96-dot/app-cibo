@@ -17,6 +17,7 @@ test('C1 biscotti: i crackers non sono alternative, i biscotti si', async () => 
   const hits = [
     p('1001', ['en:snacks', 'en:salty-snacks', 'en:appetizers', 'en:biscuits-and-crackers', 'en:crackers-appetizers', 'en:crackers'], { nome: 'Crackers integrali' }),
     p('1002', ['en:snacks', 'en:salty-snacks', 'en:biscuits-and-crackers'], { nome: 'Cracker salati' }),
+    p('1004', ['en:snacks', 'en:sweet-snacks', 'en:biscuits-and-cakes', 'en:biscuits-and-crackers', 'en:biscuits', 'en:crackers-breakfast', 'en:gluten-free-biscuits'], { nome: 'Crackers Bio di Grano Saraceno' }), // caso reale OFF 8057741688297: nome cracker, categorie biscotti
     p('1003', ['en:snacks', 'en:sweet-snacks', 'en:biscuits-and-cakes', 'en:biscuits-and-crackers', 'en:biscuits'], { nome: 'Frollini di riso' }),
   ];
   const alt = await cercaAlternative(biscotti, regole, finto(hits));
@@ -39,4 +40,4 @@ test('C2 La mia spesa: il blocco delle alternative parte chiuso', () => {
   const ui = readFileSync(new URL('../miaspesa_ui.js', import.meta.url), 'utf8');
   assert.ok(!/chiave === 'alternative'\) det\.open = true/.test(ui)); assert.match(ui, /if \(chiave === 'ok'\) det\.open = true/);
 });
-test('C3 service worker v41', () => assert.match(sw, /app-cibo-static-v41/));
+test('C3 service worker v42', () => assert.match(sw, /app-cibo-static-v42/));

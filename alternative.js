@@ -32,10 +32,10 @@ const FORTI = new Set(['dolce', 'salato', 'bevande', 'latticini', 'carne-pesce']
 const NOME_DOLCE = /biscott|frollin|cookie|wafer|merend|plumcake|cantucci|brioche|croissant|cornett/i;
 const NOME_SALATO = /cracker|grissin|taralli|schiacciat|crostini|salatin|patatine|chips/i;
 export function famigliaUso(tags, nome = '') {
+  if (NOME_SALATO.test(nome)) return 'salato'; // il nome vince sulle categorie: su Open Food Facts alcuni «crackers» sono catalogati come biscotti (es. 8057741688297)
+  if (NOME_DOLCE.test(nome)) return 'dolce';
   const t = (Array.isArray(tags) ? tags : []).filter(x => typeof x === 'string' && !NEUTRI.has(x));
   for (let i = t.length - 1; i >= 0; i--) for (const [f, re] of FAMIGLIE) if (re.test(t[i])) return f; // dal piu specifico al piu largo
-  if (NOME_SALATO.test(nome)) return 'salato';
-  if (NOME_DOLCE.test(nome)) return 'dolce';
   return null;
 }
 // true se l'alternativa puo stare accanto al prodotto: stessa famiglia d'uso, oppure una delle due non e determinabile (e non c'e contrasto dolce/salato)
