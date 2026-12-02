@@ -17,6 +17,16 @@ const CATEGORIE_SPECIALI = {
   formaggio: ['en:cheeses', 'en:cheese'],
   carne_rossa: ['en:meats', 'en:red-meats', 'en:beef', 'en:pork', 'en:lamb', 'en:charcuterie', 'en:cured-meats', 'en:salamis', 'en:hams', 'en:sausages', 'en:meat-based-products', 'en:prepared-meats', 'en:processed-meats', 'en:delicatessen-meats', 'en:cold-cuts']
 };
+// D1419 (155 A): categorie tra cui Lorenzo sceglie per un prodotto fuori banca dati. Sono le sole che cambiano il calcolo di questo codice:
+// «generico» calcola il grado; le altre quattro hanno regola propria non implementata, quindi nessun grado, con il motivo.
+export const CATEGORIE_SCELTE = [
+  { id: 'generico', nome: 'Alimento generico (non bevanda, grasso, formaggio o carne rossa)', tag: 'en:foods' },
+  { id: 'bevanda', nome: 'Bevanda', tag: 'en:beverages' },
+  { id: 'grassi', nome: 'Grassi, oli, frutta secca e semi', tag: 'en:fats' },
+  { id: 'formaggio', nome: 'Formaggio', tag: 'en:cheeses' },
+  { id: 'carne_rossa', nome: 'Carne rossa e salumi', tag: 'en:meats' }
+];
+export const tagDaCategoriaScelta = id => CATEGORIE_SCELTE.find(c => c.id === id)?.tag ?? null;
 export function categoriaSpeciale(tags) {
   const t = new Set(Array.isArray(tags) ? tags : []);
   for (const [nome, lista] of Object.entries(CATEGORIE_SPECIALI)) if (lista.some(x => t.has(x))) return nome;

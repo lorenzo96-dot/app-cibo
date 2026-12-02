@@ -5,7 +5,8 @@ import { apriArchivio, salvaProdotto, cercaProdotti, eliminaProdotto, esisteProd
 import { avviaFoto, preparaFoto, campiTabella, fotoDaSalvare, mancaOra } from './foto_ui.js';
 import { cosaManca, componiScheda } from './foto.js';
 import { calcolaVoto, coloreNutriscore } from './voto.js';
-import { completaDati } from './completa.js';
+import { completaDati, nutriscoreCalcolato } from './completa.js';
+import { CATEGORIE_SCELTE } from './nutriscore.js';
 import { avviaGuida } from './guida_ui.js';
 import { avviaMiaSpesa } from './miaspesa_ui.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
@@ -71,7 +72,7 @@ function mostraScheda(s) {
     + (v.voto === null
       ? `<div class="voto-card senza-voto" id="voto-non-calcolabile"><span><span class="voto-fascia">Voto non calcolabile: manca ${escape(v.mancanti.join(', '))}</span><br><span class="voto-sub">Senza tutti i dati l’app non dà un voto.</span></span></div>`
       : `<div class="voto-card" style="--c:${v.fascia.colore};--t:${COLORE_TESTO[v.fascia.nome] ?? '#111'}" aria-label="Voto ${v.voto} su 100, ${escape(v.fascia.nome)}"><span class="voto-numero">${v.voto}</span><span><span class="voto-fascia">${escape(v.fascia.nome)}</span><br><span class="voto-sub">su 100</span></span></div>`)
-    + `<div class="pastiglie"><span class="pill ${escape(f.stato)}">${escape(FRASE_FODMAP[f.stato] ?? 'FODMAP medio')}</span><span class="pill nutri"><span class="punto" style="background:${nutri.colore}">${escape(nutri.lettera)}</span>Nutri-Score${s.nutriscore_origine === 'calcolato' ? ' <em>calcolato</em>' : ''}</span><span class="pill nova">NOVA ${escape(s.nova)}${s.nova_origine === 'stimato' ? ' <em>stimato</em>' : ''}</span></div>`
+    + `<div class="pastiglie"><span class="pill ${escape(f.stato)}">${escape(FRASE_FODMAP[f.stato] ?? 'FODMAP medio')}</span><span class="pill nutri"><span class="punto" style="background:${nutri.colore}">${escape(nutri.lettera)}</span>Nutri-Score${s.nutriscore_origine === 'calcolato' ? ` <em>calcolato${s.categoria_scelta ? ', categoria scelta da te' : ''}</em>` : ''}</span><span class="pill nova">NOVA ${escape(s.nova)}${s.nova_origine === 'stimato' ? ' <em>stimato</em>' : ''}</span></div>`
     + `<p class="spiega">${escape(righeSpiega(f))}</p>`
     + `<details class="perche"><summary>Perché questo voto</summary><p class="piccolo">${escape(v.motivo)}</p>${motivi}<p class="piccolo">FODMAP stimato dagli ingredienti, non verificato sulla porzione.</p></details>`
     + `<details id="tabella-nutrizionale"><summary>Tabella nutrizionale</summary>${tabellaHtml(s.nutrienti)}</details>`
@@ -82,6 +83,7 @@ function mostraScheda(s) {
   const el = document.createElement('button'); el.type = 'button'; el.id = 'elimina-prodotto'; el.className = 'secondario'; el.textContent = 'Elimina questo prodotto';
   el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);
   for (const f of [s.foto, ...(s.foto_altre ?? [])]) if (f?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = f; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
+  boxCategoria(s);
   const manca = cosaManca(s);
   if (manca.ingredienti || manca.tabella) {
     const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'ingredienti-mancanti';
@@ -97,6 +99,22 @@ function mostraScheda(s) {
     if (s.fonte === 'Open Food Facts') completaFoto(s).catch(() => {});
     await caricaAlternative(s);
   })().catch(() => {});
+}
+// D1419 (155 A): prodotto fuori banca dati con tabella copiata: la categoria la sceglie Lorenzo, nessuna preselezionata, cambiabile.
+function boxCategoria(s) {
+  if (!haNutrienti(s.nutrienti) || (Array.isArray(s.categorie) && s.categorie.length) || s.fonte !== 'foto etichetta') return;
+  const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'categoria-box';
+  const r = nutriscoreCalcolato(s);
+  const frase = s.categoria_scelta ? (r.grado ? '' : `Voto non calcolabile: ${r.motivo}.`) : 'Voto non calcolabile: scegli la categoria del prodotto, serve al calcolo del Nutri-Score.';
+  box.innerHTML = '<label for="categoria-scelta"><strong>Categoria del prodotto</strong></label>'
+    + `<select id="categoria-scelta"><option value="">Scegli…</option>${CATEGORIE_SCELTE.map(c => `<option value="${escape(c.id)}"${s.categoria_scelta === c.id ? ' selected' : ''}>${escape(c.nome)}</option>`).join('')}</select>`
+    + `<p class="piccolo" id="categoria-motivo" role="status">${escape(frase)}</p>`;
+  box.querySelector('select').addEventListener('change', async e => {
+    const agg = { ...s }; if (e.target.value) agg.categoria_scelta = e.target.value; else delete agg.categoria_scelta;
+    if (agg.nutriscore_origine === 'calcolato') { agg.nutriscore = 'non determinabile'; delete agg.nutriscore_origine; }
+    try { await salvaProdotto(db, agg); mostraScheda(agg); await aggiornaArchivio(); } catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }
+  });
+  $('scheda').querySelector('.voto-card').after(box);
 }
 function tabellaHtml(n) {
   if (!haNutrienti(n)) return '<p class="piccolo">Dato mancante: Open Food Facts non ha la tabella nutrizionale di questo prodotto (o è un prodotto salvato prima di questa versione: riaprilo con internet).</p>';

@@ -1,5 +1,5 @@
 // Fase 12 (D1332): recupero dei dati mancanti. Nutri-Score «calcolato» dalla tabella, NOVA «stimato» dagli ingredienti. Mai se il dato c'è già da Open Food Facts.
-import { calcolaNutriscore } from './nutriscore.js';
+import { calcolaNutriscore, tagDaCategoriaScelta } from './nutriscore.js';
 const norm = t => ` ${String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\be\s+(\d{3,4})\b/g, 'e$1').replace(/[^a-z0-9]+/g, ' ').trim()} `;
 // Marcatori NOVA 4 (ingredienti industriali e additivi cosmetici) in italiano, inglese, francese, spagnolo, tedesco.
 const NOVA4 = ['aroma', 'aromi', 'aromatizzant', 'flavour', 'flavor', 'arome', 'aroma natural', 'aromen', 'sciroppo di glucosio', 'sciroppo di fruttosio', 'glucosio fruttosio', 'glucose syrup', 'fructose', 'glucose fructose', 'sirop de glucose', 'jarabe de glucosa', 'glukosesirup', 'maltodestrin', 'maltodextrin', 'destrosio', 'dextrose', 'proteine isolate', 'proteine idrolizzate', 'isolat', 'hydrolys', 'idrolizzat', 'emulsionant', 'emulsifier', 'emulsifiant', 'emulgator', 'lecitin', 'lecithin', 'colorant', 'colouring', 'coloring', 'esaltator', 'flavour enhancer', 'edulcorant', 'sweetener', 'amido modificato', 'modified starch', 'amidon modifie', 'grassi vegetali', 'vegetable fat', 'oli vegetali', 'olio di palma', 'palm oil', 'palm fat', 'stabilizzant', 'addensant', 'gelificant', 'antiossidant', 'conservant', 'preservative', 'acidificant', 'regolator di acidita', 'agente di resa', 'siero di latte in polvere', 'whey powder', 'caseinat', 'polioli', 'sorbitolo', 'maltitolo', 'glucosio', 'glucose', 'fibra di', 'inulina', 'cacao magro', 'burro di cacao in polvere', 'agenti lievitanti', 'raising agent'];
@@ -20,11 +20,23 @@ export function stimaNova(ingredienti) {
 const validoNS = x => /^[A-E]$/.test(String(x ?? '').toUpperCase());
 const validoNova = x => /^[1-4]$/.test(String(x ?? ''));
 // Completa la scheda (modifica l'oggetto). Ritorna true se qualcosa è cambiato.
+// D1419: categoria per il calcolo. Quella di Open Food Facts se c'è; sennò la scelta di Lorenzo (categoria_scelta), mai una categoria presupposta.
+export function tagPerCalcolo(s) {
+  if (Array.isArray(s.categorie) && s.categorie.length) return { tags: s.categorie, scelta: false };
+  const t = tagDaCategoriaScelta(s.categoria_scelta);
+  return { tags: t ? [t] : [], scelta: !!t };
+}
+export function nutriscoreCalcolato(s) {
+  const p = s.nutrienti?.per100; if (!p) return { grado: null, motivo: 'tabella nutrizionale mancante' };
+  const { tags } = tagPerCalcolo(s);
+  if (!tags.length) return { grado: null, motivo: 'categoria non scelta' };
+  return calcolaNutriscore({ energia_kj: p.energia_kj ?? (p.energia_kcal !== null && p.energia_kcal !== undefined ? p.energia_kcal * 4.184 : null), saturi: p.saturi, zuccheri: p.zuccheri, sale: p.sale, fibre: p.fibre, proteine: p.proteine, frutta: p.frutta }, tags);
+}
 export function completaDati(s) {
   let cambiato = false;
+  if (s.nutriscore_origine === 'calcolato' && !(Array.isArray(s.categorie) && s.categorie.length) && !validoNS(nutriscoreCalcolato(s).grado)) { s.nutriscore = 'non determinabile'; delete s.nutriscore_origine; cambiato = true; } // la scelta è cambiata o tolta
   if (!validoNS(s.nutriscore) && s.nutrienti?.per100) {
-    const p = s.nutrienti.per100;
-    const r = calcolaNutriscore({ energia_kj: p.energia_kj ?? (p.energia_kcal !== null && p.energia_kcal !== undefined ? p.energia_kcal * 4.184 : null), saturi: p.saturi, zuccheri: p.zuccheri, sale: p.sale, fibre: p.fibre, proteine: p.proteine, frutta: p.frutta }, s.categorie);
+    const r = nutriscoreCalcolato(s);
     if (r.grado) { s.nutriscore = r.grado; s.nutriscore_origine = 'calcolato'; cambiato = true; }
   }
   if (!validoNova(s.nova)) {

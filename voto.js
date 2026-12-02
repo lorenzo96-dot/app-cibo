@@ -32,7 +32,7 @@ export function calcolaVoto(scheda) {
     return { voto: null, fascia: null, componenti: [], tetti: [], mancanti, motivo: `Voto non calcolabile: manca ${mancanti.join(', ')}.` };
   }
   const stato = FODMAP[scheda?.fodmap?.stato] !== undefined ? scheda.fodmap.stato : 'arancione';
-  const nsEt = scheda?.nutriscore_origine === 'calcolato' ? ' (calcolato dalla tabella)' : '';
+  const nsEt = scheda?.nutriscore_origine === 'calcolato' ? (scheda?.categoria_scelta ? ' (calcolato dalla tabella, categoria scelta da te)' : ' (calcolato dalla tabella)') : '';
   const novaEt = scheda?.nova_origine === 'stimato' ? ' (stimato dagli ingredienti)' : '';
   const componenti = [
     { id: 'fodmap', nome: 'FODMAP', peso: PESI.fodmap, punti: FODMAP[stato], testo: `FODMAP ${NOME_FODMAP[stato]}` },
