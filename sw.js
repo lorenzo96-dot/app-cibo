@@ -1,5 +1,5 @@
-const CACHE = 'app-cibo-static-v37';
-const FILE = ['./', './index.html', './style.css', './app.js', './motore.js', './voto.js', './nutrienti.js', './nutriscore.js', './guida.js', './guida_ui.js', './data/fodmap.json', './completa.js', './alternative.js', './negozi.js', './idoneita.js', './registro.js', './scansione.js', './archivio.js',
+const CACHE = 'app-cibo-static-v38';
+const FILE = ['./', './index.html', './style.css', './app.js', './motore.js', './voto.js', './nutrienti.js', './nutriscore.js', './guida.js', './guida_ui.js', './data/fodmap.json', './completa.js', './alternative.js', './ricerca.js', './negozi.js', './idoneita.js', './registro.js', './scansione.js', './archivio.js',
   './archivio_dati.js', './ocr.js', './offline.js', './miniatura.js', './regole_fodmap.json', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', evento => {
   evento.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILE)).then(() => self.skipWaiting()));

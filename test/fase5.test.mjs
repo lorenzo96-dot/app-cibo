@@ -82,11 +82,11 @@ test('A4 motivo', () => {
 });
 test('A5 nessun candidato: lista vuota', async () => assert.deepEqual(await cercaAlternative(base, regole, finto([[], [], [], []])), []));
 test('A6 errore di rete non rompe', async () => assert.deepEqual(await cercaAlternative(base, regole, async () => { throw new Error('rete'); }), []));
-test('A7 Italia prima, mondo solo se meno di 3', async () => {
+test('A7 (fase 14) solo Italia, una sola ricerca nella categoria piu specifica: la ricerca nel mondo non puo dare prodotti idonei', async () => {
   const f = finto([[hit('2', 'pomodoro', 'a', 1)], [hit('3', 'pomodoro', 'a', 1), hit('4', 'pomodoro', 'b', 1)]]);
   const r = await cercaAlternative(base, regole, f);
-  assert.ok(decodeURIComponent(f.chiamate[0]).includes('en:italy')); assert.ok(!decodeURIComponent(f.chiamate[1]).includes('en:italy'));
-  assert.equal(r.length, 3);
+  assert.equal(f.chiamate.length, 1); assert.ok(decodeURIComponent(f.chiamate[0]).includes('en:italy'));
+  assert.equal(r.length, 1);
 });
 
 import { existsSync } from 'node:fs';

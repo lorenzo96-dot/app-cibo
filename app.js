@@ -8,6 +8,7 @@ import { completaDati } from './completa.js';
 import { avviaGuida } from './guida_ui.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
+import { filtraRisultati, righeNascosti, CAMPI_RICERCA } from './ricerca.js';
 import { registra, leggiRegistro, distinti, inCsv } from './registro.js';
 import { parametroScan, codiceValido, vibra } from './scansione.js';
 
@@ -112,7 +113,7 @@ async function caricaAlternative(s) {
     const t = document.createElement('span');
     const nome = document.createElement('strong'); nome.textContent = `${a.nome}${a.marca ? ' · ' + a.marca : ''}`;
     const voto = document.createElement('span'); voto.className = 'voto-mini'; voto.style.background = a.fascia.colore; voto.textContent = a.voto;
-    const m = document.createElement('span'); m.className = 'piccolo'; m.textContent = ` ${a.fascia.nome}. ${a.motivo}${a.italia ? '' : ' (non risulta venduto in Italia)'}`;
+    const m = document.createElement('span'); m.className = 'piccolo'; m.textContent = ` ${a.fascia.nome}. ${a.motivo}`;
     t.append(nome, document.createElement('br'), voto, m);
     b.append(immagine(a.foto, 'miniatura', ''), t);
     b.addEventListener('click', () => { $('cerca').value = a.codice; cercaCodice(a.codice); window.scrollTo({ top: 0, behavior: 'smooth' }); });
@@ -194,17 +195,20 @@ async function cercaPerNome(q) {
   if (q.length < 2) return;
   const box = $('nome-risultati'); box.replaceChildren(); msg('Ricerca per nome in corso…');
   try {
-    const r = await scarica(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=10&fields=code,product_name,product_name_it,generic_name_it,generic_name,brands,image_front_small_url,image_front_thumb_url`);
+    const r = await scarica(`https://search.openfoodfacts.org/search?q=${encodeURIComponent(q)}&page_size=20&fields=${CAMPI_RICERCA}`);
     if (!r.ok) throw new Error(`Servizio non disponibile (${r.status})`);
     const hits = (await r.json()).hits ?? [];
     if (!hits.length) return msg('Nessun prodotto con questo nome. Prova un altro nome o fotografa l’etichetta.');
-    for (const h of hits.map(normalizzaRisultato)) {
+    const { mostrati, nascosti } = await filtraRisultati(hits, regole, scarica); // fase 14: via i prodotti senza dati per il voto
+    for (const h of mostrati) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
       const testo = document.createElement('span'); testo.textContent = `${h.nome || 'Senza nome'}${h.marca ? ' · ' + h.marca : ''} (${h.codice})`;
       b.append(immagine(h.miniatura, 'miniatura', ''), testo);
       b.addEventListener('click', () => { box.replaceChildren(); cercaCodice(h.codice); });
       box.append(b);
     }
+    if (nascosti) { const riga = document.createElement('p'); riga.className = 'piccolo'; riga.id = 'nome-nascosti'; riga.textContent = righeNascosti(nascosti, mostrati.length); box.append(riga); }
+    if (!mostrati.length) return msg('Nessun prodotto con questo nome ha dati sufficienti per il voto.');
     msg('Scegli il prodotto giusto dall’elenco.');
   } catch (errore) { msg(`Ricerca per nome non riuscita: ${errore.message}. Riprova o usa il codice a barre.`); }
 }
