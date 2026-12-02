@@ -1,7 +1,7 @@
-:root{color-scheme:light dark;--verde:#1b5e4f;--verde-scuro:#12453a;--titolo:#12453a;--sfondo:#f3f6f2;--alto:#dcebe4;--testo:#1c2b27;--tenue:#4a5f58;--linea:#dbe4de;--carta:#fff;--voce:#f3f7f4;--bordo-pulsante:#7a8f86;--rosso-testo:#8a2b24;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--testo);background:var(--sfondo)}
+:root{color-scheme:light;--verde:#1b5e4f;--verde-scuro:#12453a;--titolo:#12453a;--sfondo:#fff;--alto:#fff;--testo:#1c2b27;--tenue:#4a5f58;--linea:#dbe4de;--carta:#fff;--voce:#f3f7f4;--bordo-pulsante:#7a8f86;--rosso-testo:#8a2b24;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--testo);background:var(--sfondo)}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
-body{margin:0;background:linear-gradient(180deg,var(--alto) 0,var(--sfondo) 14rem) no-repeat,var(--sfondo)}
+body{margin:0;background:var(--sfondo)}
 main{max-width:640px;margin:auto;padding:1rem 1rem 3rem}
 [hidden]{display:none!important}
 h1{font-size:2rem;margin:.2rem 0 .2rem;letter-spacing:-.02em;color:var(--titolo)}
@@ -84,11 +84,3 @@ main.vista-guida>section:not(#guida):not(#leggenda){display:none}main.vista-guid
 .non-coperti,.fonti-guida{margin-top:.8rem;border:1px solid var(--linea);border-radius:12px;padding:.5rem .8rem}.conta{margin:.2rem 0}
 .calcolo-box{border:1px solid var(--linea);border-radius:10px;padding:.5rem .7rem;margin:.5rem 0;background:rgba(0,0,0,.02)}.calcolo-box h4{margin:.1rem 0 .4rem;font-size:1rem}.riga-grammi{display:flex;gap:.5rem;align-items:center;margin:.3rem 0}.riga-grammi input{width:6.5rem;padding:.35rem .5rem;font-size:1rem}.lista-calcolo{margin:.2rem 0;padding-left:1.1rem}.discordanza{background:#fff4d6;color:#3a2a00;border-left:4px solid #f2a900;padding:.4rem .6rem;border-radius:6px;font-size:.92rem;margin:.4rem 0}.avviso-dedotto{font-weight:600}.solo-classe{color:#1c2b27}.solo-classe.tipo-calcolato{background:#e3f2e8}.solo-classe.tipo-dedotto{background:#eceff3}.solo-classe.tipo-classe{background:#eef0ef}
 
-/* Tema scuro del telefono (fase 13c): stessi pulsanti leggibili, sfondi scuri, testo chiaro */
-@media (prefers-color-scheme: dark){
-:root{--verde:#1f7a64;--verde-scuro:#16584a;--titolo:#9fdcc8;--sfondo:#101916;--alto:#16261f;--testo:#e6eeea;--tenue:#aebfb7;--linea:#35453e;--carta:#1a2622;--voce:#1f2d28;--bordo-pulsante:#8aa398;--rosso-testo:#ff9d94}
-input,textarea,select{border-color:#6f877c}
-.calcolo-box{background:rgba(255,255,255,.04)}
-.chip-porz[aria-pressed=true]{border-color:#fff}
-.foto-prodotto,.miniatura{background:#fff}
-}

@@ -96,9 +96,8 @@ test('CSS: i pulsanti non selezionati dichiarano un colore proprio e un bordo ch
   const { regola: rd, val: vd } = leggiCss('dark');
   for (const s of ['.schede button', '.preferito']) { const b = hex(vd(rd[s].border ?? '')), bg = hex(vd(rd[s].background ?? '')), fondo = hex(vd(rd['section'].background ?? '')); assert.ok(b && bg && fondo, s); assert.ok(contrasto(b, fondo) >= 3, `${s} bordo scuro ${contrasto(b, fondo).toFixed(2)}`); }
 });
-test('CSS: tema scuro dichiarato (prefers-color-scheme: dark e color-scheme) e testo di pagina leggibile', () => {
-  assert.match(css, /@media\s*\(prefers-color-scheme:\s*dark\)/); assert.match(css, /color-scheme:\s*light dark/);
-  const { regola, val } = leggiCss('dark'); const r = regola[':root'];
+test('CSS: testo di pagina leggibile (il tema scuro automatico e stato tolto in D1355: vedi fase13e.test.mjs)', () => {
+  const { regola, val } = leggiCss('light'); const r = regola[':root'];
   assert.ok(contrasto(hex(val(r['--testo'])), hex(val(r['--sfondo']))) >= 7); assert.ok(contrasto(hex(val(r['--tenue'])), hex(val(r['--sfondo']))) >= 4.5);
   assert.ok(contrasto(hex(val(regola['section'].color ?? r['--testo'])), hex(val(regola['section'].background))) >= 7);
   assert.match(readFileSync(new URL('../index.html', import.meta.url), 'utf8'), /color-scheme/);

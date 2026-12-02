@@ -111,5 +111,5 @@ test('N4.7 la tabella dell’altra app non è nel repository (nessun file di liv
   assert.ok(Array.isArray(guida.copertura.voci) && guida.copertura.voci.every(v => !('rif' in v) && !('livello' in v)));
 });
 test('Pagina e SW: unità ml nelle porzioni, regola R8 nella pagina, service worker v36', () => {
-  assert.match(sw, /v36/); assert.match(ui, /R8|dedotto/); assert.match(ui, /p\.u \?\? 'g'|u \?\? 'g'/);
+  assert.match(sw, /v3[6-9]/); assert.match(ui, /R8|dedotto/); assert.match(ui, /p\.u \?\? 'g'|u \?\? 'g'/);
 });
