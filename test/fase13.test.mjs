@@ -32,7 +32,7 @@ test('F2 ogni voce ha fonte nota con data e data di revisione; nessuna voce senz
     if (a.tipo === 'porzione') for (const p of a.porzioni) assert.ok(['verde', 'giallo', 'rosso'].includes(p.livello));
     else if (a.tipo === 'classe') assert.ok(['alto', 'basso', 'ricco'].includes(a.classe), a.nome);
     else if (a.tipo === 'calcolato') assert.ok(a.calcolo && a.calcolo.contenuti, a.nome);
-    else { assert.equal(a.tipo, 'dedotto', a.nome); assert.ok(a.dedotto && a.dedotto.regola, a.nome); assert.ok(['verde', 'giallo', 'rosso'].includes(a.livello), a.nome); }
+    else { assert.equal(a.tipo, 'dedotto', a.nome); assert.ok(a.dedotto && a.dedotto.regola, a.nome); assert.ok(['verde', 'giallo', 'rosso', 'grigio'].includes(a.livello), a.nome); }
   }
 });
 test('F2 fonti discordanti: il peperone rosso mostra la discordanza fra S1 e S3', () => {
@@ -59,18 +59,17 @@ test('F4 ricerca per nome, sinonimo e senza accenti; filtri', () => {
   assert.ok(cerca(guida, { preferiti: ['A001'], soloPreferiti: true }).length === 1);
   assert.equal(cerca(guida, { testo: 'zzzxxx' }).length, 0);
 });
-test('F4 «per te»: eliminazione, reintroduzione, personalizzazione con tolleranze', () => {
+test('F4 «per te» (fase 13c: senza scelta di fase) con livello e tolleranze per gruppo', () => {
   const aglio = A('Aglio'), carota = A('Carota'), mele = A('Mele'), latte = A('Latte vaccino'), sedano = A('Sedano');
-  assert.equal(perTe(carota, 'eliminazione', {}).stato, 'ok'); assert.equal(perTe(aglio, 'eliminazione', {}).stato, 'evita');
-  assert.equal(perTe(sedano, 'eliminazione', {}).stato, 'attenzione');
-  assert.equal(perTe(latte, 'reintroduzione', { lattosio: 'prova' }).stato, 'prova');
-  assert.equal(perTe(latte, 'reintroduzione', {}).stato, 'evita');
-  assert.equal(perTe(latte, 'personalizzazione', { lattosio: 'si' }).stato, 'ok');
-  assert.equal(perTe(latte, 'personalizzazione', { lattosio: 'no' }).stato, 'evita');
-  assert.equal(perTe(latte, 'personalizzazione', { lattosio: 'parziale' }).stato, 'attenzione');
-  assert.equal(perTe(mele, 'personalizzazione', { fruttosio: 'si', sorbitolo: 'no' }).stato, 'evita');
-  assert.equal(perTe(aglio, 'personalizzazione', {}).stato, 'incerto'); // tolleranza non indicata: mai «ok»
-  assert.equal(perTe(carota, 'personalizzazione', { fruttani: 'no' }).stato, 'ok'); // verde senza gruppi
+  assert.equal(perTe(carota, {}).stato, 'ok'); assert.equal(perTe(aglio, {}).stato, 'evita'); assert.equal(perTe(sedano, {}).stato, 'attenzione');
+  assert.equal(perTe(latte, {}).stato, 'evita');
+  assert.equal(perTe(latte, { lattosio: 'si' }).stato, 'ok');
+  assert.equal(perTe(latte, { lattosio: 'no' }).stato, 'evita');
+  assert.equal(perTe(latte, { lattosio: 'parziale' }).stato, 'attenzione');
+  assert.equal(perTe(mele, { fruttosio: 'si', sorbitolo: 'no' }).stato, 'evita');
+  assert.equal(perTe(carota, { fruttani: 'no' }).stato, 'ok'); // verde senza gruppi
+  assert.equal(perTe(latte, { lattosio: 'prova' }).stato, 'evita'); // valore salvato da una versione vecchia: ignorato
+  assert.doesNotThrow(() => { perTe(latte, null); perTe(latte, undefined); perTe(latte, { lattosio: 42 }); perTe(latte, 'x'); });
 });
 test('F3 nessuna contraddizione con le regole del voto (verde nella guida e rosso nelle regole, o viceversa)', () => {
   const r = coerenzaConRegole(guida, regole);
@@ -79,7 +78,7 @@ test('F3 nessuna contraddizione con le regole del voto (verde nella guida e ross
 });
 test('F5 avviso fisso, sezione in pagina, service worker', () => {
   assert.match(html, /id="guida"/); assert.match(html, /non sostituisce/i); assert.match(app, /guida_ui\.js/);
-  assert.match(sw, /guida\.js/); assert.match(sw, /data\/fodmap\.json/); assert.match(sw, /v34/);
+  assert.match(sw, /guida\.js/); assert.match(sw, /data\/fodmap\.json/); assert.match(sw, /v3[4-9]/);
   assert.match(guida.nota, /non sostituisce dietista o medico/i);
 });
 test('Fomappi non copiato: nessuna menzione dell’elenco nei dati', () => { assert.ok(!/fomappi/i.test(JSON.stringify(guida))); });

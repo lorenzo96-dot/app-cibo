@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { livelloStandard, calcolaLivello, verificaCalcoli, coerenzaConRegole, piuPrudente } from '../guida.js';
+import { livelloStandard, calcolaLivello, verificaCalcoli, coerenzaConRegole, piuPrudente, livelloPerRegole } from '../guida.js';
 const guida = JSON.parse(readFileSync(new URL('../data/fodmap.json', import.meta.url)));
 const regole = JSON.parse(readFileSync(new URL('../regole_fodmap.json', import.meta.url))).regole;
 const ui = readFileSync(new URL('../guida_ui.js', import.meta.url), 'utf8');
@@ -53,17 +53,17 @@ test('C2 tipi di voce dichiarati e numerosi: calcolato, porzione, classe, dedott
 test('C2 deduzione: regola nota, analogo esistente, livello mai più morbido dell’analogo', () => {
   for (const a of guida.alimenti.filter(x => x.tipo === 'dedotto')) {
     assert.ok(guida.regole_deduzione[a.dedotto.regola], a.nome); assert.ok(['R1', 'R4', 'R5', 'R6', 'R7'].includes(a.dedotto.regola), a.nome);
-    if (['R4', 'R7'].includes(a.dedotto.regola)) { const r = per(a.dedotto.rif_id); assert.ok(r, a.nome); assert.ok(GRADO[a.livello] >= GRADO[livelloStandard(r)], `${a.nome} più morbido di ${r.nome}`); }
-    if (['R4', 'R7'].includes(a.dedotto.regola)) assert.notEqual(a.livello, 'verde', `${a.nome}: un dedotto per analogia non è mai verde (parere ChatGPT)`);
-    if (a.dedotto.regola === 'R1') assert.equal(a.livello, 'verde');
-    if (a.dedotto.regola === 'R6') assert.equal(a.livello, 'verde');
+    if (['R4', 'R7'].includes(a.dedotto.regola)) { const r = per(a.dedotto.rif_id); assert.ok(r, a.nome); assert.ok(GRADO[a.dedotto.stima] >= GRADO[livelloPerRegole(r)], `${a.nome} più morbido di ${r.nome}`); }
+    if (['R4', 'R7'].includes(a.dedotto.regola)) assert.notEqual(a.dedotto.stima, 'verde', `${a.nome}: un dedotto per analogia non è mai verde (parere ChatGPT)`);
+    if (a.dedotto.regola === 'R1') assert.equal(a.dedotto.stima, 'verde');
+    if (a.dedotto.regola === 'R6') assert.equal(a.dedotto.stima, 'verde');
   }
 });
 test('C1 mai ammorbidire: calcolo alto o livello Monash alto non diventano più bassi', () => {
   for (const a of guida.alimenti.filter(x => x.calcolo)) {
     const c = a.calcolo, l = livelloStandard(a), mon = a.tipo === 'porzione' ? a.porzioni[0].livello : a.confronto?.monash;
     if (c.sul_rif.livello === 'rosso' && a.tipo !== 'porzione') assert.equal(l, 'rosso', a.nome);
-    if (mon) assert.ok(GRADO[l] >= GRADO[mon], a.nome);
+    if (mon && !c.completo) assert.ok(GRADO[l] >= GRADO[mon], a.nome); // fase 13c (Per te 117): il calcolo completo prevale su Monash
     if (!c.completo && !mon && c.sul_rif.livello !== 'rosso') assert.notEqual(l, 'verde', `${a.nome}: calcolo parziale non basta per «basso»`);
   }
 });
@@ -101,7 +101,7 @@ test('C5b nessuna contraddizione con le regole del voto dopo le nuove voci', () 
   const r = coerenzaConRegole(guida, regole); assert.deepEqual(r.contraddizioni, [], JSON.stringify(r.contraddizioni)); assert.ok(r.confrontate >= 8);
 });
 test('C6 pagina: blocco di calcolo, tipi marcati e service worker v34', () => {
-  assert.match(ui, /bloccoCalcolo/); assert.match(ui, /Come si calcola/); assert.match(ui, /dedotto/); assert.match(sw, /v34/);
+  assert.match(ui, /bloccoCalcolo/); assert.match(ui, /Come si calcola/); assert.match(ui, /dedotto/); assert.match(sw, /v3[4-9]/);
 });
 test('frasi di salute: avviso fisso e nessuna promessa di cura', () => {
   assert.match(guida.nota, /non sostituisce dietista o medico/i);

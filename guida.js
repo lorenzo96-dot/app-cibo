@@ -1,5 +1,5 @@
 // Fase 13 (D1336): guida agli alimenti per la dieta low FODMAP. Dati in data/fodmap.json (solo fonti lette, ogni voce con fonte e data). Criteri: work/app-cibo-fase13-20261202/CRITERI.md.
-// Logica pura, senza pagina: ricerca, filtri, semaforo per porzione, «per te» secondo fase e tolleranze, coerenza con le regole del voto.
+// Logica pura, senza pagina: ricerca, filtri, semaforo per porzione, «per te» secondo le tolleranze, coerenza con le regole del voto.
 export const norm = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const CLASSE = { alto: 'rosso', basso: 'verde', ricco: 'giallo' };
 export const livelloStandard = a => a.livello ?? (a.tipo === 'porzione' ? (a.porzioni[0]?.livello ?? 'giallo') : (CLASSE[a.classe] ?? 'giallo'));
@@ -24,26 +24,27 @@ export function calcolaLivello(guida, calcolo, g) {
   const gruppo = chiavi.reduce((m, k) => (r[k] > r[m] ? k : m)), x = r[gruppo];
   return { livello: x >= 1 - 1e-9 ? 'rosso' : x >= banda ? 'giallo' : 'verde', rapporto: Math.round(x * 1000) / 1000, gruppo, rapporti: r };
 }
-export const FASI = [['eliminazione', 'Eliminazione'], ['reintroduzione', 'Reintroduzione'], ['personalizzazione', 'Personalizzazione']];
-const BASE = { verde: ['ok', 'Basso in FODMAP.'], giallo: ['attenzione', 'Livello medio o non indicato: dipende dalla porzione.'], rosso: ['evita', 'Alto in FODMAP.'] };
-// Stato «per te»: 'ok' | 'attenzione' | 'evita' | 'prova' | 'incerto'. Mai «ok» per un alimento non basso se la tolleranza dei suoi gruppi non è stata indicata.
-export function perTe(a, fase = 'eliminazione', tolleranze = {}) {
-  const lv = livelloStandard(a); const t = tolleranze ?? {};
-  const base = () => { const [stato, testo] = BASE[lv]; return { stato, testo }; };
-  if (fase === 'reintroduzione') {
-    const prova = a.gruppi.filter(g => t[g] === 'prova');
-    if (prova.length) return { stato: 'prova', testo: `Adatto alla prova di reintroduzione: ${prova.join(', ')}.` };
-    return base();
-  }
-  if (fase === 'personalizzazione') {
-    const no = a.gruppi.filter(g => t[g] === 'no'), parz = a.gruppi.filter(g => t[g] === 'parziale');
-    if (no.length) return { stato: 'evita', testo: `Contiene ${no.join(', ')}: lo hai segnato come non tollerato.` };
-    if (parz.length) return { stato: 'attenzione', testo: `Contiene ${parz.join(', ')}: tollerato solo in parte.` };
-    if (lv === 'verde') return { stato: 'ok', testo: 'Basso in FODMAP.' };
-    if (a.gruppi.length && a.gruppi.every(g => t[g] === 'si')) return { stato: 'ok', testo: 'I suoi FODMAP li hai segnati come tollerati.' };
-    return { stato: 'incerto', testo: 'Tolleranza non indicata per i suoi FODMAP.' };
-  }
-  return base();
+// Fase 13c: livello grigio = voce dedotta (nessun dato proprio). La stima di prima resta in a.dedotto.stima, solo per informazione e per il controllo di coerenza con le regole del voto.
+export const livelloPerRegole = a => a.dedotto?.stima ?? livelloStandard(a);
+export const LIVELLI = ['verde', 'giallo', 'rosso', 'grigio'];
+export const ORDINAMENTI = [['nome', 'Nome (A-Z)'], ['livello', 'Livello (verde, giallo, rosso, grigio)'], ['categoria', 'Categoria'], ['gruppo', 'Gruppo FODMAP'], ['sicurezza', 'Sicurezza del dato (studi, Monash, solo classe, dedotto)']];
+const perNome = (a, b) => a.nome.localeCompare(b.nome, 'it');
+const rangoSicurezza = a => a.tipo === 'calcolato' ? (a.calcolo?.completo ? 0 : 1) : a.tipo === 'porzione' ? 2 : a.tipo === 'classe' ? 3 : 4;
+export function ordina(guida, lista, criterio = 'nome') {
+  const gr = Object.keys(guida.gruppi), cat = guida.categorie.map(c => c.id);
+  const chiave = { livello: a => LIVELLI.indexOf(livelloStandard(a)), categoria: a => { const i = cat.indexOf(a.categoria); return i < 0 ? 99 : i; }, gruppo: a => a.gruppi.length ? Math.min(...a.gruppi.map(g => { const i = gr.indexOf(g); return i < 0 ? 98 : i; })) : 99, sicurezza: rangoSicurezza }[criterio];
+  return [...lista].sort(chiave ? (a, b) => chiave(a) - chiave(b) || perNome(a, b) : perNome);
+}
+const BASE = { grigio: ['incerto', 'Livello dedotto, non misurato: non confermato.'], verde: ['ok', 'Basso in FODMAP.'], giallo: ['attenzione', 'Livello medio o non indicato: dipende dalla porzione.'], rosso: ['evita', 'Alto in FODMAP.'] };
+// Stato «per te»: 'ok' | 'attenzione' | 'evita' | 'incerto'. Fase 13c: nessuna scelta di fase (Lorenzo 02/12); valgono il livello e le tolleranze per gruppo segnate dall'utente (valori sconosciuti ignorati).
+export function perTe(a, tolleranze = {}) {
+  const lv = livelloStandard(a), t = tolleranze && typeof tolleranze === 'object' ? tolleranze : {}, gr = a.gruppi ?? [];
+  const no = gr.filter(g => t[g] === 'no'), parz = gr.filter(g => t[g] === 'parziale');
+  if (no.length) return { stato: 'evita', testo: `Contiene ${no.join(', ')}: lo hai segnato come non tollerato.` };
+  if (parz.length) return { stato: 'attenzione', testo: `Contiene ${parz.join(', ')}: tollerato solo in parte.` };
+  if (lv === 'verde') return { stato: 'ok', testo: 'Basso in FODMAP.' };
+  if (gr.length && gr.every(g => t[g] === 'si')) return { stato: 'ok', testo: 'I suoi FODMAP li hai segnati come tollerati.' };
+  const [stato, testo] = BASE[lv] ?? BASE.grigio; return { stato, testo };
 }
 export function cerca(guida, f = {}) {
   const q = norm(f.testo);
@@ -54,10 +55,10 @@ export function cerca(guida, f = {}) {
     if (f.livello && livelloStandard(a) !== f.livello) return false;
     if (f.tipo && a.tipo !== f.tipo) return false;
     if (f.soloPreferiti && !(f.preferiti ?? []).includes(a.id)) return false;
-    if (f.soloPerTe && perTe(a, f.fase, f.tolleranze).stato !== 'ok') return false;
+    if (f.soloPerTe && perTe(a, f.tolleranze).stato !== 'ok') return false;
     return true;
   });
-  return r.sort((a, b) => a.nome.localeCompare(b.nome, 'it'));
+  return ordina(guida, r, f.ordine);
 }
 export function scheda(guida, a) {
   return { nome: a.nome, livello: livelloStandard(a), tipo: a.tipo, classe: a.classe, porzioni: a.porzioni, calcolo: a.calcolo, dedotto: a.dedotto, confronto: a.confronto, calcolo_nota: a.calcolo_nota, gruppi: a.gruppi.map(g => guida.gruppi[g]), nota: a.nota, rivista: a.rivista,
@@ -73,7 +74,7 @@ export function coerenzaConRegole(guida, regole) {
       const trovato = termini.find(t => nomi.some(n => ` ${n} `.includes(` ${t} `)));
       if (!trovato) continue;
       confrontate++;
-      if (r.livello === 'rosso' && livelloStandard(a) === 'verde') contraddizioni.push({ alimento: a.nome, regola: r.id, termine: trovato });
+      if (r.livello === 'rosso' && livelloPerRegole(a) === 'verde') contraddizioni.push({ alimento: a.nome, regola: r.id, termine: trovato });
     }
   }
   return { contraddizioni, confrontate };
@@ -87,9 +88,10 @@ export function verificaCalcoli(guida) {
     const c = a.calcolo, ric = calcolaLivello(guida, c, c.rif_g);
     if (ric.livello !== c.sul_rif.livello) errori.push({ id: a.id, nome: a.nome, cosa: 'livello al rif', salvato: c.sul_rif.livello, ricalcolato: ric.livello });
     for (const p of c.porzioni) { const r2 = calcolaLivello(guida, c, p.g); if (r2.livello !== p.livello) errori.push({ id: a.id, nome: a.nome, cosa: `porzione ${p.g} g`, salvato: p.livello, ricalcolato: r2.livello }); }
+    // Fase 13c (Per te 117): studi con misure (calcolo completo) prima di Monash; calcolo parziale solo se dice «alto»; poi Monash; poi grigio.
     let atteso;
-    if (a.tipo === 'porzione') { const p0 = a.porzioni[0], l0 = calcolaLivello(guida, c, p0.g).livello; atteso = piuPrudente(p0.livello, (c.completo || l0 === 'rosso') ? l0 : null); }
-    else { const eff = (c.completo || ric.livello === 'rosso') ? ric.livello : null, mon = a.confronto?.monash ?? null; atteso = (eff || mon) ? piuPrudente(eff, mon) : 'giallo'; }
+    if (a.tipo === 'porzione') { const p0 = a.porzioni[0], l0 = calcolaLivello(guida, c, p0.g).livello; atteso = (c.completo || l0 === 'rosso') ? l0 : p0.livello; }
+    else { const mon = a.confronto?.monash ?? CLASSE[a.classe] ?? null; atteso = c.completo ? ric.livello : ric.livello === 'rosso' ? 'rosso' : (mon ?? 'giallo'); }
     if (atteso !== livelloStandard(a)) errori.push({ id: a.id, nome: a.nome, cosa: 'livello mostrato', salvato: livelloStandard(a), ricalcolato: atteso });
   }
   return errori;

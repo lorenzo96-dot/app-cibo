@@ -1,7 +1,7 @@
 {
  "versione": "2.0",
  "revisione": "2026-12-02",
- "nota": "Guida informativa agli alimenti per la dieta low FODMAP. Tre tipi di voce, sempre dichiarati: «calcolato» (composizione dalla letteratura e soglie per porzione pubblicate), «solo classe» o porzione dell’elenco pubblico Monash, «dedotto» (regola scritta o alimento analogo). Non è una copia di altre app. Non sostituisce dietista o medico.",
+ "nota": "Guida informativa agli alimenti per la dieta low FODMAP. Tre tipi di voce, sempre dichiarati: «calcolato» (composizione dalla letteratura e soglie per porzione pubblicate), «solo classe» o porzione dell’elenco pubblico Monash, «dedotto» (regola scritta o alimento analogo). Non è una copia di altre app. Non sostituisce dietista o medico. Le voci dedotte sono grigie: il livello non e misurato ne confermato.",
  "fonti": {
   "S1": {
    "testo": "Monash University, «High and low FODMAP foods» (elenco di esempio per categoria; la pagina non indica una data, nel piè di pagina «Copyright 2019»)",
@@ -8528,9 +8528,9 @@
    "confronto": {
     "monash_id": "A097",
     "monash": "rosso",
-    "discordanza": "calcolo verde (rapporto 0.625 su lattosio) contro Monash rosso; mostrato il più prudente: rosso"
+    "discordanza": "calcolo completo verde (rapporto 0.625 su lattosio) contro Monash rosso; per la regola delle fonti (studi con misure prima di Monash, decisione di Lorenzo 02/12/2026) vale il calcolo: verde alla porzione standard"
    },
-   "livello": "rosso"
+   "livello": "verde"
   },
   {
    "id": "C043",
@@ -8783,15 +8783,9 @@
    "confronto": {
     "monash_id": "A098",
     "monash": "rosso",
-    "discordanza": "calcolo verde (rapporto 0.35 su lattosio) contro Monash rosso; mostrato il più prudente: rosso",
-    "rif_opposti": [
-     {
-      "nome": "Mozzarella",
-      "rif": "verde"
-     }
-    ]
+    "discordanza": "calcolo completo verde (rapporto 0.35 su lattosio) contro Monash rosso; per la regola delle fonti (studi con misure prima di Monash, decisione di Lorenzo 02/12/2026) vale il calcolo: verde alla porzione standard"
    },
-   "livello": "rosso"
+   "livello": "verde"
   },
   {
    "id": "C047",
@@ -8847,9 +8841,9 @@
    "confronto": {
     "monash_id": "A098",
     "monash": "rosso",
-    "discordanza": "calcolo verde (rapporto 0.2 su lattosio) contro Monash rosso; mostrato il più prudente: rosso"
+    "discordanza": "calcolo completo verde (rapporto 0.2 su lattosio) contro Monash rosso; per la regola delle fonti (studi con misure prima di Monash, decisione di Lorenzo 02/12/2026) vale il calcolo: verde alla porzione standard"
    },
-   "livello": "rosso"
+   "livello": "verde"
   },
   {
    "id": "C048",
@@ -9455,13 +9449,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -9476,13 +9471,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "edulcorante intenso, usato in milligrammi, non è un carboidrato fermentabile"
+    "spiegazione": "edulcorante intenso, usato in milligrammi, non è un carboidrato fermentabile",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -9496,13 +9492,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -9517,7 +9514,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttosio"
    ],
@@ -9525,7 +9522,8 @@
     "regola": "R4",
     "rif_id": "A148",
     "rif_nome": "Sciroppo di glucosio-fruttosio",
-    "spiegazione": "sciroppo ricco di fruttosio"
+    "spiegazione": "sciroppo ricco di fruttosio",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. sciroppo ricco di fruttosio.",
    "fonti": [
@@ -9539,7 +9537,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "sorbitolo"
    ],
@@ -9547,7 +9545,8 @@
     "regola": "R4",
     "rif_id": "A079",
     "rif_nome": "Pesche",
-    "spiegazione": "stessa famiglia delle pesche (drupacee)"
+    "spiegazione": "stessa famiglia delle pesche (drupacee)",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa famiglia delle pesche (drupacee).",
    "fonti": [
@@ -9561,13 +9560,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -9581,13 +9581,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "amido = polimero del glucosio, nessun FODMAP"
+    "spiegazione": "amido = polimero del glucosio, nessun FODMAP",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -9601,13 +9602,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "amido = polimero del glucosio, nessun FODMAP"
+    "spiegazione": "amido = polimero del glucosio, nessun FODMAP",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -9621,7 +9623,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttosio"
    ],
@@ -9629,7 +9631,8 @@
     "regola": "R4",
     "rif_id": "A076",
     "rif_nome": "Frutta secca (uvetta, fichi secchi, datteri…)",
-    "spiegazione": "la disidratazione concentra gli zuccheri della frutta"
+    "spiegazione": "la disidratazione concentra gli zuccheri della frutta",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. la disidratazione concentra gli zuccheri della frutta.",
    "fonti": [
@@ -9643,13 +9646,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -9663,13 +9667,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -9684,7 +9689,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttosio"
    ],
@@ -9692,7 +9697,8 @@
     "regola": "R7",
     "rif_id": "A148",
     "rif_nome": "Sciroppo di glucosio-fruttosio",
-    "spiegazione": "bibita zuccherata con sciroppo di glucosio-fruttosio"
+    "spiegazione": "bibita zuccherata con sciroppo di glucosio-fruttosio",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. bibita zuccherata con sciroppo di glucosio-fruttosio.",
    "fonti": [
@@ -9706,13 +9712,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "edulcorante intenso, usato in milligrammi"
+    "spiegazione": "edulcorante intenso, usato in milligrammi",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -9726,13 +9733,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "carne salata, senza carboidrati; controlla gli ingredienti"
+    "spiegazione": "carne salata, senza carboidrati; controlla gli ingredienti",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -9747,13 +9755,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A056",
     "rif_nome": "Barbabietola sott’aceto",
-    "spiegazione": "stessa pianta della barbabietola sott'aceto"
+    "spiegazione": "stessa pianta della barbabietola sott'aceto",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa pianta della barbabietola sott'aceto.",
    "fonti": [
@@ -9767,13 +9776,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A127",
     "rif_nome": "Biscotti e snack",
-    "spiegazione": "snack da cereali"
+    "spiegazione": "snack da cereali",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. snack da cereali.",
    "fonti": [
@@ -9787,7 +9797,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -9795,7 +9805,8 @@
     "regola": "R7",
     "rif_id": "A128",
     "rif_nome": "Muesli con frumento",
-    "spiegazione": "muesli"
+    "spiegazione": "muesli",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. muesli.",
    "fonti": [
@@ -9809,13 +9820,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -9829,13 +9841,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "sale inorganico, nessun carboidrato"
+    "spiegazione": "sale inorganico, nessun carboidrato",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -9849,13 +9862,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A127",
     "rif_nome": "Biscotti e snack",
-    "spiegazione": "farina di frumento"
+    "spiegazione": "farina di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. farina di frumento.",
    "fonti": [
@@ -9869,13 +9883,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -9890,7 +9905,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttosio"
    ],
@@ -9898,7 +9913,8 @@
     "regola": "R4",
     "rif_id": "A063",
     "rif_nome": "Broccolini (solo cimette)",
-    "spiegazione": "stessa pianta dei broccolini"
+    "spiegazione": "stessa pianta dei broccolini",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa pianta dei broccolini.",
    "fonti": [
@@ -9920,7 +9936,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttosio"
    ],
@@ -9928,7 +9944,8 @@
     "regola": "R4",
     "rif_id": "A063",
     "rif_nome": "Broccolini (solo cimette)",
-    "spiegazione": "stessa pianta dei broccolini"
+    "spiegazione": "stessa pianta dei broccolini",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa pianta dei broccolini.",
    "fonti": [
@@ -9942,7 +9959,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttosio"
    ],
@@ -9950,7 +9967,8 @@
     "regola": "R4",
     "rif_id": "A063",
     "rif_nome": "Broccolini (solo cimette)",
-    "spiegazione": "stessa pianta dei broccolini"
+    "spiegazione": "stessa pianta dei broccolini",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa pianta dei broccolini.",
    "fonti": [
@@ -9964,13 +9982,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A058",
     "rif_nome": "Broccolo (testa)",
-    "spiegazione": "stessa pianta del broccolo (testa)"
+    "spiegazione": "stessa pianta del broccolo (testa)",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa pianta del broccolo (testa).",
    "fonti": [
@@ -9987,13 +10006,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "grasso quasi puro, senza lattosio apprezzabile"
+    "spiegazione": "grasso quasi puro, senza lattosio apprezzabile",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10008,13 +10028,14 @@
    "sinonimi": [],
    "categoria": "secca",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A003",
     "rif_nome": "Mandorle con la pelle",
-    "spiegazione": "stessa materia prima delle mandorle"
+    "spiegazione": "stessa materia prima delle mandorle",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa materia prima delle mandorle.",
    "fonti": [
@@ -10030,13 +10051,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A151",
     "rif_nome": "Cioccolato fondente",
-    "spiegazione": "ingrediente del cioccolato fondente"
+    "spiegazione": "ingrediente del cioccolato fondente",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. ingrediente del cioccolato fondente.",
    "fonti": [
@@ -10050,13 +10072,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "infuso senza carboidrati aggiunti"
+    "spiegazione": "infuso senza carboidrati aggiunti",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10071,13 +10094,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "infuso senza carboidrati aggiunti"
+    "spiegazione": "infuso senza carboidrati aggiunti",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10092,13 +10116,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10113,13 +10138,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10133,13 +10159,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10153,13 +10180,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10173,13 +10201,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10194,13 +10223,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10215,13 +10245,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10236,13 +10267,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10257,13 +10289,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10278,13 +10311,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10299,13 +10333,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10320,13 +10355,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10341,13 +10377,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A042",
     "rif_nome": "Cavolo bianco",
-    "spiegazione": "cavolo cappuccio fermentato"
+    "spiegazione": "cavolo cappuccio fermentato",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. cavolo cappuccio fermentato.",
    "fonti": [
@@ -10363,13 +10400,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A042",
     "rif_nome": "Cavolo bianco",
-    "spiegazione": "stessa specie del cavolo cappuccio (Brassica oleracea)"
+    "spiegazione": "stessa specie del cavolo cappuccio (Brassica oleracea)",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa specie del cavolo cappuccio (Brassica oleracea).",
    "fonti": [
@@ -10385,13 +10423,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A054",
     "rif_nome": "Cetriolo",
-    "spiegazione": "cetriolo in salamoia"
+    "spiegazione": "cetriolo in salamoia",
+    "stima": "giallo"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. cetriolo in salamoia.",
    "fonti": [
@@ -10407,13 +10446,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10427,13 +10467,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A113",
     "rif_nome": "Salumi e salsicce",
-    "spiegazione": "salume"
+    "spiegazione": "salume",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. salume.",
    "fonti": [
@@ -10447,13 +10488,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10467,13 +10509,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A151",
     "rif_nome": "Cioccolato fondente",
-    "spiegazione": "cacao e zucchero"
+    "spiegazione": "cacao e zucchero",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. cacao e zucchero.",
    "fonti": [
@@ -10487,13 +10530,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A016",
     "rif_nome": "Mandarino sbucciato",
-    "spiegazione": "agrume della stessa famiglia dei mandarini"
+    "spiegazione": "agrume della stessa famiglia dei mandarini",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. agrume della stessa famiglia dei mandarini.",
    "fonti": [
@@ -10509,13 +10553,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A030",
     "rif_nome": "Cocco fresco (polpa)",
-    "spiegazione": "polpa di cocco essiccata"
+    "spiegazione": "polpa di cocco essiccata",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. polpa di cocco essiccata.",
    "fonti": [
@@ -10529,13 +10574,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10550,13 +10596,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A127",
     "rif_nome": "Biscotti e snack",
-    "spiegazione": "farina di frumento"
+    "spiegazione": "farina di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. farina di frumento.",
    "fonti": [
@@ -10570,7 +10617,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "lattosio"
    ],
@@ -10578,7 +10625,8 @@
     "regola": "R4",
     "rif_id": "A098",
     "rif_nome": "Formaggi freschi molli",
-    "spiegazione": "formaggio fresco molle"
+    "spiegazione": "formaggio fresco molle",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. formaggio fresco molle.",
    "fonti": [
@@ -10600,7 +10648,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "lattosio"
    ],
@@ -10608,7 +10656,8 @@
     "regola": "R4",
     "rif_id": "A098",
     "rif_nome": "Formaggi freschi molli",
-    "spiegazione": "formaggio fresco molle"
+    "spiegazione": "formaggio fresco molle",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. formaggio fresco molle.",
    "fonti": [
@@ -10630,13 +10679,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10650,13 +10700,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10670,7 +10721,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -10678,7 +10729,8 @@
     "regola": "R7",
     "rif_id": "A160",
     "rif_nome": "Marinate e salse con aglio e cipolla",
-    "spiegazione": "di solito con cipolla e aglio"
+    "spiegazione": "di solito con cipolla e aglio",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. di solito con cipolla e aglio.",
    "fonti": [
@@ -10692,13 +10744,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10712,13 +10765,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -10733,13 +10787,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10753,7 +10808,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [
     "polioli"
    ],
@@ -10761,7 +10816,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "poliolo; nelle regole del voto dei prodotti è «arancione» (Monash 20/05/2020)"
+    "spiegazione": "poliolo; nelle regole del voto dei prodotti è «arancione» (Monash 20/05/2020)",
+    "stima": "giallo"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -10775,13 +10831,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -10795,7 +10852,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "gos"
    ],
@@ -10803,7 +10860,8 @@
     "regola": "R4",
     "rif_id": "A114",
     "rif_nome": "Legumi (la maggior parte)",
-    "spiegazione": "legumi con GOS"
+    "spiegazione": "legumi con GOS",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. legumi con GOS.",
    "fonti": [
@@ -10817,7 +10875,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "gos"
    ],
@@ -10825,7 +10883,8 @@
     "regola": "R4",
     "rif_id": "A114",
     "rif_nome": "Legumi (la maggior parte)",
-    "spiegazione": "legumi con GOS"
+    "spiegazione": "legumi con GOS",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. legumi con GOS.",
    "fonti": [
@@ -10839,7 +10898,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "gos"
    ],
@@ -10847,7 +10906,8 @@
     "regola": "R4",
     "rif_id": "A114",
     "rif_nome": "Legumi (la maggior parte)",
-    "spiegazione": "legumi con GOS"
+    "spiegazione": "legumi con GOS",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. legumi con GOS.",
    "fonti": [
@@ -10861,7 +10921,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "gos"
    ],
@@ -10869,7 +10929,8 @@
     "regola": "R4",
     "rif_id": "A114",
     "rif_nome": "Legumi (la maggior parte)",
-    "spiegazione": "legumi con GOS"
+    "spiegazione": "legumi con GOS",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. legumi con GOS.",
    "fonti": [
@@ -10883,13 +10944,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A030",
     "rif_nome": "Cocco fresco (polpa)",
-    "spiegazione": "polpa di cocco essiccata"
+    "spiegazione": "polpa di cocco essiccata",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. polpa di cocco essiccata.",
    "fonti": [
@@ -10903,13 +10965,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C028",
     "rif_nome": "Riso basmati crudo",
-    "spiegazione": "riso macinato"
+    "spiegazione": "riso macinato",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. riso macinato.",
    "fonti": [
@@ -10924,13 +10987,14 @@
    "sinonimi": [],
    "categoria": "secca",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A144",
     "rif_nome": "Castagne",
-    "spiegazione": "castagne macinate"
+    "spiegazione": "castagne macinate",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. castagne macinate.",
    "fonti": [
@@ -10946,13 +11010,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "amido = polimero del glucosio, nessun FODMAP"
+    "spiegazione": "amido = polimero del glucosio, nessun FODMAP",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -10966,7 +11031,7 @@
    "sinonimi": [],
    "categoria": "piatti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -10974,7 +11039,8 @@
     "regola": "R7",
     "rif_id": "A125",
     "rif_nome": "Pane di frumento, segale o orzo",
-    "spiegazione": "pane di frumento"
+    "spiegazione": "pane di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. pane di frumento.",
    "fonti": [
@@ -10988,13 +11054,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "senza carboidrati; controlla gli ingredienti"
+    "spiegazione": "senza carboidrati; controlla gli ingredienti",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11009,13 +11076,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C050",
     "rif_nome": "Cheddar",
-    "spiegazione": "formaggio a pasta dura stagionato"
+    "spiegazione": "formaggio a pasta dura stagionato",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. formaggio a pasta dura stagionato.",
    "fonti": [
@@ -11030,13 +11098,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A102",
     "rif_nome": "Feta",
-    "spiegazione": "formaggio fresco o semistagionato di capra"
+    "spiegazione": "formaggio fresco o semistagionato di capra",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. formaggio fresco o semistagionato di capra.",
    "fonti": [
@@ -11052,13 +11121,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C057",
     "rif_nome": "Gorgonzola",
-    "spiegazione": "erborinato"
+    "spiegazione": "erborinato",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. erborinato.",
    "fonti": [
@@ -11073,13 +11143,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C051",
     "rif_nome": "Emmental",
-    "spiegazione": "stesso tipo"
+    "spiegazione": "stesso tipo",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stesso tipo.",
    "fonti": [
@@ -11094,13 +11165,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A053",
     "rif_nome": "Peperone verde",
-    "spiegazione": "peperone verde"
+    "spiegazione": "peperone verde",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. peperone verde.",
    "fonti": [
@@ -11116,7 +11188,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -11124,7 +11196,8 @@
     "regola": "R4",
     "rif_id": "C013",
     "rif_nome": "Farina di frumento",
-    "spiegazione": "grano di frumento"
+    "spiegazione": "grano di frumento",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. grano di frumento.",
    "fonti": [
@@ -11140,7 +11213,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttosio"
    ],
@@ -11148,7 +11221,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "fruttosio puro = fruttosio in eccesso al 100%"
+    "spiegazione": "fruttosio puro = fruttosio in eccesso al 100%",
+    "stima": "rosso"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -11162,7 +11236,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani",
     "gos"
@@ -11171,7 +11245,8 @@
     "regola": "R7",
     "rif_id": "C019",
     "rif_nome": "Farro / spelta (crudo)",
-    "spiegazione": "farro"
+    "spiegazione": "farro",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. farro.",
    "fonti": [
@@ -11186,13 +11261,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11207,13 +11283,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11228,7 +11305,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [
     "fruttani",
     "gos"
@@ -11237,7 +11314,8 @@
     "regola": "R4",
     "rif_id": "C025",
     "rif_nome": "Crusca di frumento",
-    "spiegazione": "altra frazione del chicco di frumento"
+    "spiegazione": "altra frazione del chicco di frumento",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. altra frazione del chicco di frumento.",
    "fonti": [
@@ -11252,13 +11330,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C032",
     "rif_nome": "Germogli di soia freschi",
-    "spiegazione": "germogli di leguminose"
+    "spiegazione": "germogli di leguminose",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. germogli di leguminose.",
    "fonti": [
@@ -11273,13 +11352,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "non è tra i polioli FODMAP (sorbitolo, mannitolo)"
+    "spiegazione": "non è tra i polioli FODMAP (sorbitolo, mannitolo)",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -11293,13 +11373,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11314,13 +11395,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "carne salata, senza carboidrati"
+    "spiegazione": "carne salata, senza carboidrati",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11335,13 +11417,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A039",
     "rif_nome": "Lattuga",
-    "spiegazione": "insalata a foglia"
+    "spiegazione": "insalata a foglia",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. insalata a foglia.",
    "fonti": [
@@ -11357,7 +11440,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -11365,7 +11448,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "inulina = fruttani al 100%"
+    "spiegazione": "inulina = fruttani al 100%",
+    "stima": "rosso"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -11379,7 +11463,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "polioli"
    ],
@@ -11387,7 +11471,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "poliolo"
+    "spiegazione": "poliolo",
+    "stima": "rosso"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -11401,13 +11486,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A156",
     "rif_nome": "Salsa barbecue",
-    "spiegazione": "salsa di pomodoro zuccherata"
+    "spiegazione": "salsa di pomodoro zuccherata",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. salsa di pomodoro zuccherata.",
    "fonti": [
@@ -11421,13 +11507,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11442,13 +11529,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A146",
     "rif_nome": "Semi di canapa",
-    "spiegazione": "semi di canapa"
+    "spiegazione": "semi di canapa",
+    "stima": "giallo"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. semi di canapa.",
    "fonti": [
@@ -11462,7 +11550,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "lattosio"
    ],
@@ -11470,7 +11558,8 @@
     "regola": "R4",
     "rif_id": "C038",
     "rif_nome": "Latte di capra",
-    "spiegazione": "latte di piccolo ruminante"
+    "spiegazione": "latte di piccolo ruminante",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. latte di piccolo ruminante.",
    "fonti": [
@@ -11485,7 +11574,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "polioli"
    ],
@@ -11493,7 +11582,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "poliolo"
+    "spiegazione": "poliolo",
+    "stima": "rosso"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -11507,13 +11597,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -11527,13 +11618,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -11547,13 +11639,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A020",
     "rif_nome": "Arancia",
-    "spiegazione": "agrume"
+    "spiegazione": "agrume",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. agrume.",
    "fonti": [
@@ -11569,13 +11662,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A020",
     "rif_nome": "Arancia",
-    "spiegazione": "agrume"
+    "spiegazione": "agrume",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. agrume.",
    "fonti": [
@@ -11591,13 +11685,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A090",
     "rif_nome": "Litchi in scatola",
-    "spiegazione": "stesso frutto del litchi in scatola"
+    "spiegazione": "stesso frutto del litchi in scatola",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stesso frutto del litchi in scatola.",
    "fonti": [
@@ -11611,7 +11706,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "polioli"
    ],
@@ -11619,7 +11714,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "poliolo"
+    "spiegazione": "poliolo",
+    "stima": "rosso"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -11633,7 +11729,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "polioli"
    ],
@@ -11641,7 +11737,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "poliolo"
+    "spiegazione": "poliolo",
+    "stima": "rosso"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -11655,13 +11752,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A103",
     "rif_nome": "Burro",
-    "spiegazione": "grasso da spalmare, può contenere latte"
+    "spiegazione": "grasso da spalmare, può contenere latte",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. grasso da spalmare, può contenere latte.",
    "fonti": [
@@ -11677,7 +11775,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttosio"
    ],
@@ -11685,7 +11783,8 @@
     "regola": "R4",
     "rif_id": "A148",
     "rif_nome": "Sciroppo di glucosio-fruttosio",
-    "spiegazione": "sciroppo con fruttosio"
+    "spiegazione": "sciroppo con fruttosio",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. sciroppo con fruttosio.",
    "fonti": [
@@ -11699,13 +11798,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -11719,13 +11819,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A155",
     "rif_nome": "Succo di mirtillo rosso",
-    "spiegazione": "stesso frutto del succo di mirtillo rosso"
+    "spiegazione": "stesso frutto del succo di mirtillo rosso",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stesso frutto del succo di mirtillo rosso.",
    "fonti": [
@@ -11739,13 +11840,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "C050",
     "rif_nome": "Cheddar",
-    "spiegazione": "formaggio a pasta dura"
+    "spiegazione": "formaggio a pasta dura",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. formaggio a pasta dura.",
    "fonti": [
@@ -11760,13 +11862,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11781,13 +11884,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11802,13 +11906,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11823,13 +11928,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11844,13 +11950,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11865,13 +11972,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11886,13 +11994,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11907,13 +12016,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11928,13 +12038,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11949,13 +12060,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11970,13 +12082,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -11991,13 +12104,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -12011,13 +12125,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12032,13 +12147,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "carne salata, senza carboidrati"
+    "spiegazione": "carne salata, senza carboidrati",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12053,7 +12169,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12061,7 +12177,8 @@
     "regola": "R7",
     "rif_id": "A125",
     "rif_nome": "Pane di frumento, segale o orzo",
-    "spiegazione": "frumento e altri cereali"
+    "spiegazione": "frumento e altri cereali",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento e altri cereali.",
    "fonti": [
@@ -12075,13 +12192,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A132",
     "rif_nome": "Pane senza glutine",
-    "spiegazione": "senza glutine"
+    "spiegazione": "senza glutine",
+    "stima": "giallo"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. senza glutine.",
    "fonti": [
@@ -12096,7 +12214,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12104,7 +12222,8 @@
     "regola": "R7",
     "rif_id": "A125",
     "rif_nome": "Pane di frumento, segale o orzo",
-    "spiegazione": "segale"
+    "spiegazione": "segale",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. segale.",
    "fonti": [
@@ -12118,13 +12237,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A131",
     "rif_nome": "Pane di spelta a lievitazione naturale",
-    "spiegazione": "pane a lievitazione naturale di cereale antico"
+    "spiegazione": "pane a lievitazione naturale di cereale antico",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. pane a lievitazione naturale di cereale antico.",
    "fonti": [
@@ -12139,7 +12259,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12147,7 +12267,8 @@
     "regola": "R7",
     "rif_id": "A125",
     "rif_nome": "Pane di frumento, segale o orzo",
-    "spiegazione": "frumento e altri cereali"
+    "spiegazione": "frumento e altri cereali",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento e altri cereali.",
    "fonti": [
@@ -12161,13 +12282,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A132",
     "rif_nome": "Pane senza glutine",
-    "spiegazione": "senza glutine"
+    "spiegazione": "senza glutine",
+    "stima": "giallo"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. senza glutine.",
    "fonti": [
@@ -12182,13 +12304,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
     "rif_id": "A132",
     "rif_nome": "Pane senza glutine",
-    "spiegazione": "senza glutine"
+    "spiegazione": "senza glutine",
+    "stima": "giallo"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. senza glutine.",
    "fonti": [
@@ -12203,7 +12326,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12211,7 +12334,8 @@
     "regola": "R7",
     "rif_id": "A125",
     "rif_nome": "Pane di frumento, segale o orzo",
-    "spiegazione": "pane di frumento"
+    "spiegazione": "pane di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. pane di frumento.",
    "fonti": [
@@ -12225,7 +12349,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "lattosio"
    ],
@@ -12233,7 +12357,8 @@
     "regola": "R4",
     "rif_id": "C040",
     "rif_nome": "Panna da cucina",
-    "spiegazione": "panna da cucina montata"
+    "spiegazione": "panna da cucina montata",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. panna da cucina montata.",
    "fonti": [
@@ -12256,13 +12381,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -12276,7 +12402,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12284,7 +12410,8 @@
     "regola": "R7",
     "rif_id": "A129",
     "rif_nome": "Pasta di frumento",
-    "spiegazione": "farina di frumento"
+    "spiegazione": "farina di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. farina di frumento.",
    "fonti": [
@@ -12300,7 +12427,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12308,7 +12435,8 @@
     "regola": "R7",
     "rif_id": "A129",
     "rif_nome": "Pasta di frumento",
-    "spiegazione": "frumento"
+    "spiegazione": "frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento.",
    "fonti": [
@@ -12324,7 +12452,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12332,7 +12460,8 @@
     "regola": "R7",
     "rif_id": "A129",
     "rif_nome": "Pasta di frumento",
-    "spiegazione": "frumento"
+    "spiegazione": "frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento.",
    "fonti": [
@@ -12348,7 +12477,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12356,7 +12485,8 @@
     "regola": "R7",
     "rif_id": "A129",
     "rif_nome": "Pasta di frumento",
-    "spiegazione": "farina di frumento"
+    "spiegazione": "farina di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. farina di frumento.",
    "fonti": [
@@ -12372,13 +12502,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A046",
     "rif_nome": "Patata",
-    "spiegazione": "patata fritta"
+    "spiegazione": "patata fritta",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. patata fritta.",
    "fonti": [
@@ -12395,13 +12526,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -12415,13 +12547,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -12435,13 +12568,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -12455,13 +12589,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -12475,13 +12610,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12496,13 +12632,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12517,7 +12654,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12525,7 +12662,8 @@
     "regola": "R7",
     "rif_id": "A160",
     "rif_nome": "Marinate e salse con aglio e cipolla",
-    "spiegazione": "di solito con aglio"
+    "spiegazione": "di solito con aglio",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. di solito con aglio.",
    "fonti": [
@@ -12539,7 +12677,7 @@
    "sinonimi": [],
    "categoria": "piatti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12547,7 +12685,8 @@
     "regola": "R7",
     "rif_id": "A125",
     "rif_nome": "Pane di frumento, segale o orzo",
-    "spiegazione": "impasto di frumento"
+    "spiegazione": "impasto di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. impasto di frumento.",
    "fonti": [
@@ -12561,13 +12700,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12582,13 +12722,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12603,13 +12744,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12624,13 +12766,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A020",
     "rif_nome": "Arancia",
-    "spiegazione": "agrume"
+    "spiegazione": "agrume",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. agrume.",
    "fonti": [
@@ -12646,7 +12789,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12654,7 +12797,8 @@
     "regola": "R4",
     "rif_id": "A068",
     "rif_nome": "Porro",
-    "spiegazione": "stessa pianta del porro"
+    "spiegazione": "stessa pianta del porro",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa pianta del porro.",
    "fonti": [
@@ -12678,7 +12822,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12686,7 +12830,8 @@
     "regola": "R7",
     "rif_id": "A032",
     "rif_nome": "Fiocchi d’avena",
-    "spiegazione": "fiocchi d'avena"
+    "spiegazione": "fiocchi d'avena",
+    "stima": "giallo"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. fiocchi d'avena.",
    "fonti": [
@@ -12702,7 +12847,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12710,7 +12855,8 @@
     "regola": "R7",
     "rif_id": "A125",
     "rif_nome": "Pane di frumento, segale o orzo",
-    "spiegazione": "farina di frumento"
+    "spiegazione": "farina di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. farina di frumento.",
    "fonti": [
@@ -12732,13 +12878,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -12752,13 +12899,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "carne salata, senza carboidrati"
+    "spiegazione": "carne salata, senza carboidrati",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12773,13 +12921,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A106",
     "rif_nome": "Latte di soia da proteine di soia",
-    "spiegazione": "proteine di soia isolate"
+    "spiegazione": "proteine di soia isolate",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. proteine di soia isolate.",
    "fonti": [
@@ -12795,13 +12944,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A039",
     "rif_nome": "Lattuga",
-    "spiegazione": "insalata a foglia"
+    "spiegazione": "insalata a foglia",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. insalata a foglia.",
    "fonti": [
@@ -12817,13 +12967,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A021",
     "rif_nome": "Pastinaca",
-    "spiegazione": "radice come la pastinaca"
+    "spiegazione": "radice come la pastinaca",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. radice come la pastinaca.",
    "fonti": [
@@ -12837,13 +12988,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12858,13 +13010,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -12878,13 +13031,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A039",
     "rif_nome": "Lattuga",
-    "spiegazione": "insalata a foglia"
+    "spiegazione": "insalata a foglia",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. insalata a foglia.",
    "fonti": [
@@ -12900,13 +13054,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "edulcorante intenso, usato in milligrammi"
+    "spiegazione": "edulcorante intenso, usato in milligrammi",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -12920,13 +13075,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12941,13 +13097,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -12962,7 +13119,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -12970,7 +13127,8 @@
     "regola": "R7",
     "rif_id": "A160",
     "rif_nome": "Marinate e salse con aglio e cipolla",
-    "spiegazione": "di solito con cipolla e aglio"
+    "spiegazione": "di solito con cipolla e aglio",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. di solito con cipolla e aglio.",
    "fonti": [
@@ -12992,13 +13150,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13013,13 +13172,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13034,7 +13194,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani",
     "gos"
@@ -13043,7 +13203,8 @@
     "regola": "R4",
     "rif_id": "A070",
     "rif_nome": "Cipolla",
-    "spiegazione": "stessa specie della cipolla"
+    "spiegazione": "stessa specie della cipolla",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa specie della cipolla.",
    "fonti": [
@@ -13059,7 +13220,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -13067,7 +13228,8 @@
     "regola": "R4",
     "rif_id": "A071",
     "rif_nome": "Cipollotto",
-    "spiegazione": "come il cipollotto"
+    "spiegazione": "come il cipollotto",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. come il cipollotto.",
    "fonti": [
@@ -13089,13 +13251,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13110,13 +13273,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A039",
     "rif_nome": "Lattuga",
-    "spiegazione": "insalata a foglia"
+    "spiegazione": "insalata a foglia",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. insalata a foglia.",
    "fonti": [
@@ -13132,13 +13296,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "glucosio puro, nessun fruttosio in eccesso"
+    "spiegazione": "glucosio puro, nessun fruttosio in eccesso",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -13152,7 +13317,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [
     "mannitolo"
    ],
@@ -13160,7 +13325,8 @@
     "regola": "R4",
     "rif_id": "A072",
     "rif_nome": "Sedano",
-    "spiegazione": "stessa specie del sedano"
+    "spiegazione": "stessa specie del sedano",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. stessa specie del sedano.",
    "fonti": [
@@ -13174,13 +13340,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -13194,13 +13361,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -13214,13 +13382,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -13234,7 +13403,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "gos"
    ],
@@ -13242,7 +13411,8 @@
     "regola": "R4",
     "rif_id": "C029",
     "rif_nome": "Farina di soia",
-    "spiegazione": "soia matura"
+    "spiegazione": "soia matura",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. soia matura.",
    "fonti": [
@@ -13257,13 +13427,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13278,13 +13449,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13299,7 +13471,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "gos"
    ],
@@ -13307,7 +13479,8 @@
     "regola": "R4",
     "rif_id": "C029",
     "rif_nome": "Farina di soia",
-    "spiegazione": "soia matura"
+    "spiegazione": "soia matura",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. soia matura.",
    "fonti": [
@@ -13330,13 +13503,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A039",
     "rif_nome": "Lattuga",
-    "spiegazione": "insalata a foglia"
+    "spiegazione": "insalata a foglia",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. insalata a foglia.",
    "fonti": [
@@ -13352,7 +13526,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "polioli"
    ],
@@ -13360,7 +13534,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "poliolo"
+    "spiegazione": "poliolo",
+    "stima": "rosso"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -13374,13 +13549,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "carne salata, senza carboidrati"
+    "spiegazione": "carne salata, senza carboidrati",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13395,13 +13571,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A022",
     "rif_nome": "Ananas",
-    "spiegazione": "ananas"
+    "spiegazione": "ananas",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. ananas.",
    "fonti": [
@@ -13415,13 +13592,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A074",
     "rif_nome": "Succo di mela",
-    "spiegazione": "succo di frutta con sorbitolo e fruttosio"
+    "spiegazione": "succo di frutta con sorbitolo e fruttosio",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. succo di frutta con sorbitolo e fruttosio.",
    "fonti": [
@@ -13435,13 +13613,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A057",
     "rif_nome": "Pomodoro in scatola",
-    "spiegazione": "pomodoro"
+    "spiegazione": "pomodoro",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. pomodoro.",
    "fonti": [
@@ -13455,13 +13634,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "edulcorante intenso, usato in milligrammi"
+    "spiegazione": "edulcorante intenso, usato in milligrammi",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -13475,7 +13655,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "sorbitolo"
    ],
@@ -13483,7 +13663,8 @@
     "regola": "R4",
     "rif_id": "A082",
     "rif_nome": "Prugne",
-    "spiegazione": "prugne"
+    "spiegazione": "prugne",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. prugne.",
    "fonti": [
@@ -13497,7 +13678,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "sorbitolo"
    ],
@@ -13505,7 +13686,8 @@
     "regola": "R4",
     "rif_id": "A082",
     "rif_nome": "Prugne",
-    "spiegazione": "prugne"
+    "spiegazione": "prugne",
+    "stima": "rosso"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. prugne.",
    "fonti": [
@@ -13519,13 +13701,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13540,7 +13723,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -13548,7 +13731,8 @@
     "regola": "R7",
     "rif_id": "A129",
     "rif_nome": "Pasta di frumento",
-    "spiegazione": "frumento"
+    "spiegazione": "frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento.",
    "fonti": [
@@ -13564,7 +13748,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -13572,7 +13756,8 @@
     "regola": "R7",
     "rif_id": "A129",
     "rif_nome": "Pasta di frumento",
-    "spiegazione": "frumento"
+    "spiegazione": "frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento.",
    "fonti": [
@@ -13588,13 +13773,14 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A016",
     "rif_nome": "Mandarino sbucciato",
-    "spiegazione": "agrume"
+    "spiegazione": "agrume",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. agrume.",
    "fonti": [
@@ -13610,13 +13796,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A049",
     "rif_nome": "Igname",
-    "spiegazione": "tubero come l'igname"
+    "spiegazione": "tubero come l'igname",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. tubero come l'igname.",
    "fonti": [
@@ -13630,13 +13817,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -13650,13 +13838,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13671,13 +13860,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13692,7 +13882,7 @@
    "sinonimi": [],
    "categoria": "piatti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -13700,7 +13890,8 @@
     "regola": "R7",
     "rif_id": "A129",
     "rif_nome": "Pasta di frumento",
-    "spiegazione": "pasta di frumento"
+    "spiegazione": "pasta di frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. pasta di frumento.",
    "fonti": [
@@ -13716,13 +13907,14 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A134",
     "rif_nome": "Pasta di riso o di mais",
-    "spiegazione": "derivato del mais"
+    "spiegazione": "derivato del mais",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. derivato del mais.",
    "fonti": [
@@ -13737,13 +13929,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13758,13 +13951,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13779,7 +13973,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -13787,7 +13981,8 @@
     "regola": "R7",
     "rif_id": "A160",
     "rif_nome": "Marinate e salse con aglio e cipolla",
-    "spiegazione": "yogurt con aglio"
+    "spiegazione": "yogurt con aglio",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. yogurt con aglio.",
    "fonti": [
@@ -13801,7 +13996,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "fruttani"
    ],
@@ -13809,7 +14004,8 @@
     "regola": "R7",
     "rif_id": "A129",
     "rif_nome": "Pasta di frumento",
-    "spiegazione": "frumento"
+    "spiegazione": "frumento",
+    "stima": "rosso"
    },
    "nota": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta. frumento.",
    "fonti": [
@@ -13825,13 +14021,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13846,13 +14043,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A056",
     "rif_nome": "Barbabietola sott’aceto",
-    "spiegazione": "verdure in salamoia"
+    "spiegazione": "verdure in salamoia",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. verdure in salamoia.",
    "fonti": [
@@ -13866,13 +14064,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A042",
     "rif_nome": "Cavolo bianco",
-    "spiegazione": "cavolo"
+    "spiegazione": "cavolo",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. cavolo.",
    "fonti": [
@@ -13888,13 +14087,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "distillato, senza carboidrati"
+    "spiegazione": "distillato, senza carboidrati",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13909,13 +14109,14 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "distillato, senza carboidrati"
+    "spiegazione": "distillato, senza carboidrati",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -13930,13 +14131,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -13950,7 +14152,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "rosso",
+   "livello": "grigio",
    "gruppi": [
     "polioli"
    ],
@@ -13958,7 +14160,8 @@
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "poliolo"
+    "spiegazione": "poliolo",
+    "stima": "rosso"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -13972,13 +14175,14 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A099",
     "rif_nome": "Latte senza lattosio",
-    "spiegazione": "senza lattosio"
+    "spiegazione": "senza lattosio",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. senza lattosio.",
    "fonti": [
@@ -13995,13 +14199,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -14015,13 +14220,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -14035,13 +14241,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A055",
     "rif_nome": "Zucca kabocha",
-    "spiegazione": "zucca"
+    "spiegazione": "zucca",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. zucca.",
    "fonti": [
@@ -14055,13 +14262,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A055",
     "rif_nome": "Zucca kabocha",
-    "spiegazione": "zucca"
+    "spiegazione": "zucca",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. zucca.",
    "fonti": [
@@ -14075,13 +14283,14 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "giallo",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
     "rif_id": "A055",
     "rif_nome": "Zucca kabocha",
-    "spiegazione": "zucca"
+    "spiegazione": "zucca",
+    "stima": "giallo"
    },
    "nota": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. zucca.",
    "fonti": [
@@ -14095,13 +14304,14 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "saccarosio: glucosio e fruttosio in parti uguali"
+    "spiegazione": "saccarosio: glucosio e fruttosio in parti uguali",
+    "stima": "verde"
    },
    "nota": "Composto definito per costituzione chimica.",
    "fonti": [
@@ -14115,13 +14325,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -14135,13 +14346,14 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": ""
+    "spiegazione": "",
+    "stima": "verde"
    },
    "nota": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
    "fonti": [
@@ -14156,13 +14368,14 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "verde",
+   "livello": "grigio",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
     "rif_id": null,
     "rif_nome": null,
-    "spiegazione": "In quantità d’uso fino a 5 g."
+    "spiegazione": "In quantità d’uso fino a 5 g.",
+    "stima": "verde"
    },
    "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
    "fonti": [
@@ -17296,21 +17509,22 @@
   ],
   "riassunto_confronto": {
    "nomi_confrontati": 433,
-   "uguali": 280,
+   "uguali": 281,
    "adiacenti": 86,
-   "opposti": 16,
+   "opposti": 15,
    "non_confrontabili": 51,
-   "nota": "Confronto con i livelli di una app di riferimento (OCR di un video). Qui solo i casi opposti (rosso contro verde) e i totali; i livelli non si copiano in blocco."
+   "nota": "Confronto con i livelli di una app di riferimento (OCR di un video). Qui solo i casi opposti (rosso contro verde) e i totali; i livelli non si copiano in blocco. Dopo la regola delle fonti (02/12/2026) la mozzarella non e piu fra gli opposti."
   }
  },
  "regole_deduzione": {
   "R1": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
   "R2": "Calcolato dalla composizione in letteratura (formula e soglie in «Come si calcola»).",
   "R3": "Voce dalla classe o dalla porzione dell’elenco pubblico Monash.",
-  "R4": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026.",
+  "R4": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. Il livello mostrato e grigio; la stima e solo informazione.",
   "R5": "Composto definito per costituzione chimica.",
   "R6": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
   "R7": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta.",
   "R0": "Non deducibile: nessuna fonte letta né alimento analogo."
- }
+ },
+ "regola_fonti": "Regola delle fonti (Lorenzo, 02/12/2026): prevalgono sempre gli studi con misure (calcolo completo); altrimenti la fonte piu autorevole (Monash prima di FODMAP Friendly, poi altre); altrimenti il livello e dedotto e si mostra in grigio (la stima resta scritta nella scheda). Il calcolo parziale puo solo dire alto."
 }

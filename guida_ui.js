@@ -1,26 +1,23 @@
-// Fase 13: pagina della guida FODMAP. Logica in guida.js, dati in data/fodmap.json. Tolleranze, fase e preferiti restano sul telefono (localStorage).
-import { cerca, perTe, scheda, livelloStandard, livelloPorzione, calcolaLivello, FASI } from './guida.js';
+// Fase 13: pagina della guida FODMAP. Logica in guida.js, dati in data/fodmap.json. Tolleranze, preferiti e ordine restano sul telefono (localStorage).
+import { cerca, perTe, scheda, livelloStandard, livelloPorzione, calcolaLivello, ORDINAMENTI } from './guida.js';
 const el = (tag, cls, testo) => { const e = document.createElement(tag); if (cls) e.className = cls; if (testo !== undefined) e.textContent = testo; return e; };
 const leggi = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } };
 const salva = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* spazio pieno o navigazione privata: la scelta vale solo per ora */ } };
-const NOME_LIVELLO = { verde: 'basso', giallo: 'medio', rosso: 'alto' };
-const NOME_STATO = { ok: 'Per te: ok', attenzione: 'Per te: attenzione', evita: 'Per te: da evitare', prova: 'Per te: da provare', incerto: 'Per te: da verificare' };
-const TOLLERANZE = [['', 'Non so'], ['si', 'Tollerato'], ['parziale', 'In parte'], ['no', 'Non tollerato'], ['prova', 'Lo sto provando']];
+const NOME_LIVELLO = { verde: 'basso', giallo: 'medio', rosso: 'alto', grigio: 'dedotto' };
+const NOME_STATO = { ok: 'Per te: ok', attenzione: 'Per te: attenzione', evita: 'Per te: da evitare', incerto: 'Per te: da verificare' };
+const TOLLERANZE = [['', 'Non so'], ['si', 'Tollerato'], ['parziale', 'In parte'], ['no', 'Non tollerato']];
 export async function avviaGuida(radice, scarica = fetch) {
   const r = await scarica('./data/fodmap.json'); if (!r.ok) { radice.textContent = 'Guida non disponibile: dati non caricati.'; return; }
   const guida = await r.json();
-  const st = { testo: '', categoria: '', gruppo: '', livello: '', soloPreferiti: false, soloPerTe: false, fase: leggi('guida.fase', 'eliminazione'), tolleranze: leggi('guida.tolleranze', {}), preferiti: leggi('guida.preferiti', []), aperto: null, porzione: {}, grammi: {} };
+  const st = { testo: '', categoria: '', gruppo: '', livello: '', soloPreferiti: false, soloPerTe: false, ordine: (o => ORDINAMENTI.some(x => x[0] === o) ? o : 'nome')(leggi('guida.ordine', 'nome')), tolleranze: leggi('guida.tolleranze', {}), preferiti: leggi('guida.preferiti', []), aperto: null, porzione: {}, grammi: {} };
   radice.replaceChildren();
-  radice.append(el('h2', '', 'Guida FODMAP agli alimenti'), el('p', 'avviso-fisso', 'Guida informativa: non sostituisce dietista o medico. Tutto va letto con la porzione: lo stesso alimento può essere basso, medio o alto, e più alimenti verdi nello stesso pasto si sommano. La fase restrittiva è temporanea (di solito 2-6 settimane), poi si reintroduce e si personalizza: un alimento verde non garantisce l’assenza di sintomi e uno rosso non è da escludere per sempre.'));
-  // fase della dieta
-  const fasi = el('div', 'fasi'); fasi.setAttribute('role', 'group'); fasi.setAttribute('aria-label', 'Fase della dieta');
+  radice.append(el('h2', '', 'Guida FODMAP agli alimenti'), el('p', 'avviso-fisso', 'Guida informativa: non sostituisce dietista o medico. Tutto va letto con la porzione: lo stesso alimento può essere basso, medio o alto, e più alimenti verdi nello stesso pasto si sommano. La dieta low FODMAP è temporanea e va seguita con un dietista: un alimento verde non garantisce l’assenza di sintomi e uno rosso non è da escludere per sempre.'));
   const tol = document.createElement('details'); tol.className = 'tolleranze';
   const lista = el('div', 'elenco-guida'); lista.setAttribute('aria-live', 'polite');
   const conta = el('p', 'piccolo conta');
-  const disegnaFasi = () => { fasi.replaceChildren(...FASI.map(([id, nome]) => { const b = el('button', 'chip-fase' + (st.fase === id ? ' attivo' : ''), nome); b.type = 'button'; b.setAttribute('aria-pressed', String(st.fase === id)); b.addEventListener('click', () => { st.fase = id; salva('guida.fase', id); disegnaFasi(); disegnaTol(); disegna(); }); return b; })); };
   const disegnaTol = () => {
     tol.replaceChildren(el('summary', '', 'Le mie tolleranze (per gruppo FODMAP)'));
-    tol.append(el('p', 'piccolo', st.fase === 'eliminazione' ? 'In eliminazione contano solo i semafori. Le tolleranze servono da reintroduzione in poi.' : 'Segna come reagisci a ogni gruppo: l’elenco «per te» si adatta. Restano solo su questo telefono.'));
+    tol.append(el('p', 'piccolo', 'Segna come reagisci a ogni gruppo: l’elenco «per te» si adatta. Restano solo su questo telefono.'));
     for (const [g, nome] of Object.entries(guida.gruppi)) {
       const riga = el('label', 'riga-tol'); riga.append(el('span', '', nome));
       const s = document.createElement('select'); s.setAttribute('aria-label', `Tolleranza ${nome}`);
@@ -35,10 +32,12 @@ export async function avviaGuida(radice, scarica = fetch) {
   q.addEventListener('input', () => { st.testo = q.value; disegna(); });
   const sel = (etichetta, opzioni, chiave) => { const s = document.createElement('select'); s.setAttribute('aria-label', etichetta); for (const [v, t] of [['', etichetta], ...opzioni]) { const o = el('option', '', t); o.value = v; s.append(o); } s.addEventListener('change', () => { st[chiave] = s.value; disegna(); }); return s; };
   const usate = new Set(guida.alimenti.map(a => a.categoria));
-  form.append(q, sel('Tutte le categorie', guida.categorie.filter(c => usate.has(c.id)).map(c => [c.id, c.nome]), 'categoria'), sel('Ogni gruppo FODMAP', Object.entries(guida.gruppi), 'gruppo'), sel('Ogni livello', [['verde', 'Basso (verde)'], ['giallo', 'Medio (giallo)'], ['rosso', 'Alto (rosso)']], 'livello'), sel('Ogni tipo di voce', [['calcolato', 'Calcolato'], ['porzione', 'Porzioni Monash'], ['classe', 'Solo classe'], ['dedotto', 'Dedotto']], 'tipo'));
+  form.append(q, sel('Tutte le categorie', guida.categorie.filter(c => usate.has(c.id)).map(c => [c.id, c.nome]), 'categoria'), sel('Ogni gruppo FODMAP', Object.entries(guida.gruppi), 'gruppo'), sel('Ogni livello', [['verde', 'Basso (verde)'], ['giallo', 'Medio (giallo)'], ['rosso', 'Alto (rosso)'], ['grigio', 'Dedotto (grigio)']], 'livello'), sel('Ogni tipo di voce', [['calcolato', 'Calcolato'], ['porzione', 'Porzioni Monash'], ['classe', 'Solo classe'], ['dedotto', 'Dedotto']], 'tipo'));
   const spunta = (testo, chiave) => { const l = el('label', 'spunta'); const c = document.createElement('input'); c.type = 'checkbox'; c.addEventListener('change', () => { st[chiave] = c.checked; disegna(); }); l.append(c, ' ' + testo); return l; };
+  const ord = document.createElement('select'); ord.setAttribute('aria-label', 'Ordina per'); for (const [v, t] of ORDINAMENTI) { const o = el('option', '', 'Ordina per: ' + t); o.value = v; if (st.ordine === v) o.selected = true; ord.append(o); }
+  ord.addEventListener('change', () => { st.ordine = ord.value; salva('guida.ordine', st.ordine); disegna(); }); form.append(ord);
   form.append(spunta('Solo i miei preferiti', 'soloPreferiti'), spunta('Solo «per te: ok»', 'soloPerTe'));
-  radice.append(el('h3', '', 'Fase della dieta'), fasi, tol, form, conta, lista);
+  radice.append(tol, form, conta, lista);
   // fase 13b: contenuto per gruppo, porzione libera, soglie e verde massimo
   const NOME_GR = { fruttani: 'Fruttani', gos: 'GOS', fruttosio: 'Fruttosio in eccesso', sorbitolo: 'Sorbitolo', mannitolo: 'Mannitolo', lattosio: 'Lattosio' };
   const NOME_RAPP = { oligosaccaridi: 'oligosaccaridi (fruttani + GOS)', sorbitolo: 'sorbitolo', mannitolo: 'mannitolo', polioli: 'polioli totali', fruttosio: 'fruttosio in eccesso', lattosio: 'lattosio' };
@@ -73,7 +72,7 @@ export async function avviaGuida(radice, scarica = fetch) {
       box.append(sceltaBox, esito); mostra(i0);
       if (a.porzioni.length === 1) box.append(el('p', 'piccolo', 'Per porzioni più grandi la fonte pubblica non dà il livello.'));
     } else if (a.tipo === 'dedotto') {
-      box.append(el('p', 'esito-porzione ' + s.livello, `${NOME_LIVELLO[s.livello][0].toUpperCase() + NOME_LIVELLO[s.livello].slice(1)} in FODMAP (dedotto, senza porzione).`));
+      box.append(el('p', 'esito-porzione ' + s.livello, `Livello dedotto, non misurato (stima: ${NOME_LIVELLO[a.dedotto.stima]}). Nessuna porzione indicata.`));
     } else if (a.tipo === 'classe' || (a.tipo === 'calcolato' && a.classe)) box.append(el('p', 'esito-porzione ' + s.livello, a.classe === 'ricco' ? 'Ricco di FODMAP: livello e porzione non indicati dalla fonte.' : `${NOME_LIVELLO[s.livello][0].toUpperCase() + NOME_LIVELLO[s.livello].slice(1)} in FODMAP (classe dell’elenco pubblico, senza porzione).`));
     if (a.calcolo) box.append(bloccoCalcolo(a));
     if (a.dedotto) {
@@ -86,7 +85,7 @@ export async function avviaGuida(radice, scarica = fetch) {
     if (a.confronto?.nota_parziale) box.append(el('p', 'piccolo', a.confronto.nota_parziale));
     if (a.confronto?.rif_opposti) {
       const alto = a.confronto.rif_opposti.some(x => x.rif === 'rosso');
-      box.append(el('p', 'discordanza', alto ? 'Le fonti forniscono indicazioni discordanti: un’altra app di riferimento lo dà come ALTO. Il livello non è confermato. Durante la fase di eliminazione preferisci alimenti e porzioni con contenuto documentato; valuta la tolleranza individuale durante la reintroduzione, preferibilmente con un dietista.' : 'Un’altra app di riferimento dà questo alimento come basso in FODMAP, mentre qui risulta alto per prudenza (porzione o fonte diversa). Con porzioni piccole può essere diverso.'));
+      box.append(el('p', 'discordanza', alto ? 'Le fonti forniscono indicazioni discordanti: un’altra app di riferimento lo dà come ALTO. Il livello non è confermato. Preferisci alimenti e porzioni con contenuto documentato e valuta la tua tolleranza, preferibilmente con un dietista.' : 'Un’altra app di riferimento dà questo alimento come basso in FODMAP, mentre qui risulta alto per prudenza (porzione o fonte diversa). Con porzioni piccole può essere diverso.'));
     }
     if (s.gruppi.length) box.append(el('p', '', 'Gruppi FODMAP: ' + s.gruppi.join(', ')));
     else box.append(el('p', 'piccolo', 'Gruppi FODMAP: non indicati dalla fonte.'));
@@ -100,7 +99,7 @@ export async function avviaGuida(radice, scarica = fetch) {
     conta.textContent = `${risultati.length} ${risultati.length === 1 ? "alimento" : "alimenti"} su ${guida.alimenti.length}`;
     lista.replaceChildren();
     for (const a of risultati.slice(0, 200)) {
-      const lv = livelloStandard(a); const per = perTe(a, st.fase, st.tolleranze);
+      const lv = livelloStandard(a); const per = perTe(a, st.tolleranze);
       const d = document.createElement('details'); d.className = 'voce-guida'; if (st.aperto === a.id) d.open = true;
       d.addEventListener('toggle', () => { if (d.open) st.aperto = a.id; else if (st.aperto === a.id) st.aperto = null; });
       const sm = el('summary'); const dot = el('span', 'semaforo ' + lv); dot.setAttribute('role', 'img'); dot.setAttribute('aria-label', 'Livello ' + NOME_LIVELLO[lv]);
@@ -112,17 +111,19 @@ export async function avviaGuida(radice, scarica = fetch) {
     }
     if (!risultati.length) lista.append(el('p', 'piccolo', 'Nessun alimento trovato. Se non c’è, la guida non ha una fonte pubblica letta per quell’alimento: vedi «Alimenti non coperti» qui sotto.'));
   }
+  const leg = document.createElement('details'); leg.className = 'legenda-guida'; leg.append(el('summary', '', 'Legenda dei colori'));
+  for (const [lv, testo] of [['verde', 'Verde: basso in FODMAP alla porzione indicata (dato misurato o fonte pubblica).'], ['giallo', 'Giallo: medio o al limite; dipende dalla porzione.'], ['rosso', 'Rosso: alto in FODMAP alla porzione indicata.'], ['grigio', 'Grigio: dedotto. Nessun dato proprio, il livello non è misurato né confermato (la stima è scritta nella scheda).']]) { const r = el('p', 'riga-legenda'); const d = el('span', 'semaforo ' + lv); d.setAttribute('aria-hidden', 'true'); r.append(d, ' ' + testo); leg.append(r); }
   const cc = document.createElement('details'); cc.className = 'come-calcola'; cc.append(el('summary', '', 'Come si calcola e che cosa significano i tipi'));
   const tc = {}; for (const a of guida.alimenti) tc[a.tipo] = (tc[a.tipo] ?? 0) + 1;
   cc.append(el('p', 'piccolo', `Voci: ${guida.alimenti.length} (calcolate ${tc.calcolato ?? 0}, porzioni Monash ${tc.porzione ?? 0}, solo classe ${tc.classe ?? 0}, dedotte ${tc.dedotto ?? 0}).`),
     el('p', 'piccolo', 'Calcolato: contenuto per gruppo FODMAP (g per 100 g) letto in articoli scientifici, moltiplicato per la porzione e confrontato con le soglie per porzione pubblicate (Varney 2017): oligosaccaridi 0,20 g (0,30 g per cereali, legumi, frutta secca), sorbitolo e mannitolo 0,20 g, polioli totali 0,40 g, fruttosio in eccesso 0,15 g, lattosio 1 g. Rosso: sopra la soglia. Giallo: tra il 75% e il 100% (banda prudenziale nostra, non validata clinicamente e non di Monash). Verde: sotto il 75%. Per il fruttosio in eccesso si usa sempre 0,15 g (Varney ammette 0,40 g per frutta e verdura fresche se è l’unico FODMAP: noi restiamo più prudenti).'),
-    el('p', 'piccolo', 'Se mancano gruppi, il calcolo è «parziale»: può dire «alto» ma non basta per dire «basso». Se le fonti non concordano, vale il livello più prudente e la discordanza è scritta nella scheda.'),
-    el('p', 'piccolo', 'Dedotto: nessun dato proprio; il livello viene da una regola scritta o da un alimento analogo ed è sempre marcato.'));
+    el('p', 'piccolo', 'Se mancano gruppi, il calcolo è «parziale»: può dire «alto» ma non basta per dire «basso». Ordine delle fonti: prima gli studi con misure (calcolo completo), poi la fonte più autorevole (Monash), poi il dedotto in grigio. Se le fonti non concordano la discordanza è scritta nella scheda.'),
+    el('p', 'piccolo', 'Dedotto (grigio): nessun dato proprio; la stima viene da una regola scritta o da un alimento analogo, ma il livello mostrato è grigio: non misurato e non confermato.'));
   const ru = el('ul', 'piccolo'); for (const [k, t] of Object.entries(guida.regole_deduzione)) ru.append(el('li', '', `${k}: ${t}`)); cc.append(ru);
   const nc = document.createElement('details'); nc.className = 'non-coperti'; nc.append(el('summary', '', `Alimenti non coperti (${guida.non_coperte.length})`), el('p', 'piccolo', 'Alimenti che ci si aspetta di trovare e per i quali non c’è una fonte pubblica letta. Non sono «sicuri» né «da evitare»: manca il dato. Per questi serve l’app Monash o il dietista.'));
   const ul = el('ul', 'piccolo'); for (const x of guida.non_coperte) ul.append(el('li', '', `${x.alimento}: ${x.motivo}`)); nc.append(ul);
   const fonti = document.createElement('details'); fonti.className = 'fonti-guida'; fonti.append(el('summary', '', 'Fonti usate'));
   const ul2 = el('ul', 'piccolo'); for (const [id, f] of Object.entries(guida.fonti)) { const li = el('li'); const a = document.createElement('a'); a.href = f.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = f.testo; li.append(`${id}: `, a, ` · ${f.data} · letta il ${f.letta}`); ul2.append(li); } fonti.append(ul2, el('p', 'piccolo', `Dati rivisti il ${guida.revisione}. ${guida.nota}`));
-  radice.append(cc, nc, fonti);
-  disegnaFasi(); disegnaTol(); disegna();
+  radice.append(leg, cc, nc, fonti);
+  disegnaTol(); disegna();
 }
