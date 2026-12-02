@@ -7,6 +7,7 @@ import { cosaManca, componiScheda } from './foto.js';
 import { calcolaVoto, coloreNutriscore } from './voto.js';
 import { completaDati, nutriscoreCalcolato } from './completa.js';
 import { CATEGORIE_SCELTE } from './nutriscore.js';
+import { proponiCategoria } from './categoria_auto.js';
 import { avviaGuida } from './guida_ui.js';
 import { avviaMiaSpesa } from './miaspesa_ui.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
@@ -105,10 +106,19 @@ function boxCategoria(s) {
   if (!haNutrienti(s.nutrienti) || (Array.isArray(s.categorie) && s.categorie.length) || s.fonte !== 'foto etichetta') return;
   const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'categoria-box';
   const r = nutriscoreCalcolato(s);
-  const frase = s.categoria_scelta ? (r.grado ? '' : `Voto non calcolabile: ${r.motivo}.`) : 'Voto non calcolabile: scegli la categoria del prodotto, serve al calcolo del Nutri-Score.';
+  const frase = s.categoria_scelta ? (r.grado ? '' : `Nutri-Score non calcolabile: ${r.motivo}.`) : 'Voto non calcolabile: scegli la categoria del prodotto, serve al calcolo del Nutri-Score.';
   box.innerHTML = '<label for="categoria-scelta"><strong>Categoria del prodotto</strong></label>'
     + `<select id="categoria-scelta"><option value="">Scegli…</option>${CATEGORIE_SCELTE.map(c => `<option value="${escape(c.id)}"${s.categoria_scelta === c.id ? ' selected' : ''}>${escape(c.nome)}</option>`).join('')}</select>`
     + `<p class="piccolo" id="categoria-motivo" role="status">${escape(frase)}</p>`;
+  const prop = s.categoria_scelta ? null : proponiCategoria(s.nome, s.ingredienti); // D1424: solo una proposta, mai una scelta
+  if (prop) {
+    const nome = CATEGORIE_SCELTE.find(c => c.id === prop.id)?.nome ?? prop.id;
+    const p = document.createElement('p'); p.id = 'categoria-proposta'; p.className = 'piccolo';
+    p.append(`Categoria proposta: ${nome} (${prop.perche}). `);
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'usa-proposta'; b.className = 'neutro'; b.textContent = 'Usa la proposta';
+    b.addEventListener('click', () => { const sel = box.querySelector('select'); sel.value = prop.id; sel.dispatchEvent(new Event('change')); });
+    p.append(b); box.append(p);
+  }
   box.querySelector('select').addEventListener('change', async e => {
     const agg = { ...s }; if (e.target.value) agg.categoria_scelta = e.target.value; else delete agg.categoria_scelta;
     if (agg.nutriscore_origine === 'calcolato') { agg.nutriscore = 'non determinabile'; delete agg.nutriscore_origine; }

@@ -33,10 +33,9 @@ for (const c of CATEGORIE_SCELTE) {
     const lista = scelto(c.id); assert.ok(lista.length >= 1, 'nessun caso');
     for (const p of lista.slice(0, 40)) {
       const a = inBanca(p), b = fuori(p, c.id); completaDati(a); completaDati(b);
-      assert.equal(b.nutriscore, a.nutriscore, p.code);
-      assert.equal(b.nutriscore_origine, a.nutriscore_origine, p.code);
+      if (c.id === 'generico') { assert.equal(b.nutriscore, a.nutriscore, p.code); assert.equal(b.nutriscore_origine, a.nutriscore_origine, p.code); } // le altre 4 categorie hanno dal 02/12 (D1424) la loro regola: provate in fase17
     }
-    if (c.id !== 'generico') { const b = fuori(lista[0], c.id); completaDati(b); assert.equal(b.nutriscore, 'non determinabile'); assert.match(calcolaNutriscore(per100(lista[0].v), [c.tag]).motivo, /regola propria/); }
+    if (c.id !== 'generico') { const b = fuori(lista[0], c.id); completaDati(b); assert.ok(b.nutriscore === 'non determinabile' || /^[A-E]$/.test(b.nutriscore)); }
     else { const b = fuori(lista[0], c.id); completaDati(b); assert.match(b.nutriscore, /^[A-E]$/); }
   });
 }
@@ -49,7 +48,7 @@ test('nessuna scelta = nessun voto, con il motivo', () => {
 test('cambio di categoria: il grado si ricalcola, mai quello vecchio', () => {
   const p = scelto('generico')[0];
   const b = fuori(p, 'generico'); completaDati(b); assert.equal(b.nutriscore_origine, 'calcolato');
-  b.categoria_scelta = 'formaggio'; completaDati(b); assert.equal(b.nutriscore, 'non determinabile'); assert.equal(b.nutriscore_origine, undefined);
+  b.categoria_scelta = 'bevanda'; completaDati(b); assert.equal(b.nutriscore, 'non determinabile'); assert.equal(b.nutriscore_origine, undefined);
   b.categoria_scelta = 'generico'; completaDati(b); assert.match(b.nutriscore, /^[A-E]$/);
   delete b.categoria_scelta; completaDati(b); assert.equal(b.nutriscore, 'non determinabile');
 });
@@ -77,7 +76,7 @@ test('dati salvati e riletti, export e backup compresi', () => {
   assert.equal(letto.prodotti[0].categoria_scelta, 'bevanda'); assert.equal(letto.prodotti[1].categoria_scelta, 'bevanda');
   const r = structuredClone(letto.prodotti[1]); completaDati(r); assert.equal(r.nutriscore, 'non determinabile');
 });
-test('riga di aiuto per le foto illeggibili e service worker v46', () => {
+test('riga di aiuto per le foto illeggibili e service worker v47', () => {
   assert.match(leggi('index.html'), /Copia testo dall'immagine/);
-  assert.match(leggi('sw.js'), /app-cibo-static-v46/);
+  assert.match(leggi('sw.js'), /app-cibo-static-v47/);
 });

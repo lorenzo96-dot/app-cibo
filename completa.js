@@ -1,5 +1,5 @@
 // Fase 12 (D1332): recupero dei dati mancanti. Nutri-Score «calcolato» dalla tabella, NOVA «stimato» dagli ingredienti. Mai se il dato c'è già da Open Food Facts.
-import { calcolaNutriscore, tagDaCategoriaScelta } from './nutriscore.js';
+import { calcolaNutriscore, tagDaCategoriaScelta, calcolaNutriscoreCategoria, contaDolcificanti, haFruttaOVerdura } from './nutriscore.js';
 const norm = t => ` ${String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\be\s+(\d{3,4})\b/g, 'e$1').replace(/[^a-z0-9]+/g, ' ').trim()} `;
 // Marcatori NOVA 4 (ingredienti industriali e additivi cosmetici) in italiano, inglese, francese, spagnolo, tedesco.
 const NOVA4 = ['aroma', 'aromi', 'aromatizzant', 'flavour', 'flavor', 'arome', 'aroma natural', 'aromen', 'sciroppo di glucosio', 'sciroppo di fruttosio', 'glucosio fruttosio', 'glucose syrup', 'fructose', 'glucose fructose', 'sirop de glucose', 'jarabe de glucosa', 'glukosesirup', 'maltodestrin', 'maltodextrin', 'destrosio', 'dextrose', 'proteine isolate', 'proteine idrolizzate', 'isolat', 'hydrolys', 'idrolizzat', 'emulsionant', 'emulsifier', 'emulsifiant', 'emulgator', 'lecitin', 'lecithin', 'colorant', 'colouring', 'coloring', 'esaltator', 'flavour enhancer', 'edulcorant', 'sweetener', 'amido modificato', 'modified starch', 'amidon modifie', 'grassi vegetali', 'vegetable fat', 'oli vegetali', 'olio di palma', 'palm oil', 'palm fat', 'stabilizzant', 'addensant', 'gelificant', 'antiossidant', 'conservant', 'preservative', 'acidificant', 'regolator di acidita', 'agente di resa', 'siero di latte in polvere', 'whey powder', 'caseinat', 'polioli', 'sorbitolo', 'maltitolo', 'glucosio', 'glucose', 'fibra di', 'inulina', 'cacao magro', 'burro di cacao in polvere', 'agenti lievitanti', 'raising agent'];
@@ -28,9 +28,12 @@ export function tagPerCalcolo(s) {
 }
 export function nutriscoreCalcolato(s) {
   const p = s.nutrienti?.per100; if (!p) return { grado: null, motivo: 'tabella nutrizionale mancante' };
-  const { tags } = tagPerCalcolo(s);
+  const { tags, scelta } = tagPerCalcolo(s);
   if (!tags.length) return { grado: null, motivo: 'categoria non scelta' };
-  return calcolaNutriscore({ energia_kj: p.energia_kj ?? (p.energia_kcal !== null && p.energia_kcal !== undefined ? p.energia_kcal * 4.184 : null), saturi: p.saturi, zuccheri: p.zuccheri, sale: p.sale, fibre: p.fibre, proteine: p.proteine, frutta: p.frutta }, tags);
+  const energia_kj = p.energia_kj ?? (p.energia_kcal !== null && p.energia_kcal !== undefined ? p.energia_kcal * 4.184 : null);
+  // D1424: con la categoria scelta da Lorenzo si applica la regola ufficiale di quella categoria (bevande, grassi, formaggi, carne rossa).
+  if (scelta && s.categoria_scelta !== 'generico') return calcolaNutriscoreCategoria({ energia_kj, grassi: p.grassi, saturi: p.saturi, zuccheri: p.zuccheri, sale: p.sale, fibre: p.fibre, proteine: p.proteine, frutta: p.frutta, dolcificanti: s.categoria_scelta === 'bevanda' ? contaDolcificanti(s.ingredienti) : null, conFrutta: s.categoria_scelta === 'bevanda' && haFruttaOVerdura(s.ingredienti) }, s.categoria_scelta);
+  return calcolaNutriscore({ energia_kj, saturi: p.saturi, zuccheri: p.zuccheri, sale: p.sale, fibre: p.fibre, proteine: p.proteine, frutta: p.frutta }, tags);
 }
 export function completaDati(s) {
   let cambiato = false;

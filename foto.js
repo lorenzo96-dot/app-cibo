@@ -40,6 +40,7 @@ export function componiScheda(base, dati, regole) {
     s.ingredienti = String(dati.ingredienti ?? '').trim();
     s.fodmap = analizzaIngredienti(s.ingredienti, regole);
     if (s.nova_origine === 'stimato') { s.nova = 'non determinabile'; delete s.nova_origine; }
+    if (s.nutriscore_origine === 'calcolato') { s.nutriscore = 'non determinabile'; delete s.nutriscore_origine; } // dipende dagli ingredienti per le bevande (dolcificanti)
   }
   if (manca.tabella && Object.values(dati.valori ?? {}).some(v => v !== null && v !== undefined)) {
     const per100 = { energia_kj: null, frutta: null };
