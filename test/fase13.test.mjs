@@ -16,10 +16,11 @@ test('F1 copertura: almeno 100 alimenti, almeno 30 con porzioni in grammi', () =
 });
 test('F1 lacune della fase 6: ognuna coperta oppure non coperta con motivo, nessuna sparisce', () => {
   const nomi = [...guida.lacune_coperte.map(x => x.lacuna), ...guida.non_coperte.map(x => x.alimento)];
-  assert.equal(new Set(nomi).size, nomi.length);
+  const norm = t => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '');
+  assert.equal(new Set(nomi.map(norm)).size, nomi.length, 'nomi doppi: ' + nomi.filter((n, i) => nomi.findIndex(m => norm(m) === norm(n)) !== i));
   assert.ok(nomi.length >= 45);
   for (const x of guida.non_coperte) assert.ok(x.motivo.length > 10);
-  assert.ok(guida.non_coperte.some(x => x.alimento === 'farro'));
+  assert.ok(guida.lacune_coperte.some(x => x.lacuna === 'farro' && x.nuova_in === '13b'));
   for (const x of guida.lacune_coperte) for (const id of x.voci) assert.ok(guida.alimenti.some(a => a.id === id));
 });
 test('F2 ogni voce ha fonte nota con data e data di revisione; nessuna voce senza fonte', () => {
@@ -29,7 +30,9 @@ test('F2 ogni voce ha fonte nota con data e data di revisione; nessuna voce senz
     assert.ok(a.categoria && guida.categorie.some(c => c.id === a.categoria), a.nome);
     for (const g of a.gruppi) assert.ok(guida.gruppi[g], a.nome);
     if (a.tipo === 'porzione') for (const p of a.porzioni) assert.ok(['verde', 'giallo', 'rosso'].includes(p.livello));
-    else assert.ok(['alto', 'basso', 'ricco'].includes(a.classe), a.nome);
+    else if (a.tipo === 'classe') assert.ok(['alto', 'basso', 'ricco'].includes(a.classe), a.nome);
+    else if (a.tipo === 'calcolato') assert.ok(a.calcolo && a.calcolo.contenuti, a.nome);
+    else { assert.equal(a.tipo, 'dedotto', a.nome); assert.ok(a.dedotto && a.dedotto.regola, a.nome); assert.ok(['verde', 'giallo', 'rosso'].includes(a.livello), a.nome); }
   }
 });
 test('F2 fonti discordanti: il peperone rosso mostra la discordanza fra S1 e S3', () => {
@@ -76,7 +79,7 @@ test('F3 nessuna contraddizione con le regole del voto (verde nella guida e ross
 });
 test('F5 avviso fisso, sezione in pagina, service worker', () => {
   assert.match(html, /id="guida"/); assert.match(html, /non sostituisce/i); assert.match(app, /guida_ui\.js/);
-  assert.match(sw, /guida\.js/); assert.match(sw, /data\/fodmap\.json/); assert.match(sw, /v33/);
+  assert.match(sw, /guida\.js/); assert.match(sw, /data\/fodmap\.json/); assert.match(sw, /v34/);
   assert.match(guida.nota, /non sostituisce dietista o medico/i);
 });
 test('Fomappi non copiato: nessuna menzione dell’elenco nei dati', () => { assert.ok(!/fomappi/i.test(JSON.stringify(guida))); });
