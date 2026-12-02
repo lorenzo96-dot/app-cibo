@@ -18,4 +18,4 @@ test('C2 sfondo del body bianco, senza sfumatura verde', () => {
 test('C3 testo e testo tenue leggibili sul bianco', () => {
   assert.ok(contrasto(v('testo'), '#fff') >= 7); assert.ok(contrasto(v('tenue'), '#fff') >= 4.5);
 });
-test('C4 service worker v39 e manifest bianco', () => { assert.match(sw, /app-cibo-static-v39/); assert.equal(man.background_color.toLowerCase(), '#ffffff'); });
+test('C4 service worker v40 e manifest bianco', () => { assert.match(sw, /app-cibo-static-v40/); assert.equal(man.background_color.toLowerCase(), '#ffffff'); });

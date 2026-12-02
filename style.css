@@ -93,3 +93,4 @@ main.vista-guida>section:not(#guida):not(#miaspesa):not(#leggenda){display:none}
 .voce-spesa{padding:.45rem 0;border-top:1px solid var(--linea);overflow-wrap:anywhere}.riga-nome{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.marca-dedotto{font-size:.75rem;padding:.05rem .45rem;border-radius:999px;background:#eceff1;color:#37474f;border:1px solid #cfd8dc}
 .alt-per{color:var(--titolo);font-weight:600}
 .note-spesa{margin:.4rem 0;padding-left:1.1rem}.ctl{color:#7a4a00}
+.marca-disaccordo{background:#fff3e0;color:#8a4b00;border-color:#ffcc80}

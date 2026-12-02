@@ -17,7 +17,7 @@ export async function avviaMiaSpesa(radice, scarica = fetch) {
   const nav = el('div', 'pasti-nav'); nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', 'Pasto');
   const corpo = el('div', 'pasto-corpo'); let corrente = d.pasti[0].id;
   const voce = (i, cls) => {
-    const v = el('div', `voce-spesa ${cls}`); const t = el('div', 'riga-nome'); t.append(el('strong', '', i.nome)); if (i.dedotto) t.append(el('span', 'marca-dedotto', 'dedotto')); v.append(t, el('span', 'riga-dett', i.motivo));
+    const v = el('div', `voce-spesa ${cls}`); const t = el('div', 'riga-nome'); t.append(el('strong', '', i.nome)); if (i.dedotto) t.append(el('span', 'marca-dedotto', 'dedotto')); if (i.disaccordo) t.append(el('span', 'marca-dedotto marca-disaccordo', 'pareri in disaccordo')); v.append(t, el('span', 'riga-dett', i.motivo));
     if (i.porzione) v.append(el('span', 'riga-dett porz', `Quanto: ${i.porzione}.`));
     if (i.controlla) v.append(el('span', 'riga-dett ctl', `Controlla: ${i.controlla}`));
     if (i.alternative?.length) v.append(el('span', 'riga-dett alt-per', `Cerca: ${i.alternative.join(', ')}.`));

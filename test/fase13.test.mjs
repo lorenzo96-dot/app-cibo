@@ -78,7 +78,7 @@ test('F3 nessuna contraddizione con le regole del voto (verde nella guida e ross
 });
 test('F5 avviso fisso, sezione in pagina, service worker', () => {
   assert.match(html, /id="guida"/); assert.match(html, /non sostituisce/i); assert.match(app, /guida_ui\.js/);
-  assert.match(sw, /guida\.js/); assert.match(sw, /data\/fodmap\.json/); assert.match(sw, /v3[4-9]/);
+  assert.match(sw, /guida\.js/); assert.match(sw, /data\/fodmap\.json/); assert.match(sw, /v(3[4-9]|4[0-9])/);
   assert.match(guida.nota, /non sostituisce dietista o medico/i);
 });
 test('Fomappi non copiato: nessuna menzione dell’elenco nei dati', () => { assert.ok(!/fomappi/i.test(JSON.stringify(guida))); });

@@ -15,6 +15,7 @@ export function verifica(d) {
   for (const p of d.pasti) {
     ok += p.ok.length; li += p.limitare.length; ko += p.ko.length;
     if (p.conteggi.ok !== p.ok.length || p.conteggi.limitare !== p.limitare.length || p.conteggi.ko !== p.ko.length) errori.push(`conteggi del pasto ${p.id}`);
+    for (const e of ['ok', 'ko']) for (const i of p[e]) if (i.disaccordo) errori.push(`${p.id}: «${i.nome}» in disaccordo ma non in «Da limitare»`);
     const note = new Set(p.alternative.map(a => a.nome));
     for (const i of [...p.limitare, ...p.ko]) for (const a of i.alternative ?? []) if (!note.has(a)) errori.push(`${p.id}: alternativa «${a}» non elencata`);
   }

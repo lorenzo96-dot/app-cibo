@@ -20,10 +20,10 @@ test('M4 ogni KO e da limitare ha un motivo; i KO hanno almeno una alternativa; 
 test('M5 le alternative suggerite non sono prodotti già nei OK dello stesso pasto e dicono dove cercare', () => {
   for (const p of d.pasti) { const ok = new Set(p.ok.map(i => i.nome.replace(/\s*\(.*?\)/, '').toLowerCase())); for (const a of p.alternative) { assert.ok(!ok.has(a.nome.toLowerCase()), a.nome); assert.ok(a.dove && a.perche && a.per.length, a.nome); assert.ok(['V', 'D', 'N'].includes(a.guida)); } }
 });
-test('M6 sezione collegata: bottone, sezione, vai(), service worker v39 con i file nuovi', () => {
+test('M6 sezione collegata: bottone, sezione, vai(), service worker v40 con i file nuovi', () => {
   assert.match(html, /id="vai-spesa"[^>]*>La mia spesa</); assert.match(html, /<section id="miaspesa" hidden/);
   assert.match(app, /avviaMiaSpesa/); assert.match(app, /vai\('spesa'\)/);
-  assert.match(sw, /app-cibo-static-v39/); for (const f of ['./miaspesa.js', './miaspesa_ui.js', './data/miaspesa.json']) assert.ok(sw.includes(`'${f}'`), f);
+  assert.match(sw, /app-cibo-static-v40/); for (const f of ['./miaspesa.js', './miaspesa_ui.js', './data/miaspesa.json']) assert.ok(sw.includes(`'${f}'`), f);
   assert.match(css, /:not\(#miaspesa\)/);
 });
 test('M7 il giudizio è onesto: gli OK dedotti sono dichiarati e sommano', () => {
@@ -40,4 +40,12 @@ test('M8 verifica() segnala dati rotti', () => {
   const x = structuredClone(d); x.pasti[0].ok.pop(); assert.ok(verifica(x).length > 0);
   const y = structuredClone(d); y.pasti[0].ko[0].alternative.push('inesistente'); assert.ok(verifica(y).some(e => e.includes('inesistente')));
   assert.deepEqual(verifica(null), ['dati mancanti']);
+});
+test('M10 revisione completa D1365: conteggi del secondo parere e pareri in disaccordo sempre in «Da limitare» con motivo', () => {
+  const r = d.riepilogo, v = r.revisione; assert.equal(v.giusti + v.discutibili + v.sbagliati + v.senza_verdetto, r.analizzati + 0);
+  const dis = d.pasti.flatMap(p => [...p.ok, ...p.limitare, ...p.ko].filter(i => i.disaccordo)); assert.equal(dis.length, r.disaccordo); assert.ok(dis.length > 0);
+  for (const p of d.pasti) for (const i of dis) { if (p.limitare.includes(i)) { assert.ok(i.porzione && i.motivo.length > 20, i.nome); } assert.ok(!p.ok.includes(i) && !p.ko.includes(i), i.nome); }
+  assert.match(d.legenda.disaccordo, /pareri in disaccordo/); assert.match(l('miaspesa_ui.js'), /pareri in disaccordo/);
+  const y = structuredClone(d); const q = y.pasti.flatMap(p => p.ko)[0]; q.disaccordo = true; assert.ok(verifica(y).some(e => e.includes('disaccordo')));
+  assert.ok(!d.pasti.flatMap(p => [...p.limitare, ...p.ko]).some(i => i.alternative.includes('sciroppo di riso')));
 });

@@ -63,7 +63,7 @@ test('R1/R2 pagina e app: registro collegato, pulsante esporta, conteggio, SW v2
   const html = file('index.html'), app = file('app.js'), sw = file('sw.js');
   assert.ok(html.includes('id="esporta-registro"') && html.includes('id="registro-conta"'));
   assert.ok(app.includes("from './registro.js'") && /registra\(/.test(app));
-  assert.ok(/app-cibo-static-v(2[4-9]|3[0-9])/.test(sw) && sw.includes('registro.js'));
+  assert.ok(/app-cibo-static-v(2[4-9]|3[0-9]|4[0-9])/.test(sw) && sw.includes('registro.js'));
 });
 test('R1 un 404 di Open Food Facts è «non trovato», non un errore del servizio', () => {
   const app = file('app.js'); assert.ok(/risposta\.status !== 404/.test(app) && /status === 404 \? \{ status: 0 \}/.test(app));

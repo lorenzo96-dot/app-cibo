@@ -6,19 +6,21 @@
   "I KO e i «da limitare» per i FODMAP valgono nella fase restrittiva della dieta; dopo la reintroduzione contano le tue tolleranze (le segni nella Guida FODMAP).",
   "KO qui vuol dire sconsigliato come abitudine con quel prodotto tipico, non vietato per sempre: leggi sempre l'etichetta.",
   "Senza glutine e senza zucchero non significano low FODMAP: possono contenere inulina, farine di legumi o polioli.",
-  "Per un uso lungo chiedi a un dietista competente in low FODMAP."
+  "Per un uso lungo chiedi a un dietista competente in low FODMAP.",
+  "Tutti i 235 giudizi sono stati riletti da un secondo parere (ChatGPT, 02/12/2026): dove i due pareri non coincidono il prodotto è tra i «Da limitare» con la nota «pareri in disaccordo». Le soglie citate da fonti secondarie non sono verificate."
  ],
- "fonte": "La tua lista della spesa spuntata (235 prodotti analizzati, 4 non alimentari esclusi) letta con la guida FODMAP dell'app (revisione 2026-12-02) e le regole di qualità nutrizionale scritte prima dell'analisi. Per ogni prodotto conta anche l'etichetta: giudizi sulla categoria tipica.",
+ "fonte": "La tua lista della spesa spuntata (235 prodotti analizzati, 4 non alimentari esclusi) letta con la guida FODMAP dell'app (revisione 2026-12-02) e le regole di qualità nutrizionale scritte prima dell'analisi. Per ogni prodotto conta anche l'etichetta: giudizi sulla categoria tipica. Rivisto da un secondo parere (ChatGPT) su tutti i prodotti.",
  "legenda": {
-  "dedotto": "Giudizio senza voce verificata nella guida: alimento semplice (dedotto) o ingredienti tipici. Va letto come indicazione."
+  "dedotto": "Giudizio senza voce verificata nella guida: alimento semplice (dedotto) o ingredienti tipici. Va letto come indicazione.",
+  "disaccordo": "«pareri in disaccordo»: Claude e ChatGPT non sono d'accordo sul giudizio; per prudenza il prodotto è in «Da limitare» e il motivo dice dove stanno le due posizioni."
  },
  "riepilogo": {
   "analizzati": 235,
-  "ok": 70,
+  "ok": 65,
   "ok_dedotti": 31,
-  "ok_verificati": 39,
-  "limitare": 72,
-  "ko": 93,
+  "ok_verificati": 34,
+  "limitare": 88,
+  "ko": 82,
   "fuori_analisi": [
    "tovaglioli e carta da cucina",
    "pellicola e carta forno",
@@ -56,7 +58,7 @@
    },
    {
     "titolo": "Latte e yogurt con lattosio",
-    "testo": "Latte parzialmente scremato e scremato, yogurt bianco e ricotta hanno lattosio alto. Tieni il latte senza lattosio che già compri e passa a yogurt greco naturale e bevande di mandorla o riso.",
+    "testo": "Latte parzialmente scremato e scremato, yogurt bianco e ricotta hanno lattosio alto. Tieni il latte senza lattosio che già compri; lo yogurt greco naturale ha poco lattosio ma al massimo 125 g, oppure scegli yogurt senza lattosio e bevande di mandorla o riso.",
     "prodotti": [
      "latte parzialmente scremato",
      "latte scremato",
@@ -100,7 +102,17 @@
     ],
     "n": 8
    }
-  ]
+  ],
+  "disaccordo": 25,
+  "revisione": {
+   "data": "2026-12-02",
+   "giusti": 104,
+   "discutibili": 104,
+   "sbagliati": 27,
+   "senza_verdetto": 0,
+   "esiti_cambiati": 20,
+   "altre_modifiche": 31
+  }
  },
  "pasti": [
   {
@@ -146,7 +158,7 @@
     {
      "nome": "cereali soffiati di riso o mais",
      "reparto": "Pasta e cereali",
-     "motivo": "Riso e mais sono bassi; scegli quelli senza zucchero né miele aggiunti.",
+     "motivo": "Riso e mais sono bassi; solo cereali soffiati 100% riso o mais, senza zucchero, miele o altri ingredienti aggiunti.",
      "dedotto": true
     },
     {
@@ -164,7 +176,7 @@
     {
      "nome": "caffè in capsule o cialde",
      "reparto": "Colazione",
-     "motivo": "Come il caffè in polvere (dedotto verde).",
+     "motivo": "Come il caffè in polvere (dedotto verde); solo capsule di solo caffè, non aromatizzate né con latte.",
      "dedotto": true
     },
     {
@@ -176,7 +188,7 @@
     {
      "nome": "tè nero",
      "reparto": "Colazione",
-     "motivo": "Infuso semplice, dedotto verde; non troppo carico.",
+     "motivo": "Infuso semplice, dedotto verde; leggero, circa 250 ml (l'infuso molto forte è più a rischio).",
      "dedotto": true
     },
     {
@@ -204,7 +216,7 @@
      "reparto": "Frutta",
      "motivo": "Fragole e mirtilli vanno bene, ma i misti spesso contengono more (polioli).",
      "dedotto": true,
-     "porzione": "Senza more, circa 100 g",
+     "porzione": "Solo fragole e mirtilli; i misti con more o ribes no (la quantità per la miscela non è verificata)",
      "alternative": [
       "lamponi",
       "frutta surgelata"
@@ -233,36 +245,14 @@
      ]
     },
     {
-     "nome": "cornetti freschi",
-     "reparto": "Pane e forno",
-     "motivo": "Frumento, zucchero e grassi saturi; nessuna voce nella guida.",
-     "dedotto": true,
-     "porzione": "1 a settimana, non ogni mattina",
-     "alternative": [
-      "yogurt greco naturale",
-      "fiocchi d'avena"
-     ]
-    },
-    {
      "nome": "granola",
      "reparto": "Pasta e cereali",
      "motivo": "Zuccheri, miele e grassi; di solito Nutri-Score C o D; nessuna voce nella guida.",
      "dedotto": true,
-     "porzione": "30 g, una volta a settimana",
+     "porzione": "30 g solo se in etichetta non ci sono miele, frutta essiccata o inulina; la frequenza settimanale riguarda zuccheri e grassi",
      "alternative": [
       "fiocchi d'avena",
       "fiocchi di quinoa"
-     ]
-    },
-    {
-     "nome": "biscotti secchi",
-     "reparto": "Colazione",
-     "motivo": "Biscotti e snack: classe alta (frumento); ultraprocessati.",
-     "dedotto": false,
-     "porzione": "2-3 biscotti (20 g), non ogni giorno",
-     "alternative": [
-      "biscotti senza glutine",
-      "pane di spelta a lievitazione naturale"
      ]
     },
     {
@@ -294,20 +284,20 @@
      "dedotto": false,
      "porzione": "1 cucchiaino (5-10 g)",
      "alternative": [
-      "sciroppo di riso",
       "banane acerbe"
      ]
     },
     {
      "nome": "tè verde",
      "reparto": "Colazione",
-     "motivo": "Il tè verde intenso è dedotto giallo.",
+     "motivo": "Il blog Monash del 2020 citato nella guida dà il tè verde come low FODMAP; la guida non distingue l'infuso forte, quindi per prudenza resta da limitare.",
      "dedotto": true,
      "porzione": "Infuso breve (2 minuti), 1-2 tazze",
      "alternative": [
       "tisana alla menta piperita",
       "zenzero fresco"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "tisane",
@@ -323,13 +313,11 @@
     {
      "nome": "cacao amaro",
      "reparto": "Colazione",
-     "motivo": "Cacao in polvere dedotto giallo.",
+     "motivo": "Cacao in polvere dedotto giallo nella guida; ChatGPT lo dà basso a 5-8 g (fonte secondaria, non verificata).",
      "dedotto": true,
      "porzione": "1 cucchiaino (5 g)",
-     "alternative": [
-      "sciroppo di riso",
-      "banane acerbe"
-     ]
+     "alternative": [],
+     "disaccordo": true
     },
     {
      "nome": "zucchero",
@@ -338,7 +326,6 @@
      "dedotto": false,
      "porzione": "Al massimo 1 cucchiaino a caffè, pochi al giorno",
      "alternative": [
-      "sciroppo di riso",
       "banane acerbe"
      ]
     },
@@ -374,6 +361,76 @@
       "arrosto di tacchino o pollo",
       "tofu sodo"
      ]
+    },
+    {
+     "nome": "pompelmo",
+     "reparto": "Frutta",
+     "motivo": "Classe alta nella guida (Iacovou 2015); ChatGPT indica una porzione piccola (circa 90-100 g, fonte secondaria non verificata).",
+     "dedotto": false,
+     "alternative": [
+      "banane acerbe",
+      "papaya"
+     ],
+     "porzione": "Al massimo 90 g (circa mezzo pompelmo piccolo); dato non verificato nella guida",
+     "disaccordo": true
+    },
+    {
+     "nome": "uvetta",
+     "reparto": "Frutta",
+     "motivo": "Frutta secca (uvetta, fichi, datteri): classe alta, fruttosio nella guida; ChatGPT cita una porzione piccola verde di circa 13 g (fonte secondaria non verificata).",
+     "dedotto": false,
+     "alternative": [
+      "frutta surgelata",
+      "lamponi"
+     ],
+     "porzione": "13 g (un cucchiaio scarso), solo ogni tanto; dato non verificato",
+     "disaccordo": true
+    },
+    {
+     "nome": "cereali integrali",
+     "reparto": "Pasta e cereali",
+     "motivo": "Categoria mista: crusca e frumento integrale (fruttani) sono da evitare; avena, riso integrale e quinoa vanno bene alle loro porzioni.",
+     "dedotto": true,
+     "alternative": [
+      "fiocchi d'avena",
+      "fiocchi di quinoa"
+     ],
+     "porzione": "Solo fiocchi d'avena (40-50 g), riso integrale o quinoa; mai crusca né frumento integrale"
+    },
+    {
+     "nome": "crema spalmabile alla nocciola",
+     "reparto": "Colazione",
+     "motivo": "Circa metà zucchero, olio di palma e latte in polvere: ultraprocessata. ChatGPT la ritiene da limitare, non KO.",
+     "dedotto": true,
+     "alternative": [
+      "crema di frutta secca 100%",
+      "tahin"
+     ],
+     "porzione": "10-15 g, solo ogni tanto, e leggi che non ci siano altri ingredienti a rischio",
+     "disaccordo": true
+    },
+    {
+     "nome": "miele",
+     "reparto": "Colazione",
+     "motivo": "Fruttosio in eccesso: classe alta nella guida; ChatGPT cita 7 g come porzione verde (fonte secondaria non verificata). È comunque zucchero libero.",
+     "dedotto": false,
+     "alternative": [
+      "banane acerbe"
+     ],
+     "porzione": "Al massimo 1 cucchiaino (7 g), ogni tanto",
+     "disaccordo": true
+    },
+    {
+     "nome": "ricotta",
+     "reparto": "Formaggi",
+     "motivo": "Calcolato rosso nella guida (verde sotto 21 g); ChatGPT ritiene possibile una porzione piccola (20-40 g, fonte secondaria).",
+     "dedotto": false,
+     "alternative": [
+      "ricotta senza lattosio",
+      "formaggio spalmabile senza lattosio"
+     ],
+     "porzione": "20 g (un cucchiaio colmo), con la guida come limite",
+     "disaccordo": true
     }
    ],
    "ko": [
@@ -384,26 +441,6 @@
      "dedotto": false,
      "alternative": [
       "banane acerbe",
-      "lamponi"
-     ]
-    },
-    {
-     "nome": "pompelmo",
-     "reparto": "Frutta",
-     "motivo": "Classe alta nella guida.",
-     "dedotto": false,
-     "alternative": [
-      "banane acerbe",
-      "papaya"
-     ]
-    },
-    {
-     "nome": "uvetta",
-     "reparto": "Frutta",
-     "motivo": "Frutta secca (uvetta, fichi, datteri): classe alta, fruttosio.",
-     "dedotto": false,
-     "alternative": [
-      "frutta surgelata",
       "lamponi"
      ]
     },
@@ -455,16 +492,6 @@
      "alternative": [
       "fiocchi di mais senza glutine",
       "fiocchi d'avena"
-     ]
-    },
-    {
-     "nome": "cereali integrali",
-     "reparto": "Pasta e cereali",
-     "motivo": "Crusca e frumento integrale: fruttani.",
-     "dedotto": true,
-     "alternative": [
-      "fiocchi d'avena",
-      "fiocchi di quinoa"
      ]
     },
     {
@@ -528,26 +555,6 @@
      ]
     },
     {
-     "nome": "crema spalmabile alla nocciola",
-     "reparto": "Colazione",
-     "motivo": "Circa metà zucchero, olio di palma e latte in polvere: ultraprocessata.",
-     "dedotto": true,
-     "alternative": [
-      "crema di frutta secca 100%",
-      "tahin"
-     ]
-    },
-    {
-     "nome": "miele",
-     "reparto": "Colazione",
-     "motivo": "Fruttosio in eccesso: classe alta.",
-     "dedotto": false,
-     "alternative": [
-      "sciroppo di riso",
-      "banane acerbe"
-     ]
-    },
-    {
      "nome": "latte parzialmente scremato",
      "reparto": "Latte e latticini",
      "motivo": "Il latte vaccino ha lattosio alto.",
@@ -598,13 +605,25 @@
      ]
     },
     {
-     "nome": "ricotta",
-     "reparto": "Formaggi",
-     "motivo": "Rosso: verde solo sotto 21 g.",
-     "dedotto": false,
+     "nome": "cornetti freschi",
+     "reparto": "Pane e forno",
+     "motivo": "Frumento: fruttani. Mangiarlo una volta a settimana non riduce i FODMAP di quella porzione (la frequenza conta solo per zuccheri e grassi).",
+     "dedotto": true,
+     "porzione": "1 a settimana, non ogni mattina",
      "alternative": [
-      "ricotta senza lattosio",
-      "formaggio spalmabile senza lattosio"
+      "yogurt greco naturale",
+      "fiocchi d'avena"
+     ]
+    },
+    {
+     "nome": "biscotti secchi",
+     "reparto": "Colazione",
+     "motivo": "Biscotti: classe alta (frumento) e ultraprocessati; la porzione piccola non è verificata. Sconsigliati come abitudine.",
+     "dedotto": false,
+     "porzione": "2-3 biscotti (20 g), non ogni giorno",
+     "alternative": [
+      "biscotti senza glutine",
+      "pane di spelta a lievitazione naturale"
      ]
     }
    ],
@@ -612,10 +631,9 @@
     {
      "nome": "yogurt greco naturale",
      "dove": "Latticini, senza zucchero",
-     "perche": "Verde a 125 g nella guida (150 g è il limite); di solito Nutri-Score A o B.",
+     "perche": "Verde a 125 g nella guida (150 g è il limite); di solito Nutri-Score A o B. Monash tratta lo yogurt in generale come alto; il greco colato ha poco lattosio (calcolo della guida): al massimo 125 g, oppure yogurt senza lattosio.",
      "guida": "V",
      "per": [
-      "cornetti freschi",
       "biscotti ripieni",
       "merendine confezionate",
       "brioche confezionate",
@@ -623,7 +641,8 @@
       "plumcake",
       "yogurt bianco intero",
       "yogurt bianco magro",
-      "yogurt alla frutta"
+      "yogurt alla frutta",
+      "cornetti freschi"
      ]
     },
     {
@@ -632,29 +651,14 @@
      "perche": "Verdi fino a circa 70 g (una porzione abbondante da 159 g è rossa): 40-50 g con noci e fragole.",
      "guida": "V",
      "per": [
-      "cornetti freschi",
-      "cereali da colazione",
-      "cereali integrali",
-      "muesli",
       "granola",
+      "cereali integrali",
+      "cereali da colazione",
+      "muesli",
       "merendine confezionate",
       "brioche confezionate",
-      "plumcake"
-     ]
-    },
-    {
-     "nome": "banane acerbe",
-     "dove": "Frutta",
-     "perche": "Banana poco matura: verde a 100 g nella guida. Matura diventa gialla.",
-     "guida": "V",
-     "per": [
-      "mele",
-      "pompelmo",
-      "datteri o fichi secchi",
-      "miele",
-      "sciroppo d'acero (low FODMAP)",
-      "cacao amaro",
-      "zucchero"
+      "plumcake",
+      "cornetti freschi"
      ]
     },
     {
@@ -663,12 +667,26 @@
      "perche": "Verdi a 60 g nella guida.",
      "guida": "V",
      "per": [
-      "mele",
       "frutti di bosco misti",
-      "uvetta",
       "marmellata",
       "marmellata senza zuccheri aggiunti",
+      "uvetta",
+      "mele",
       "yogurt alla frutta"
+     ]
+    },
+    {
+     "nome": "banane acerbe",
+     "dove": "Frutta",
+     "perche": "Banana poco matura: verde a 100 g nella guida. Matura diventa gialla.",
+     "guida": "V",
+     "per": [
+      "sciroppo d'acero (low FODMAP)",
+      "zucchero",
+      "pompelmo",
+      "miele",
+      "mele",
+      "datteri o fichi secchi"
      ]
     },
     {
@@ -678,10 +696,10 @@
      "guida": "V",
      "per": [
       "frutti di bosco misti",
-      "uvetta",
-      "datteri o fichi secchi",
       "marmellata",
-      "marmellata senza zuccheri aggiunti"
+      "marmellata senza zuccheri aggiunti",
+      "uvetta",
+      "datteri o fichi secchi"
      ]
     },
     {
@@ -697,21 +715,20 @@
      ]
     },
     {
-     "nome": "sciroppo di riso",
-     "dove": "Dolcificanti, biologico",
-     "perche": "Classe bassa nella guida; resta zucchero: poco.",
+     "nome": "fiocchi di quinoa",
+     "dove": "Colazione, biologico",
+     "perche": "Classe bassa nella guida.",
      "guida": "V",
      "per": [
-      "miele",
-      "sciroppo d'acero (low FODMAP)",
-      "cacao amaro",
-      "zucchero"
+      "granola",
+      "cereali integrali",
+      "muesli"
      ]
     },
     {
      "nome": "pane senza glutine",
      "dove": "Reparto senza glutine",
-     "perche": "Classe bassa nella guida; giallo oltre 49 g, quindi circa 1 fetta e mezza.",
+     "perche": "Classe bassa nella guida; giallo oltre 49 g, quindi circa 1 fetta e mezza. Scegli solo prodotti con ingredienti low FODMAP verificati.",
      "guida": "V",
      "per": [
       "pane in cassetta",
@@ -720,25 +737,14 @@
      ]
     },
     {
-     "nome": "fiocchi di quinoa",
-     "dove": "Colazione, biologico",
-     "perche": "Classe bassa nella guida.",
-     "guida": "V",
-     "per": [
-      "cereali integrali",
-      "muesli",
-      "granola"
-     ]
-    },
-    {
      "nome": "biscotti senza glutine",
      "dove": "Reparto senza glutine",
-     "perche": "Senza frumento; zuccheri e grassi comunque da limitare.",
+     "perche": "Senza frumento; zuccheri e grassi comunque da limitare. Scegli solo prodotti con ingredienti low FODMAP verificati.",
      "guida": "D",
      "per": [
-      "biscotti secchi",
       "biscotti ripieni",
-      "crostatine"
+      "crostatine",
+      "biscotti secchi"
      ]
     },
     {
@@ -749,26 +755,6 @@
      "per": [
       "mandorle",
       "nocciole"
-     ]
-    },
-    {
-     "nome": "crema di frutta secca 100%",
-     "dove": "Reparto colazione o biologico",
-     "perche": "Solo nocciole o arachidi, nessuno zucchero; 15-20 g.",
-     "guida": "D",
-     "per": [
-      "crema spalmabile alla nocciola",
-      "burro"
-     ]
-    },
-    {
-     "nome": "tahin",
-     "dove": "Reparto etnico o biologico",
-     "perche": "Verde a 30 g nella guida.",
-     "guida": "V",
-     "per": [
-      "crema spalmabile alla nocciola",
-      "burro"
      ]
     },
     {
@@ -789,6 +775,46 @@
      "per": [
       "tè verde",
       "tisane"
+     ]
+    },
+    {
+     "nome": "tahin",
+     "dove": "Reparto etnico o biologico",
+     "perche": "Verde a 30 g nella guida.",
+     "guida": "V",
+     "per": [
+      "burro",
+      "crema spalmabile alla nocciola"
+     ]
+    },
+    {
+     "nome": "crema di frutta secca 100%",
+     "dove": "Reparto colazione o biologico",
+     "perche": "Solo nocciole o arachidi, nessuno zucchero; 15-20 g.",
+     "guida": "D",
+     "per": [
+      "burro",
+      "crema spalmabile alla nocciola"
+     ]
+    },
+    {
+     "nome": "arrosto di tacchino o pollo",
+     "dove": "Banco della carne, o cotto in casa e affettato",
+     "perche": "Pollo e tacchino senza carboidrati, dedotti verdi; meno sale dei salumi.",
+     "guida": "D",
+     "per": [
+      "prosciutto cotto",
+      "prosciutto crudo"
+     ]
+    },
+    {
+     "nome": "tofu sodo",
+     "dove": "Frigo dei prodotti vegetali",
+     "perche": "Verde a 160 g nella guida; sostituisce carne e salumi.",
+     "guida": "V",
+     "per": [
+      "prosciutto cotto",
+      "prosciutto crudo"
      ]
     },
     {
@@ -822,35 +848,6 @@
      ]
     },
     {
-     "nome": "arrosto di tacchino o pollo",
-     "dove": "Banco della carne, o cotto in casa e affettato",
-     "perche": "Pollo e tacchino senza carboidrati, dedotti verdi; meno sale dei salumi.",
-     "guida": "D",
-     "per": [
-      "prosciutto cotto",
-      "prosciutto crudo"
-     ]
-    },
-    {
-     "nome": "tofu sodo",
-     "dove": "Frigo dei prodotti vegetali",
-     "perche": "Verde a 160 g nella guida; sostituisce carne e salumi.",
-     "guida": "V",
-     "per": [
-      "prosciutto cotto",
-      "prosciutto crudo"
-     ]
-    },
-    {
-     "nome": "papaya",
-     "dove": "Frutta esotica",
-     "perche": "Classe bassa nella guida.",
-     "guida": "V",
-     "per": [
-      "pompelmo"
-     ]
-    },
-    {
      "nome": "semi di zucca",
      "dove": "Semi e frutta secca",
      "perche": "Classe bassa nella guida.",
@@ -869,12 +866,12 @@
      ]
     },
     {
-     "nome": "fiocchi di mais senza glutine",
-     "dove": "Colazione, senza glutine",
-     "perche": "Classe bassa nella guida; scegli senza zucchero.",
+     "nome": "papaya",
+     "dove": "Frutta esotica",
+     "perche": "Classe bassa nella guida.",
      "guida": "V",
      "per": [
-      "cereali da colazione"
+      "pompelmo"
      ]
     },
     {
@@ -894,12 +891,21 @@
      "per": [
       "ricotta"
      ]
+    },
+    {
+     "nome": "fiocchi di mais senza glutine",
+     "dove": "Colazione, senza glutine",
+     "perche": "Classe bassa nella guida; scegli senza zucchero. Scegli solo prodotti con ingredienti low FODMAP verificati.",
+     "guida": "V",
+     "per": [
+      "cereali da colazione"
+     ]
     }
    ],
    "conteggi": {
     "ok": 15,
-    "limitare": 16,
-    "ko": 23
+    "limitare": 20,
+    "ko": 19
    }
   },
   {
@@ -916,18 +922,6 @@
      "nome": "lattuga o cappuccio (low FODMAP)",
      "reparto": "Verdura",
      "motivo": "Lattuga e cavolo bianco: verdi a 75 g.",
-     "dedotto": false
-    },
-    {
-     "nome": "pomodori da insalata (low FODMAP)",
-     "reparto": "Verdura",
-     "motivo": "Verde fino a 296 g nel calcolo (la voce resta gialla perché incompleta).",
-     "dedotto": false
-    },
-    {
-     "nome": "pomodorini",
-     "reparto": "Verdura",
-     "motivo": "Pomodoro: verde nel calcolo alla porzione normale.",
      "dedotto": false
     },
     {
@@ -1033,13 +1027,14 @@
     {
      "nome": "pelati o polpa di pomodoro",
      "reparto": "Conserve e sughi",
-     "motivo": "Pomodoro in scatola verde a 75 g.",
+     "motivo": "Pomodoro in scatola verde a 75 g nella guida; ChatGPT lo ritiene OK anche a 75-100 g.",
      "dedotto": false,
      "porzione": "75 g a porzione",
      "alternative": [
       "melanzane",
       "cetrioli"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "sugo pronto senza aglio e cipolla (low FODMAP)",
@@ -1055,13 +1050,14 @@
     {
      "nome": "concentrato di pomodoro",
      "reparto": "Conserve e sughi",
-     "motivo": "Pomodoro concentrato: giallo possibile.",
+     "motivo": "Concentrato: nessuna voce nella guida; ChatGPT cita un dato verde a 28 g (fonte secondaria non verificata). Porzione normale 1 cucchiaio.",
      "dedotto": true,
      "porzione": "1 cucchiaio (15 g)",
      "alternative": [
       "melanzane",
       "cetrioli"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "ceci in scatola o vetro",
@@ -1121,13 +1117,14 @@
     {
      "nome": "affettati misti",
      "reparto": "Salumi",
-     "motivo": "I salumi misti includono salame e simili (classe alta nella guida), ma il prosciutto crudo semplice è dedotto verde. Sono carne lavorata.",
+     "motivo": "I salumi misti tipici includono salame e simili (classe alta nella guida); ChatGPT li ritiene KO come categoria. Sono carne lavorata. Solo prosciutto crudo o bresaola.",
      "dedotto": true,
      "porzione": "50 g, solo prosciutto crudo o bresaola; niente salame, mortadella o salumi con aglio",
      "alternative": [
       "arrosto di tacchino o pollo",
       "tofu sodo"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "insalata pronta in vaschetta",
@@ -1162,13 +1159,55 @@
       "pasta di riso o di mais",
       "tofu sodo"
      ]
+    },
+    {
+     "nome": "pomodori da insalata (low FODMAP)",
+     "reparto": "Verdura",
+     "motivo": "Nella guida il calcolo è incompleto (verde a 296 g solo sui gruppi misurati); ChatGPT cita limiti più bassi dai test Monash recenti (circa 65 g, 48 g per il tipo Roma; fonte secondaria non verificata).",
+     "dedotto": false,
+     "porzione": "65 g (un pomodoro piccolo), in insalata poche fette",
+     "alternative": []
+    },
+    {
+     "nome": "pomodorini",
+     "reparto": "Verdura",
+     "motivo": "Nella guida il calcolo è incompleto; ChatGPT indica verde solo a 45 g e giallo a 60 g (fonte secondaria non verificata), cioè da limitare o peggio.",
+     "dedotto": false,
+     "porzione": "45 g (3-4 pomodorini)",
+     "disaccordo": true,
+     "alternative": []
+    },
+    {
+     "nome": "fagioli in scatola o vetro",
+     "reparto": "Conserve e sughi",
+     "motivo": "Legumi: classe alta nella guida (GOS); in scatola e sciacquati la porzione verde è piccola (ChatGPT cita circa 75 g per i cannellini, fonte secondaria non verificata).",
+     "dedotto": false,
+     "alternative": [
+      "tofu sodo",
+      "tempeh"
+     ],
+     "porzione": "Parti da 40 g scolati e sciacquati (un cucchiaio e mezzo colmo); dato non verificato per i fagioli",
+     "disaccordo": true
+    },
+    {
+     "nome": "insalata di riso o di pasta",
+     "reparto": "Piatti pronti",
+     "motivo": "Pasta di frumento, sottaceti, maionese, spesso cipolla; ChatGPT nota che l'insalata di riso semplice può essere compatibile.",
+     "dedotto": true,
+     "controlla": "Dipende dagli ingredienti (sottaceti, cipolla).",
+     "alternative": [
+      "pasta di riso o di mais",
+      "cetrioli"
+     ],
+     "porzione": "Solo insalata di riso semplice con ingredienti verificati (niente cipolla, sottaceti con aglio); la versione con pasta di frumento no",
+     "disaccordo": true
     }
    ],
    "ko": [
     {
      "nome": "funghi",
      "reparto": "Verdura",
-     "motivo": "Mannitolo e sorbitolo: verde solo sotto 6 g.",
+     "motivo": "Funghi comuni: mannitolo e sorbitolo, verde solo sotto 6 g (soglia della guida).",
      "dedotto": false,
      "alternative": [
       "fungo orecchione",
@@ -1218,7 +1257,7 @@
     {
      "nome": "piadine",
      "reparto": "Pane e forno",
-     "motivo": "Frumento (fruttani) e strutto o grassi aggiunti.",
+     "motivo": "Frumento (fruttani); lo strutto non è un FODMAP ma aggiunge grassi saturi.",
      "dedotto": true,
      "alternative": [
       "piadine senza glutine",
@@ -1279,7 +1318,7 @@
     {
      "nome": "sugo pronto",
      "reparto": "Conserve e sughi",
-     "motivo": "Di solito aglio e cipolla, zuccheri e sale aggiunti.",
+     "motivo": "Di solito aglio e cipolla, più sale e zuccheri aggiunti (lo zucchero comune non è un FODMAP, ma è zucchero libero).",
      "dedotto": true,
      "controlla": "Leggi gli ingredienti: niente aglio, cipolla (anche in polvere), zuccheri.",
      "alternative": [
@@ -1310,16 +1349,6 @@
      ]
     },
     {
-     "nome": "fagioli in scatola o vetro",
-     "reparto": "Conserve e sughi",
-     "motivo": "Legumi: classe alta (GOS).",
-     "dedotto": false,
-     "alternative": [
-      "tofu sodo",
-      "tempeh"
-     ]
-    },
-    {
      "nome": "salame",
      "reparto": "Salumi",
      "motivo": "Salumi e salsicce: classe alta (aglio); carne lavorata.",
@@ -1337,17 +1366,6 @@
      "alternative": [
       "arrosto di tacchino o pollo",
       "tofu sodo"
-     ]
-    },
-    {
-     "nome": "insalata di riso o di pasta",
-     "reparto": "Piatti pronti",
-     "motivo": "Pasta di frumento, sottaceti, maionese, spesso cipolla.",
-     "dedotto": true,
-     "controlla": "Dipende dagli ingredienti (sottaceti, cipolla).",
-     "alternative": [
-      "pasta di riso o di mais",
-      "cetrioli"
      ]
     },
     {
@@ -1413,15 +1431,15 @@
      "per": [
       "ceci in scatola o vetro",
       "lenticchie in scatola o vetro",
-      "fagioli in scatola o vetro",
-      "salame",
       "speck",
       "bresaola",
       "pancetta o guanciale",
-      "wurstel",
       "affettati misti",
       "gastronomia dal banco (rosticceria, arrosti)",
-      "sushi o piatto etnico pronto"
+      "sushi o piatto etnico pronto",
+      "fagioli in scatola o vetro",
+      "salame",
+      "wurstel"
      ]
     },
     {
@@ -1433,12 +1451,12 @@
       "zucchine (low FODMAP)",
       "peperoni",
       "finocchi",
-      "carciofi",
       "passata di pomodoro",
       "pelati o polpa di pomodoro",
       "concentrato di pomodoro",
       "insalata pronta in vaschetta",
-      "insalata di riso o di pasta"
+      "insalata di riso o di pasta",
+      "carciofi"
      ]
     },
     {
@@ -1447,14 +1465,14 @@
      "perche": "Classe bassa nella guida.",
      "guida": "V",
      "per": [
+      "sushi o piatto etnico pronto",
+      "insalata di riso o di pasta",
       "pasta di semola",
       "pasta all'uovo",
       "pasta ripiena fresca (tortellini, ravioli)",
       "sugo pronto",
       "ragù pronto",
-      "insalata di riso o di pasta",
       "piatto pronto fresco (lasagne, parmigiana)",
-      "sushi o piatto etnico pronto",
       "pasta fresca con sugo pronto"
      ]
     },
@@ -1464,13 +1482,13 @@
      "perche": "Pollo e tacchino senza carboidrati, dedotti verdi; meno sale dei salumi.",
      "guida": "D",
      "per": [
-      "salame",
       "speck",
       "bresaola",
       "pancetta o guanciale",
-      "wurstel",
       "affettati misti",
-      "gastronomia dal banco (rosticceria, arrosti)"
+      "gastronomia dal banco (rosticceria, arrosti)",
+      "salame",
+      "wurstel"
      ]
     },
     {
@@ -1480,10 +1498,10 @@
      "guida": "V",
      "per": [
       "zucchine (low FODMAP)",
-      "funghi",
       "passata di pomodoro",
       "pelati o polpa di pomodoro",
       "concentrato di pomodoro",
+      "funghi",
       "piatto pronto fresco (lasagne, parmigiana)"
      ]
     },
@@ -1504,7 +1522,7 @@
     {
      "nome": "pane senza glutine",
      "dove": "Reparto senza glutine",
-     "perche": "Classe bassa nella guida; giallo oltre 49 g, quindi circa 1 fetta e mezza.",
+     "perche": "Classe bassa nella guida; giallo oltre 49 g, quindi circa 1 fetta e mezza. Scegli solo prodotti con ingredienti low FODMAP verificati.",
      "guida": "V",
      "per": [
       "pane fresco",
@@ -1523,8 +1541,8 @@
      "per": [
       "peperoni",
       "finocchi",
-      "asparagi",
       "insalata pronta in vaschetta",
+      "asparagi",
       "zuppa o minestra pronta"
      ]
     },
@@ -1534,8 +1552,8 @@
      "perche": "Dà il gusto dell'aglio senza i fruttani; è già nella lista che hai spuntato come «non lo compro». Non c'è una voce nella guida.",
      "guida": "N",
      "per": [
-      "sugo pronto",
       "sugo pronto senza aglio e cipolla (low FODMAP)",
+      "sugo pronto",
       "pesto",
       "ragù pronto",
       "pasta fresca con sugo pronto"
@@ -1575,6 +1593,15 @@
      ]
     },
     {
+     "nome": "zenzero fresco",
+     "dove": "Verdura",
+     "perche": "Classe bassa nella guida.",
+     "guida": "V",
+     "per": [
+      "sugo pronto senza aglio e cipolla (low FODMAP)"
+     ]
+    },
+    {
      "nome": "fungo orecchione",
      "dove": "Verdura orientale o funghi secchi",
      "perche": "Verde a 75 g nella guida (i funghi comuni no).",
@@ -1586,7 +1613,7 @@
     {
      "nome": "piadine senza glutine",
      "dove": "Reparto senza glutine",
-     "perche": "Senza frumento; controlla gli ingredienti.",
+     "perche": "Senza frumento; controlla gli ingredienti. Scegli solo prodotti con ingredienti low FODMAP verificati.",
      "guida": "D",
      "per": [
       "piadine"
@@ -1602,15 +1629,6 @@
      ]
     },
     {
-     "nome": "zenzero fresco",
-     "dove": "Verdura",
-     "perche": "Classe bassa nella guida.",
-     "guida": "V",
-     "per": [
-      "sugo pronto senza aglio e cipolla (low FODMAP)"
-     ]
-    },
-    {
      "nome": "pesto senza aglio",
      "dove": "Banco frigo o fai da te",
      "perche": "Basilico, olio e pinoli o noci senza aglio; leggi gli ingredienti. Non c'è una voce nella guida.",
@@ -1621,21 +1639,15 @@
     }
    ],
    "conteggi": {
-    "ok": 13,
-    "limitare": 16,
-    "ko": 23
+    "ok": 11,
+    "limitare": 20,
+    "ko": 21
    }
   },
   {
    "id": "cena",
    "nome": "Cena",
    "ok": [
-    {
-     "nome": "mozzarella",
-     "reparto": "Formaggi",
-     "motivo": "Calcolata verde (50 g verde, anche a 100 g).",
-     "dedotto": false
-    },
     {
      "nome": "mozzarella senza lattosio",
      "reparto": "Formaggi",
@@ -1759,7 +1771,7 @@
     {
      "nome": "gamberi o frutti di mare surgelati",
      "reparto": "Surgelati",
-     "motivo": "Pesce e frutti di mare semplici: classe bassa.",
+     "motivo": "Pesce e frutti di mare semplici: classe bassa; solo prodotti semplici, senza marinature, salse o impanature.",
      "dedotto": false
     }
    ],
@@ -1767,7 +1779,7 @@
     {
      "nome": "macinato di manzo",
      "reparto": "Carne",
-     "motivo": "Carne rossa (dedotto verde): limite consigliato circa 350 g cotti a settimana in tutto.",
+     "motivo": "Carne rossa (dedotto verde): il WCRF consiglia di restare entro circa 350-500 g cotti a settimana in tutto.",
      "dedotto": true,
      "porzione": "100 g, massimo 2 volte a settimana, scegli magro",
      "alternative": [
@@ -1811,13 +1823,14 @@
     {
      "nome": "arrosto o brasato",
      "reparto": "Carne",
-     "motivo": "Carne rossa; il brasato di solito ha cipolla, sedano e vino.",
+     "motivo": "Carne rossa; il brasato tradizionale ha cipolla, sedano e vino (ChatGPT lo darebbe KO), l'arrosto semplice no.",
      "dedotto": true,
-     "porzione": "100-120 g; senza cipolla né aglio nella cottura",
+     "porzione": "100-120 g di arrosto semplice, senza cipolla né aglio nella cottura; il brasato tradizionale no",
      "alternative": [
       "tofu sodo",
       "tempeh"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "carne di maiale (lonza, braciole)",
@@ -1903,7 +1916,7 @@
      "motivo": "Melanzane, zucchine, peperoni: verdi solo a 50-75 g; talvolta aglio nell'olio.",
      "dedotto": true,
      "controlla": "Il limite di 75 g vale solo se in etichetta ci sono soltanto verdure (niente aglio o cipolla nell'olio).",
-     "porzione": "75 g",
+     "porzione": "50 g (soglia della miscela non verificata); solo se in etichetta ci sono soltanto verdure, senza aglio o cipolla nell'olio",
      "alternative": [
       "cetrioli",
       "bietole"
@@ -1912,12 +1925,20 @@
     {
      "nome": "patatine fritte surgelate",
      "reparto": "Surgelati",
-     "motivo": "Patatine fritte dedotte gialle; grassi e sale.",
+     "motivo": "Patate e olio sono low FODMAP; il limite è nutrizionale (grassi e sale), non FODMAP.",
      "dedotto": true,
      "porzione": "100 g al forno, 1 volta a settimana",
      "alternative": [
       "patate al forno fatte in casa"
      ]
+    },
+    {
+     "nome": "mozzarella",
+     "reparto": "Formaggi",
+     "motivo": "Nella guida è calcolata verde (50 g, anche 100 g), ma il lattosio varia fra le produzioni: per prudenza una porzione più piccola.",
+     "dedotto": false,
+     "porzione": "40 g (circa 3 fette sottili); la mozzarella senza lattosio non ha il problema",
+     "alternative": []
     }
    ],
    "ko": [
@@ -1977,7 +1998,7 @@
     {
      "nome": "piselli surgelati",
      "reparto": "Surgelati",
-     "motivo": "Piselli verdi: alti (fruttani).",
+     "motivo": "Piselli verdi: alti (fruttani e anche GOS).",
      "dedotto": false,
      "alternative": [
       "bietole",
@@ -2039,14 +2060,14 @@
       "fettine di vitello",
       "arrosto o brasato",
       "carne di maiale (lonza, braciole)",
-      "salsicce",
       "hamburger",
-      "polpette",
       "spiedini",
       "agnello",
-      "cotolette impanate",
       "tonno in scatola",
       "salmone affumicato",
+      "salsicce",
+      "polpette",
+      "cotolette impanate",
       "cotolette o crocchette surgelate",
       "piatti pronti surgelati",
       "legumi surgelati"
@@ -2064,22 +2085,11 @@
       "fettine di vitello",
       "arrosto o brasato",
       "carne di maiale (lonza, braciole)",
-      "salsicce",
       "hamburger",
       "spiedini",
       "agnello",
+      "salsicce",
       "legumi surgelati"
-     ]
-    },
-    {
-     "nome": "pangrattato senza glutine",
-     "dove": "Reparto senza glutine",
-     "perche": "Senza frumento niente fruttani.",
-     "guida": "D",
-     "per": [
-      "cotolette impanate",
-      "bastoncini o filetti impanati",
-      "cotolette o crocchette surgelate"
      ]
     },
     {
@@ -2100,18 +2110,19 @@
      "guida": "V",
      "per": [
       "verdure surgelate",
-      "piselli surgelati",
-      "verdure grigliate surgelate"
+      "verdure grigliate surgelate",
+      "piselli surgelati"
      ]
     },
     {
-     "nome": "pasta di riso o di mais",
-     "dove": "Pasta senza glutine",
-     "perche": "Classe bassa nella guida.",
-     "guida": "V",
+     "nome": "pangrattato senza glutine",
+     "dove": "Reparto senza glutine",
+     "perche": "Senza frumento niente fruttani. Scegli solo prodotti con ingredienti low FODMAP verificati.",
+     "guida": "D",
      "per": [
-      "polpette",
-      "piatti pronti surgelati"
+      "cotolette impanate",
+      "bastoncini o filetti impanati",
+      "cotolette o crocchette surgelate"
      ]
     },
     {
@@ -2130,17 +2141,18 @@
      "perche": "Verdi a 75 g nella guida.",
      "guida": "V",
      "per": [
-      "piselli surgelati",
-      "verdure grigliate surgelate"
+      "verdure grigliate surgelate",
+      "piselli surgelati"
      ]
     },
     {
-     "nome": "pasta di quinoa",
-     "dove": "Pasta, biologico",
-     "perche": "Verde nel calcolo della guida.",
+     "nome": "pasta di riso o di mais",
+     "dove": "Pasta senza glutine",
+     "perche": "Classe bassa nella guida.",
      "guida": "V",
      "per": [
-      "minestrone surgelato"
+      "polpette",
+      "piatti pronti surgelati"
      ]
     },
     {
@@ -2153,9 +2165,18 @@
      ]
     },
     {
+     "nome": "pasta di quinoa",
+     "dove": "Pasta, biologico",
+     "perche": "Verde nel calcolo della guida.",
+     "guida": "V",
+     "per": [
+      "minestrone surgelato"
+     ]
+    },
+    {
      "nome": "pane senza glutine",
      "dove": "Reparto senza glutine",
-     "perche": "Classe bassa nella guida; giallo oltre 49 g, quindi circa 1 fetta e mezza.",
+     "perche": "Classe bassa nella guida; giallo oltre 49 g, quindi circa 1 fetta e mezza. Scegli solo prodotti con ingredienti low FODMAP verificati.",
      "guida": "V",
      "per": [
       "pizza surgelata"
@@ -2172,8 +2193,8 @@
     }
    ],
    "conteggi": {
-    "ok": 22,
-    "limitare": 14,
+    "ok": 21,
+    "limitare": 15,
     "ko": 10
    }
   },
@@ -2181,12 +2202,6 @@
    "id": "spuntino",
    "nome": "Spuntino",
    "ok": [
-    {
-     "nome": "uva (low FODMAP)",
-     "reparto": "Frutta",
-     "motivo": "Uva verde a 126 g, gialla al doppio: non esagerare.",
-     "dedotto": false
-    },
     {
      "nome": "ananas (low FODMAP)",
      "reparto": "Frutta",
@@ -2206,12 +2221,6 @@
      "dedotto": false
     },
     {
-     "nome": "cioccolato fondente (low FODMAP)",
-     "reparto": "Snack dolci",
-     "motivo": "Classe bassa; meglio 70% o più, 20 g.",
-     "dedotto": false
-    },
-    {
      "nome": "popcorn",
      "reparto": "Snack salati",
      "motivo": "Verde a 60 g; scegli senza burro, zucchero o caramello.",
@@ -2222,41 +2231,44 @@
     {
      "nome": "anguria o melone",
      "reparto": "Frutta",
-     "motivo": "Anguria in classe alta (fruttosio), melone cantalupo classe bassa.",
+     "motivo": "Anguria in classe alta (fruttosio), melone cantalupo classe bassa; ChatGPT li giudica separatamente (anguria KO, cantalupo OK).",
      "dedotto": false,
      "porzione": "Melone cantalupo 100 g; niente anguria",
      "alternative": [
       "melone cantalupo",
       "papaya"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "limoni",
      "reparto": "Frutta",
-     "motivo": "Limone dedotto giallo.",
+     "motivo": "Limone: dedotto giallo nella guida (dato non confermato); ChatGPT lo ritiene low FODMAP nell'uso abituale. Il succo conta come zucchero libero solo se zuccherato.",
      "dedotto": true,
      "porzione": "Succo di mezzo limone",
      "alternative": [
       "zenzero fresco"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "frutta secca mista",
      "reparto": "Frutta",
-     "motivo": "Contiene spesso anacardi, pistacchi e uvetta (alti).",
+     "motivo": "Contiene spesso anacardi, pistacchi e uvetta (alti); ChatGPT la darebbe KO come categoria mista.",
      "dedotto": true,
      "porzione": "Solo noci, mandorle (12 g) e nocciole (15 g) scelte a mano",
      "alternative": [
       "noci macadamia",
       "noci del Brasile"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "gallette di mais",
      "reparto": "Pane e forno",
      "motivo": "Mais giallo possibile, nessuna voce per le gallette.",
      "dedotto": true,
-     "porzione": "2-3 gallette (20 g)",
+     "porzione": "12 g (una galletta sottile); le porzioni verdi riportate da fonti secondarie sono discordanti",
      "alternative": [
       "crackers senza glutine",
       "grissini senza glutine"
@@ -2287,13 +2299,14 @@
     {
      "nome": "dolci da forno (pasticcini, biscotti artigianali)",
      "reparto": "Snack dolci",
-     "motivo": "Frumento, zuccheri e burro; nessuna voce.",
+     "motivo": "Frumento, zuccheri e burro; nessuna voce nella guida. ChatGPT la darebbe KO come categoria.",
      "dedotto": true,
      "porzione": "1 piccolo, ogni tanto",
      "alternative": [
       "biscotti senza glutine",
       "yogurt greco naturale"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "arachidi salate",
@@ -2309,13 +2322,14 @@
     {
      "nome": "frutta secca salata",
      "reparto": "Snack salati",
-     "motivo": "Sale aggiunto; i misti hanno anacardi e pistacchi.",
+     "motivo": "Sale aggiunto; i misti hanno anacardi e pistacchi (alti). ChatGPT la darebbe KO come categoria mista.",
      "dedotto": true,
      "porzione": "28 g, ogni tanto",
      "alternative": [
       "noci macadamia",
       "noci del Brasile"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "olive da aperitivo",
@@ -2326,13 +2340,54 @@
      "alternative": [
       "cetrioli"
      ]
+    },
+    {
+     "nome": "uva (low FODMAP)",
+     "reparto": "Frutta",
+     "motivo": "Nella guida il calcolo è incompleto (voce gialla prudente, 126 g solo sui gruppi misurati); ChatGPT cita un retest recente molto più severo (non verificato).",
+     "dedotto": false,
+     "porzione": "Una piccola manciata di acini al massimo",
+     "disaccordo": true,
+     "alternative": []
+    },
+    {
+     "nome": "cioccolato fondente (low FODMAP)",
+     "reparto": "Snack dolci",
+     "motivo": "Basso in FODMAP, ma il fondente tipico ha zuccheri aggiunti (zuccheri liberi: da limitare).",
+     "dedotto": false,
+     "porzione": "20 g (2 quadretti), meglio 70% o più, non tutti i giorni",
+     "alternative": []
+    },
+    {
+     "nome": "crackers",
+     "reparto": "Pane e forno",
+     "motivo": "Crackers semplici dedotti rossi nella guida (fruttani); ChatGPT cita 2 crackers semplici verdi (fonte secondaria non verificata).",
+     "dedotto": true,
+     "alternative": [
+      "crackers senza glutine",
+      "grissini senza glutine"
+     ],
+     "porzione": "Al massimo 2 crackers semplici, non tutti i giorni",
+     "disaccordo": true
+    },
+    {
+     "nome": "patatine in sacchetto",
+     "reparto": "Snack salati",
+     "motivo": "Patatine dedotte gialle nella guida, ultraprocessate, sale e grassi alti; ChatGPT le ritiene low FODMAP e limitate solo per qualità.",
+     "dedotto": true,
+     "alternative": [
+      "noci macadamia",
+      "semi di zucca"
+     ],
+     "porzione": "30 g, solo ogni tanto",
+     "disaccordo": true
     }
    ],
    "ko": [
     {
      "nome": "pere",
      "reparto": "Frutta",
-     "motivo": "Rosso a 166 g (una pera media); verde solo sotto circa 115 g. Eccezione: 1 pera piccola.",
+     "motivo": "Rosso a 166 g (una pera media). La soglia verde sotto circa 115 g del calcolo della guida non è confermata: fonti secondarie indicano quantità molto più piccole. Mai una pera intera.",
      "dedotto": false,
      "alternative": [
       "banane acerbe",
@@ -2407,16 +2462,6 @@
      "alternative": [
       "grissini senza glutine",
       "crackers senza glutine"
-     ]
-    },
-    {
-     "nome": "crackers",
-     "reparto": "Pane e forno",
-     "motivo": "Crackers semplici dedotti rossi (fruttani).",
-     "dedotto": true,
-     "alternative": [
-      "crackers senza glutine",
-      "grissini senza glutine"
      ]
     },
     {
@@ -2551,16 +2596,6 @@
      ]
     },
     {
-     "nome": "patatine in sacchetto",
-     "reparto": "Snack salati",
-     "motivo": "Patatine dedotte gialle, ultraprocessate, sale e grassi alti.",
-     "dedotto": true,
-     "alternative": [
-      "noci macadamia",
-      "semi di zucca"
-     ]
-    },
-    {
      "nome": "salatini e cracker aromatizzati",
      "reparto": "Snack salati",
      "motivo": "Frumento e aromi (cipolla, aglio), ultraprocessati.",
@@ -2576,17 +2611,17 @@
     {
      "nome": "yogurt greco naturale",
      "dove": "Latticini, senza zucchero",
-     "perche": "Verde a 125 g nella guida (150 g è il limite); di solito Nutri-Score A o B.",
+     "perche": "Verde a 125 g nella guida (150 g è il limite); di solito Nutri-Score A o B. Monash tratta lo yogurt in generale come alto; il greco colato ha poco lattosio (calcolo della guida): al massimo 125 g, oppure yogurt senza lattosio.",
      "guida": "V",
      "per": [
+      "cioccolato al latte",
+      "dolci da forno (pasticcini, biscotti artigianali)",
       "budino o dessert al cucchiaio",
       "gelato confezionato",
       "gelato in vaschetta",
-      "cioccolato al latte",
       "barrette di cioccolato",
       "barrette ai cereali",
       "torte confezionate",
-      "dolci da forno (pasticcini, biscotti artigianali)",
       "wafer",
       "cioccolatini",
       "snack proteici"
@@ -2598,13 +2633,13 @@
      "perche": "Verdi a 60 g nella guida.",
      "guida": "V",
      "per": [
+      "ghiaccioli",
+      "cioccolato al latte",
       "pere",
       "pesche o nettarine",
       "albicocche o prugne",
       "ciliegie",
       "frutta già tagliata in vaschetta",
-      "ghiaccioli",
-      "cioccolato al latte",
       "barrette di cioccolato",
       "cioccolatini"
      ]
@@ -2616,24 +2651,24 @@
      "guida": "V",
      "per": [
       "frutta secca mista",
+      "arachidi salate",
+      "frutta secca salata",
+      "patatine in sacchetto",
       "pistacchi",
       "barrette ai cereali",
-      "patatine in sacchetto",
-      "salatini e cracker aromatizzati",
-      "arachidi salate",
-      "frutta secca salata"
+      "salatini e cracker aromatizzati"
      ]
     },
     {
      "nome": "crackers senza glutine",
      "dove": "Reparto senza glutine",
-     "perche": "Senza frumento; controlla che non abbiano cipolla o aglio.",
+     "perche": "Senza frumento; controlla che non abbiano cipolla o aglio. Scegli solo prodotti con ingredienti low FODMAP verificati.",
      "guida": "D",
      "per": [
-      "grissini",
-      "crackers",
-      "taralli",
       "gallette di mais",
+      "crackers",
+      "grissini",
+      "taralli",
       "salatini e cracker aromatizzati"
      ]
     },
@@ -2643,10 +2678,22 @@
      "perche": "Classe bassa nella guida.",
      "guida": "V",
      "per": [
+      "anguria o melone",
       "pesche o nettarine",
       "albicocche o prugne",
-      "ciliegie",
-      "anguria o melone"
+      "ciliegie"
+     ]
+    },
+    {
+     "nome": "grissini senza glutine",
+     "dove": "Reparto senza glutine",
+     "perche": "Senza frumento; controlla gli ingredienti. Scegli solo prodotti con ingredienti low FODMAP verificati.",
+     "guida": "D",
+     "per": [
+      "gallette di mais",
+      "crackers",
+      "grissini",
+      "taralli"
      ]
     },
     {
@@ -2655,22 +2702,10 @@
      "perche": "Fragole e mirtilli classe bassa, lamponi verdi a 60 g; congelare non cambia i FODMAP, quindi vanno bene solo questi frutti.",
      "guida": "V",
      "per": [
+      "ghiaccioli",
       "frutta essiccata mista",
       "gelato confezionato",
-      "gelato in vaschetta",
-      "ghiaccioli"
-     ]
-    },
-    {
-     "nome": "grissini senza glutine",
-     "dove": "Reparto senza glutine",
-     "perche": "Senza frumento; controlla gli ingredienti.",
-     "guida": "D",
-     "per": [
-      "grissini",
-      "crackers",
-      "taralli",
-      "gallette di mais"
+      "gelato in vaschetta"
      ]
     },
     {
@@ -2685,25 +2720,25 @@
      ]
     },
     {
+     "nome": "biscotti senza glutine",
+     "dove": "Reparto senza glutine",
+     "perche": "Senza frumento; zuccheri e grassi comunque da limitare. Scegli solo prodotti con ingredienti low FODMAP verificati.",
+     "guida": "D",
+     "per": [
+      "dolci da forno (pasticcini, biscotti artigianali)",
+      "torte confezionate",
+      "wafer"
+     ]
+    },
+    {
      "nome": "semi di zucca",
      "dove": "Semi e frutta secca",
      "perche": "Classe bassa nella guida.",
      "guida": "V",
      "per": [
+      "patatine in sacchetto",
       "pistacchi",
-      "frutta essiccata mista",
-      "patatine in sacchetto"
-     ]
-    },
-    {
-     "nome": "biscotti senza glutine",
-     "dove": "Reparto senza glutine",
-     "perche": "Senza frumento; zuccheri e grassi comunque da limitare.",
-     "guida": "D",
-     "per": [
-      "torte confezionate",
-      "dolci da forno (pasticcini, biscotti artigianali)",
-      "wafer"
+      "frutta essiccata mista"
      ]
     },
     {
@@ -2727,15 +2762,6 @@
      ]
     },
     {
-     "nome": "banane acerbe",
-     "dove": "Frutta",
-     "perche": "Banana poco matura: verde a 100 g nella guida. Matura diventa gialla.",
-     "guida": "V",
-     "per": [
-      "pere"
-     ]
-    },
-    {
      "nome": "zenzero fresco",
      "dove": "Verdura",
      "perche": "Classe bassa nella guida.",
@@ -2745,9 +2771,27 @@
      ]
     },
     {
+     "nome": "cetrioli",
+     "dove": "Verdura",
+     "perche": "Verdi a 75 g nella guida.",
+     "guida": "V",
+     "per": [
+      "olive da aperitivo"
+     ]
+    },
+    {
+     "nome": "banane acerbe",
+     "dove": "Frutta",
+     "perche": "Banana poco matura: verde a 100 g nella guida. Matura diventa gialla.",
+     "guida": "V",
+     "per": [
+      "pere"
+     ]
+    },
+    {
      "nome": "piadine senza glutine",
      "dove": "Reparto senza glutine",
-     "perche": "Senza frumento; controlla gli ingredienti.",
+     "perche": "Senza frumento; controlla gli ingredienti. Scegli solo prodotti con ingredienti low FODMAP verificati.",
      "guida": "D",
      "per": [
       "piadina o pizzetta da spuntino"
@@ -2779,21 +2823,12 @@
      "per": [
       "snack proteici"
      ]
-    },
-    {
-     "nome": "cetrioli",
-     "dove": "Verdura",
-     "perche": "Verdi a 75 g nella guida.",
-     "guida": "V",
-     "per": [
-      "olive da aperitivo"
-     ]
     }
    ],
    "conteggi": {
-    "ok": 6,
-    "limitare": 10,
-    "ko": 24
+    "ok": 4,
+    "limitare": 14,
+    "ko": 22
    }
   },
   {
@@ -2903,14 +2938,15 @@
     {
      "nome": "carciofi o funghi in vasetto",
      "reparto": "Conserve e sughi",
-     "motivo": "Carciofi: classe alta, da evitare. Funghi champignon in salamoia o in scatola: alcune fonti li indicano meno ricchi di FODMAP dei freschi, ma la quantità non è verificata.",
+     "motivo": "Carciofi: classe alta, da evitare (ChatGPT: quelli in scatola potrebbero essere verdi a 50 g, fonte secondaria non verificata). Funghi champignon in scatola: ChatGPT li dà OK a 75 g (non verificato); la guida non ha il dato.",
      "dedotto": false,
      "controlla": "Separa carciofi e funghi; leggi se c'è aglio nel vasetto.",
      "porzione": "Solo funghi champignon scolati, in piccola quantità (da verificare nell'app Monash); niente carciofi",
      "alternative": [
       "melanzane",
       "cetrioli"
-     ]
+     ],
+     "disaccordo": true
     },
     {
      "nome": "pomodori secchi",
@@ -2992,6 +3028,41 @@
       "yogurt greco naturale",
       "tofu sodo"
      ]
+    },
+    {
+     "nome": "pangrattato",
+     "reparto": "Pane e forno",
+     "motivo": "Pangrattato di frumento: dedotto rosso nella guida (fruttani); ChatGPT ritiene possibili piccole quantità.",
+     "dedotto": true,
+     "alternative": [
+      "pangrattato senza glutine"
+     ],
+     "porzione": "1 cucchiaio (circa 10 g) al massimo; meglio il pangrattato senza glutine con ingredienti verificati",
+     "disaccordo": true
+    },
+    {
+     "nome": "salsa barbecue",
+     "reparto": "Condimenti",
+     "motivo": "Zuccheri, cipolla e aglio in polvere nelle versioni comuni; ChatGPT cita salse barbecue low FODMAP in commercio (non verificato).",
+     "dedotto": true,
+     "controlla": "Leggi gli ingredienti: cipolla e aglio in polvere, sciroppo di glucosio-fruttosio.",
+     "alternative": [
+      "senape",
+      "olio aromatizzato all'aglio"
+     ],
+     "porzione": "1 cucchiaio, solo se in etichetta non ci sono cipolla o aglio in polvere né sciroppo di glucosio-fruttosio",
+     "disaccordo": true
+    },
+    {
+     "nome": "prodotti dietetici o light",
+     "reparto": "Altro",
+     "motivo": "Light o dietetico non vuol dire sempre polioli: dipende dal prodotto. Quelli con sorbitolo, maltitolo o xilitolo sono alti.",
+     "dedotto": true,
+     "controlla": "Leggi: polioli (sorbitolo, maltitolo).",
+     "alternative": [
+      "yogurt greco naturale"
+     ],
+     "porzione": "Solo prodotti senza polioli in etichetta, in piccola quantità"
     }
    ],
    "ko": [
@@ -3017,15 +3088,6 @@
      ]
     },
     {
-     "nome": "pangrattato",
-     "reparto": "Pane e forno",
-     "motivo": "Pangrattato di frumento: dedotto rosso (fruttani).",
-     "dedotto": true,
-     "alternative": [
-      "pangrattato senza glutine"
-     ]
-    },
-    {
      "nome": "farina 00",
      "reparto": "Pasta e cereali",
      "motivo": "Farina di frumento: calcolata rossa (fruttani).",
@@ -3045,27 +3107,6 @@
       "dado senza aglio e cipolla",
       "zenzero fresco"
      ]
-    },
-    {
-     "nome": "salsa barbecue",
-     "reparto": "Condimenti",
-     "motivo": "Zuccheri, cipolla e aglio in polvere.",
-     "dedotto": true,
-     "controlla": "Leggi gli ingredienti: cipolla e aglio in polvere, sciroppo di glucosio-fruttosio.",
-     "alternative": [
-      "senape",
-      "olio aromatizzato all'aglio"
-     ]
-    },
-    {
-     "nome": "prodotti dietetici o light",
-     "reparto": "Altro",
-     "motivo": "Di solito con polioli (sorbitolo, maltitolo): alti.",
-     "dedotto": true,
-     "controlla": "Leggi: polioli (sorbitolo, maltitolo).",
-     "alternative": [
-      "yogurt greco naturale"
-     ]
     }
    ],
    "alternative": [
@@ -3075,23 +3116,11 @@
      "perche": "Classe bassa nella guida.",
      "guida": "V",
      "per": [
-      "cipolle",
-      "aglio",
       "sale",
       "salsa di soia",
-      "dado da brodo"
-     ]
-    },
-    {
-     "nome": "olio aromatizzato all'aglio",
-     "dove": "Condimenti",
-     "perche": "Dà il gusto dell'aglio senza i fruttani; è già nella lista che hai spuntato come «non lo compro». Non c'è una voce nella guida.",
-     "guida": "N",
-     "per": [
       "cipolle",
       "aglio",
-      "sale",
-      "salsa barbecue"
+      "dado da brodo"
      ]
     },
     {
@@ -3104,6 +3133,18 @@
       "verdure sott'olio o sott'aceto",
       "carciofi o funghi in vasetto",
       "pomodori secchi"
+     ]
+    },
+    {
+     "nome": "olio aromatizzato all'aglio",
+     "dove": "Condimenti",
+     "perche": "Dà il gusto dell'aglio senza i fruttani; è già nella lista che hai spuntato come «non lo compro». Non c'è una voce nella guida.",
+     "guida": "N",
+     "per": [
+      "sale",
+      "salsa barbecue",
+      "cipolle",
+      "aglio"
      ]
     },
     {
@@ -3120,12 +3161,12 @@
     {
      "nome": "yogurt greco naturale",
      "dove": "Latticini, senza zucchero",
-     "perche": "Verde a 125 g nella guida (150 g è il limite); di solito Nutri-Score A o B.",
+     "perche": "Verde a 125 g nella guida (150 g è il limite); di solito Nutri-Score A o B. Monash tratta lo yogurt in generale come alto; il greco colato ha poco lattosio (calcolo della guida): al massimo 125 g, oppure yogurt senza lattosio.",
      "guida": "V",
      "per": [
       "maionese",
-      "prodotti dietetici o light",
-      "proteine in polvere"
+      "proteine in polvere",
+      "prodotti dietetici o light"
      ]
     },
     {
@@ -3139,21 +3180,30 @@
      ]
     },
     {
+     "nome": "tofu sodo",
+     "dove": "Frigo dei prodotti vegetali",
+     "perche": "Verde a 160 g nella guida; sostituisce carne e salumi.",
+     "guida": "V",
+     "per": [
+      "proteine in polvere"
+     ]
+    },
+    {
+     "nome": "pangrattato senza glutine",
+     "dove": "Reparto senza glutine",
+     "perche": "Senza frumento niente fruttani. Scegli solo prodotti con ingredienti low FODMAP verificati.",
+     "guida": "D",
+     "per": [
+      "pangrattato"
+     ]
+    },
+    {
      "nome": "foglie verdi del cipollotto",
      "dove": "Verdura",
      "perche": "Solo la parte verde, non il bulbo bianco (il cipollotto intero è in classe alta). Non c'è una voce separata nella guida.",
      "guida": "N",
      "per": [
       "cipolle"
-     ]
-    },
-    {
-     "nome": "pangrattato senza glutine",
-     "dove": "Reparto senza glutine",
-     "perche": "Senza frumento niente fruttani.",
-     "guida": "D",
-     "per": [
-      "pangrattato"
      ]
     },
     {
@@ -3168,7 +3218,7 @@
     {
      "nome": "farina senza glutine per pane e dolci",
      "dove": "Farine, senza glutine",
-     "perche": "Senza frumento; controlla che non contenga inulina o farina di legumi.",
+     "perche": "Senza frumento; controlla che non contenga inulina o farina di legumi. Scegli solo prodotti con ingredienti low FODMAP verificati.",
      "guida": "D",
      "per": [
       "farina 00"
@@ -3182,21 +3232,12 @@
      "per": [
       "dado da brodo"
      ]
-    },
-    {
-     "nome": "tofu sodo",
-     "dove": "Frigo dei prodotti vegetali",
-     "perche": "Verde a 160 g nella guida; sostituisce carne e salumi.",
-     "guida": "V",
-     "per": [
-      "proteine in polvere"
-     ]
     }
    ],
    "conteggi": {
     "ok": 13,
-    "limitare": 11,
-    "ko": 7
+    "limitare": 14,
+    "ko": 4
    }
   },
   {
@@ -3214,7 +3255,7 @@
     {
      "nome": "bibite zero zuccheri",
      "reparto": "Bevande",
-     "motivo": "Senza zuccheri, ma acide e dolcificate; alcuni dolcificanti sono polioli.",
+     "motivo": "Senza zuccheri, ma acide e dolcificate; i polioli (sorbitolo, xilitolo) sono a rischio, aspartame e sucralosio no.",
      "dedotto": true,
      "porzione": "1 lattina ogni tanto",
      "alternative": [
@@ -3225,9 +3266,9 @@
     {
      "nome": "spremute o succhi freschi",
      "reparto": "Bevande",
-     "motivo": "Arancia verde a 130 g, ma gli zuccheri liberi si bevono in fretta.",
+     "motivo": "Il verde dell'arancia intera (130 g) non vale per la spremuta; gli zuccheri liberi si bevono in fretta. Mela e pera restano alte.",
      "dedotto": false,
-     "porzione": "1 bicchiere piccolo (125 ml), non tutti i giorni",
+     "porzione": "Un bicchierino (circa 70 ml, dato da fonte secondaria non verificato), non tutti i giorni",
      "alternative": [
       "acqua aromatizzata"
      ]
@@ -3333,13 +3374,13 @@
      "perche": "Nessun zucchero; con una fetta di limone (poco) o di arancia.",
      "guida": "D",
      "per": [
-      "bibite gassate (cola, aranciata)",
       "bibite zero zuccheri",
-      "succhi di frutta",
-      "bevande energetiche",
       "vino rosso",
       "vino bianco",
       "spumante",
+      "bibite gassate (cola, aranciata)",
+      "succhi di frutta",
+      "bevande energetiche",
       "aperitivi e amari",
       "liquori e superalcolici"
      ]
@@ -3350,10 +3391,10 @@
      "perche": "Senza zuccheri; leggi che non abbia succo di mela o pera.",
      "guida": "D",
      "per": [
-      "bibite gassate (cola, aranciata)",
       "bibite zero zuccheri",
-      "succhi di frutta",
       "spremute o succhi freschi",
+      "bibite gassate (cola, aranciata)",
+      "succhi di frutta",
       "tè freddo"
      ]
     },
