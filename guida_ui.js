@@ -1,5 +1,5 @@
 // Fase 13: pagina della guida FODMAP. Logica in guida.js, dati in data/fodmap.json. Tolleranze, preferiti e ordine restano sul telefono (localStorage).
-import { cerca, perTe, scheda, livelloStandard, livelloPorzione, calcolaLivello, piuPrudente, ORDINAMENTI } from './guida.js';
+import { cerca, perTe, scheda, livelloStandard, livelloPorzione, calcolaLivello, ORDINAMENTI } from './guida.js';
 const el = (tag, cls, testo) => { const e = document.createElement(tag); if (cls) e.className = cls; if (testo !== undefined) e.textContent = testo; return e; };
 const leggi = (k, def) => { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } };
 const salva = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* spazio pieno o navigazione privata: la scelta vale solo per ora */ } };
@@ -67,8 +67,8 @@ export async function avviaGuida(radice, scarica = fetch) {
     if (a.tipo === 'porzione') {
       const i0 = st.porzione[a.id] ?? 0; const sceltaBox = el('div', 'porzioni'); sceltaBox.setAttribute('role', 'group'); sceltaBox.setAttribute('aria-label', 'Porzione');
       const esito = el('p', 'esito-porzione');
-      const mostra = i => { st.porzione[a.id] = i; const p = a.porzioni[i], lp = piuPrudente(p.livello, a.prudenza?.livello); esito.className = 'esito-porzione ' + lp; esito.textContent = `${p.u ? `${p.g} ${p.u}` : `${p.misura} (${p.g} g)`}: ${NOME_LIVELLO[lp]} in FODMAP${lp !== p.livello ? ' (per prudenza)' : ''}`; [...sceltaBox.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
-      a.porzioni.forEach((p, i) => { const b = el('button', 'chip-porz ' + piuPrudente(p.livello, a.prudenza?.livello), `${p.g} ${p.u ?? 'g'}`); b.type = 'button'; b.addEventListener('click', () => mostra(i)); sceltaBox.append(b); });
+      const mostra = i => { st.porzione[a.id] = i; const p = a.porzioni[i]; esito.className = 'esito-porzione ' + p.livello; esito.textContent = `${p.u ? `${p.g} ${p.u}` : `${p.misura} (${p.g} g)`}: ${NOME_LIVELLO[p.livello]} in FODMAP`; [...sceltaBox.children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); };
+      a.porzioni.forEach((p, i) => { const b = el('button', 'chip-porz ' + p.livello, `${p.g} ${p.u ?? 'g'}`); b.type = 'button'; b.addEventListener('click', () => mostra(i)); sceltaBox.append(b); });
       box.append(sceltaBox, esito); mostra(i0);
       if (a.porzioni.length === 1) box.append(el('p', 'piccolo', 'Per porzioni più grandi la fonte pubblica non dà il livello.'));
     } else if (a.tipo === 'dedotto') {
@@ -81,7 +81,6 @@ export async function avviaGuida(radice, scarica = fetch) {
       else if (d.spiegazione) t.append(el('p', 'piccolo', d.spiegazione + '.'));
       t.append(el('p', 'piccolo avviso-dedotto', 'Livello dedotto, non misurato: l’etichetta non basta sempre a stabilire i FODMAP; se puoi, chiedi al dietista.')); box.append(t);
     }
-    if (a.prudenza) box.append(el('p', 'discordanza', a.prudenza.motivo));
     if (a.confronto?.discordanza) box.append(el('p', 'discordanza', 'Discordanza fra le fonti: ' + a.confronto.discordanza));
     if (a.confronto?.nota_parziale) box.append(el('p', 'piccolo', a.confronto.nota_parziale));
     if (a.confronto?.rif_opposti) {

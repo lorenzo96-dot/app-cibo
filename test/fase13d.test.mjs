@@ -84,7 +84,7 @@ test('N4.4 nessun’altra voce cambia livello: le voci già presenti hanno il li
   for (const [id, [, lv]] of Object.entries(vecchi)) {
     const a = guida.alimenti.find(x => x.id === id); assert.ok(a, id); const n = a.nome;
     if (attese.has(n)) continue;
-    if (['Yogurt greco', 'Mozzarella di vacca', 'Mozzarella di bufala', 'Cavolfiore', 'Bacche di goji secche'].includes(n)) continue; // 13c; cavolfiore e goji D1403 (138 A)
+    if (['Yogurt greco', 'Mozzarella di vacca', 'Mozzarella di bufala'].includes(n)) continue; // 13c
     const ora = a.tipo === 'dedotto' ? a.dedotto.stima : livelloStandard(a);
     assert.equal(ora, lv, n);
   }

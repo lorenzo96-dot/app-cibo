@@ -7,21 +7,19 @@ const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const ui = fs.readFileSync(new URL('../guida_ui.js', import.meta.url), 'utf8');
 const G = nome('Bacche di goji secche'), C = nome('Cavolfiore');
 
-test('138 A: cavolfiore e goji gialli per prudenza, con il motivo nella scheda', () => {
+test('149 B: cavolfiore e goji tornano verdi, come dicono gli studi (supera la 138 A)', () => {
   for (const a of [G, C]) {
-    assert.equal(livelloStandard(a), 'giallo', a.nome);
-    assert.equal(livelloPorzione(a, 0), 'giallo', a.nome);
-    assert.equal(a.prudenza.livello, 'giallo'); assert.ok(a.prudenza.motivo.length > 40);
-    assert.equal(scheda(guida, a).prudenza.motivo, a.prudenza.motivo);
-    assert.equal(perTe(a, {}).stato, 'attenzione');
+    assert.equal(livelloStandard(a), 'verde', a.nome);
+    assert.equal(livelloPorzione(a, 0), 'verde', a.nome);
+    assert.equal(a.prudenza, undefined, a.nome);
+    assert.equal(scheda(guida, a).prudenza, undefined);
+    assert.equal(perTe(a, {}).stato, 'ok');
   }
 });
-test('138 A: la scheda mostra il motivo e il chip della porzione non è verde', () => {
-  assert.match(ui, /a\.prudenza/); assert.match(ui, /piuPrudente\(p\.livello, a\.prudenza/);
-});
-test('138 A: il controllo di coerenza accetta il giallo per prudenza e solo per queste due voci', () => {
+test('149 B: il motivo «per prudenza» non c’è più nella scheda, nei dati e nel codice', () => {
+  assert.doesNotMatch(ui, /a\.prudenza|piuPrudente\(p\.livello/);
+  assert.doesNotMatch(JSON.stringify(guida), /"prudenza"|Giallo per prudenza/);
   assert.deepEqual(verificaCalcoli(guida), []);
-  assert.deepEqual(guida.alimenti.filter(a => a.prudenza).map(a => a.nome).sort(), ['Bacche di goji secche', 'Cavolfiore']);
 });
 test('136 A: mozzarella (due) e yogurt greco restano verdi per il lattosio misurato, con fonte F5 e valori riletti (0,7 / 0,4 / 0,5 g per 100 g)', () => {
   const att = { 'Mozzarella di vacca': 0.7, 'Mozzarella di bufala': 0.4, 'Yogurt greco': 0.5 };
@@ -31,4 +29,4 @@ test('136 A: la regola vale solo per le voci riletta: ricotta e formaggi freschi
   assert.equal(livelloStandard(nome('Ricotta')), 'rosso'); assert.equal(livelloStandard(nome('Formaggi freschi molli')), 'rosso');
   assert.equal(nome('Crema di formaggio').tipo, 'dedotto');
 });
-test('service worker v43', () => assert.match(sw, /app-cibo-static-v43/));
+test('service worker v44', () => assert.match(sw, /app-cibo-static-v44/));

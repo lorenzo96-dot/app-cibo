@@ -3,7 +3,7 @@
 export const norm = t => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const CLASSE = { alto: 'rosso', basso: 'verde', ricco: 'giallo' };
 export const livelloStandard = a => a.livello ?? (a.tipo === 'porzione' ? (a.porzioni[0]?.livello ?? 'giallo') : (CLASSE[a.classe] ?? 'giallo'));
-export const livelloPorzione = (a, i) => a.tipo === 'porzione' ? piuPrudente(a.porzioni[i]?.livello ?? livelloStandard(a), a.prudenza?.livello) : livelloStandard(a);
+export const livelloPorzione = (a, i) => a.tipo === 'porzione' ? (a.porzioni[i]?.livello ?? livelloStandard(a)) : livelloStandard(a);
 // Fase 13b (D1337): livello CALCOLATO. Formula in work/app-cibo-fase13b-20261202/CRITERI.md C1. Soglie per porzione: Varney 2017, tabella 1 (data.soglie).
 const GRADO = { verde: 0, giallo: 1, rosso: 2 };
 export const piuPrudente = (...lv) => lv.filter(Boolean).reduce((m, x) => (GRADO[x] > GRADO[m] ? x : m), 'verde');
@@ -61,7 +61,7 @@ export function cerca(guida, f = {}) {
   return ordina(guida, r, f.ordine);
 }
 export function scheda(guida, a) {
-  return { nome: a.nome, livello: livelloStandard(a), tipo: a.tipo, classe: a.classe, porzioni: a.porzioni, calcolo: a.calcolo, dedotto: a.dedotto, confronto: a.confronto, calcolo_nota: a.calcolo_nota, gruppi: a.gruppi.map(g => guida.gruppi[g]), nota: a.nota, prudenza: a.prudenza, rivista: a.rivista,
+  return { nome: a.nome, livello: livelloStandard(a), tipo: a.tipo, classe: a.classe, porzioni: a.porzioni, calcolo: a.calcolo, dedotto: a.dedotto, confronto: a.confronto, calcolo_nota: a.calcolo_nota, gruppi: a.gruppi.map(g => guida.gruppi[g]), nota: a.nota, rivista: a.rivista,
     fonti: a.fonti.map(id => ({ id, ...guida.fonti[id] })) };
 }
 // Confronto con regole_fodmap.json: una regola ROSSA su un termine che nella guida è VERDE alla porzione standard è una contraddizione.
@@ -92,7 +92,6 @@ export function verificaCalcoli(guida) {
     let atteso;
     if (a.tipo === 'porzione') { const p0 = a.porzioni[0], l0 = calcolaLivello(guida, c, p0.g).livello; atteso = (c.completo || l0 === 'rosso') ? l0 : p0.livello; }
     else { const mon = a.confronto?.monash ?? CLASSE[a.classe] ?? null; atteso = c.completo ? ric.livello : ric.livello === 'rosso' ? 'rosso' : (mon ?? 'giallo'); }
-    if (a.prudenza) atteso = piuPrudente(atteso, a.prudenza.livello); // D1403 (Per te 138 A): giallo per prudenza, con motivo nella scheda
     if (atteso !== livelloStandard(a)) errori.push({ id: a.id, nome: a.nome, cosa: 'livello mostrato', salvato: livelloStandard(a), ricalcolato: atteso });
   }
   return errori;

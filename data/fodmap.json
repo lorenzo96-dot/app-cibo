@@ -523,11 +523,6 @@
    "fonti": [
     "S3"
    ],
-   "livello": "giallo",
-   "prudenza": {
-    "livello": "giallo",
-    "motivo": "Giallo per prudenza (decisione di Lorenzo, 02/12/2026): la fonte Monash dà verde solo alla porzione piccola di 10 g (3 cucchiaini), e un'altra app di riferimento lo dà come alto. Non c'è uno studio con misure. Per porzioni più grandi non c'è un livello."
-   },
    "rivista": "2026-12-02",
    "confronto": {
     "rif_opposti": [
@@ -4529,10 +4524,6 @@
     "F2",
     "S6"
    ],
-   "prudenza": {
-    "livello": "giallo",
-    "motivo": "Giallo per prudenza (decisione di Lorenzo, 02/12/2026): Monash lo dà basso ma senza i grammi della porzione, il calcolo è parziale (manca il mannitolo) e un'altra app di riferimento lo dà come alto."
-   },
    "rivista": "2026-12-02",
    "calcolo": {
     "settore": "altro",
@@ -4586,7 +4577,7 @@
     ]
    },
    "tipo_origine": "classe",
-   "livello": "giallo"
+   "livello": "verde"
   },
   {
    "id": "A125",
