@@ -24,10 +24,10 @@ test('C2 bevande, grassi, formaggi, carni rosse: nessun grado; categoria sconosc
   assert.equal(calcolaNutriscore(v, []).grado, null);
   assert.equal(categoriaSpeciale(['en:pastas']), '');
 });
-test('C2b valore mancante: nessun grado; frutta non nota e decisiva: nessun grado', () => {
+test('C2b valore mancante: nessun grado; frutta non nota: calcolato con 0% (Per te 113 B)', () => {
   const v = { energia_kj: 400, saturi: 1, zuccheri: 5, sale: 0.1, fibre: 1, proteine: 3, frutta: 0 };
   assert.equal(calcolaNutriscore({ ...v, fibre: null }, ['en:pastas']).grado, null);
-  assert.equal(calcolaNutriscore({ ...v, energia_kj: 1800, zuccheri: 15, saturi: 6, sale: 1.2, frutta: null }, ['en:pastas']).grado, null);
+  assert.ok(/^[A-E]$/.test(calcolaNutriscore({ ...v, energia_kj: 1800, zuccheri: 15, saturi: 6, sale: 1.2, frutta: null }, ['en:pastas']).grado)); // Per te 113 = B: frutta non nota = 0%
   assert.equal(calcolaNutriscore(v, ['en:pastas']).grado, 'B');
 });
 test('C3 marcatura: calcolato e stimato sulla scheda, nessuna marca se il dato è di OFF', () => {

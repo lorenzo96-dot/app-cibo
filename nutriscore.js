@@ -42,12 +42,8 @@ export function calcolaNutriscore(v, tags) {
   const mancanti = Object.entries(x).filter(([, val]) => val === null).map(([k]) => k);
   if (mancanti.length) return { grado: null, motivo: `valori mancanti: ${mancanti.join(', ')}` };
   const frutta = num(v?.frutta);
-  // Frutta/verdura/legumi non nota: si calcola con 0% e col massimo; se le due lettere differiscono il grado resta non calcolabile.
+  // Scelta di Lorenzo (Per te 113 = B, 02/12/2026): frutta/verdura/legumi non nota = 0%, come fa Open Food Facts; il grado resta marcato «calcolato».
   const a = lettera(punteggio(x, frutta ?? 0));
-  if (frutta === null) {
-    const b = lettera(punteggio(x, 100));
-    if (a !== b) return { grado: null, motivo: 'frutta/verdura/legumi non noti e decisivi per il grado' };
-  }
   return { grado: a, calcolato: true };
 }
 // Dalla scheda di Open Food Facts (`nutriments`): energia in kJ (da kcal se manca).
