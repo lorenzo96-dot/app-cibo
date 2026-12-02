@@ -14,13 +14,13 @@ test('R117 calcolo completo prevale su Monash: mozzarella (due) e yogurt greco v
   const y = nome('Yogurt greco'); assert.equal(calcolaLivello(guida, y.calcolo, 250).livello, 'rosso');
   for (const n of ['Mozzarella di vacca', 'Mozzarella di bufala', 'Yogurt greco']) assert.match(nome(n).confronto.discordanza, /calcolo/i), assert.match(nome(n).confronto.discordanza, /prevale|vale il calcolo/i, n);
 });
-test('R117 cavolfiore e goji (119): nessuno studio completo, vale Monash: verdi', () => {
-  assert.equal(livelloStandard(nome('Cavolfiore')), 'verde'); assert.equal(livelloStandard(nome('Bacche di goji secche')), 'verde');
+test('R117 cavolfiore e goji (119): nessuno studio completo; dal 02/12 (138 A, D1403) gialli per prudenza', () => {
+  assert.equal(livelloStandard(nome('Cavolfiore')), 'giallo'); assert.equal(livelloStandard(nome('Bacche di goji secche')), 'giallo');
   assert.equal(nome('Cavolfiore').calcolo.completo, false);
 });
 test('R117 le uniche voci non dedotte che cambiano livello sono yogurt greco e le due mozzarelle (rosso -> verde)', () => {
   const cambiate = guida.alimenti.filter(a => a.id in vecchi && vecchi[a.id][0] !== 'dedotto' && a.tipo !== 'dedotto' && livelloStandard(a) !== vecchi[a.id][1]).map(a => a.nome).sort();
-  assert.deepEqual(cambiate, ['Mozzarella di bufala', 'Mozzarella di vacca', 'Yogurt greco']);
+  assert.deepEqual(cambiate, ['Bacche di goji secche', 'Cavolfiore', 'Mozzarella di bufala', 'Mozzarella di vacca', 'Yogurt greco']); // goji e cavolfiore: D1403 (138 A), verde -> giallo
   assert.ok(guida.alimenti.length >= Object.keys(vecchi).length); // 13d: voci nuove aggiunte (test/fase13d.test.mjs)
 });
 test('R117 ordine delle fonti: tra le fonti di livello solo Monash e studi, nessuna FODMAP Friendly o altre non lette', () => {
