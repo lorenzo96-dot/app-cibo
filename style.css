@@ -72,7 +72,7 @@ details[open]>summary::after{content:"\2212"}
 
 /* Fase 13: guida FODMAP */
 .schede{display:flex;gap:.5rem;margin:.4rem 0 .8rem}.schede button{flex:1;padding:.7rem .5rem;border-radius:14px;border:2px solid var(--bordo-pulsante);background:var(--carta);color:var(--testo);font-weight:700;font-size:1rem}.schede button.attivo{background:var(--verde,#1b5e4f);color:#fff;border-color:var(--verde,#1b5e4f)}
-main.vista-guida>section:not(#guida):not(#leggenda){display:none}main.vista-guida>#leggenda{display:none}
+main.vista-guida>section:not(#guida):not(#miaspesa):not(#leggenda){display:none}main.vista-guida>#leggenda{display:none}
 #guida h2{margin:.3rem 0}#guida h3{margin:1rem 0 .4rem}.avviso-fisso{background:#fff7e0;color:#3a2a00;border-left:4px solid #e59a2f;padding:.6rem .8rem;border-radius:8px;font-size:.95rem}
 .tolleranze{margin:.6rem 0;border:1px solid var(--linea);border-radius:12px;padding:.5rem .8rem}.riga-tol{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.4rem 0}.riga-tol select{max-width:55%}
 .filtri{display:grid;gap:.5rem;margin:.8rem 0}.filtri input[type=search],.filtri select,.riga-tol select{padding:.65rem;border:2px solid var(--linea);border-radius:10px;font-size:1rem;width:100%;box-sizing:border-box}.spunta{display:flex;align-items:center;gap:.5rem}.spunta input{width:1.3rem;height:1.3rem}
@@ -83,4 +83,13 @@ main.vista-guida>section:not(#guida):not(#leggenda){display:none}main.vista-guid
 .esito-porzione{padding:.5rem .7rem;border-radius:10px;font-weight:700;color:#111}.esito-porzione.rosso{color:#fff}.preferito{margin:.4rem 0 .6rem;padding:.55rem .8rem;border-radius:10px;border:2px solid var(--bordo-pulsante);background:var(--carta);color:var(--testo);font-weight:600}
 .non-coperti,.fonti-guida{margin-top:.8rem;border:1px solid var(--linea);border-radius:12px;padding:.5rem .8rem}.conta{margin:.2rem 0}
 .calcolo-box{border:1px solid var(--linea);border-radius:10px;padding:.5rem .7rem;margin:.5rem 0;background:rgba(0,0,0,.02)}.calcolo-box h4{margin:.1rem 0 .4rem;font-size:1rem}.riga-grammi{display:flex;gap:.5rem;align-items:center;margin:.3rem 0}.riga-grammi input{width:6.5rem;padding:.35rem .5rem;font-size:1rem}.lista-calcolo{margin:.2rem 0;padding-left:1.1rem}.discordanza{background:#fff4d6;color:#3a2a00;border-left:4px solid #f2a900;padding:.4rem .6rem;border-radius:6px;font-size:.92rem;margin:.4rem 0}.avviso-dedotto{font-weight:600}.solo-classe{color:#1c2b27}.solo-classe.tipo-calcolato{background:#e3f2e8}.solo-classe.tipo-dedotto{background:#eceff3}.solo-classe.tipo-classe{background:#eef0ef}
-
+/* D1361: La mia spesa */
+#miaspesa h2{margin:.3rem 0}.riepilogo-spesa{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.6rem 0}
+.conta-esito{border-radius:14px;padding:.6rem .4rem;text-align:center;border:2px solid var(--linea);background:var(--carta)}.conta-esito strong{display:block;font-size:1.7rem;line-height:1.1}.conta-esito span{font-size:.9rem;color:var(--tenue)}
+.conta-esito.ok{border-color:#2a8a73}.conta-esito.lim{border-color:#e59a2f}.conta-esito.ko{border-color:#b5372e}
+.correzioni ol{padding-left:1.2rem;margin:.4rem 0}.correzioni li{margin:.6rem 0}.correzioni li strong{display:block}
+.pasti-nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .5rem}.pasti-nav button{flex:1 1 auto;padding:.55rem .6rem;border-radius:12px;border:2px solid var(--bordo-pulsante);background:var(--carta);color:var(--testo);font-weight:600}.pasti-nav button.attivo{background:var(--verde);color:#fff;border-color:var(--verde)}
+.blocco-spesa{border:1px solid var(--linea);border-radius:14px;padding:.2rem .7rem;margin:.5rem 0;border-left:6px solid var(--linea)}.blocco-spesa.ok{border-left-color:#2a8a73}.blocco-spesa.alt{border-left-color:#1b5e4f}.blocco-spesa.lim{border-left-color:#e59a2f}.blocco-spesa.ko{border-left-color:#b5372e}
+.voce-spesa{padding:.45rem 0;border-top:1px solid var(--linea);overflow-wrap:anywhere}.riga-nome{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.marca-dedotto{font-size:.75rem;padding:.05rem .45rem;border-radius:999px;background:#eceff1;color:#37474f;border:1px solid #cfd8dc}
+.alt-per{color:var(--titolo);font-weight:600}
+.note-spesa{margin:.4rem 0;padding-left:1.1rem}.ctl{color:#7a4a00}

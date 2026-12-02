@@ -6,6 +6,7 @@ import { leggiTestoFoto } from './ocr.js';
 import { calcolaVoto, coloreNutriscore } from './voto.js';
 import { completaDati } from './completa.js';
 import { avviaGuida } from './guida_ui.js';
+import { avviaMiaSpesa } from './miaspesa_ui.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
 import { filtraRisultati, righeNascosti, CAMPI_RICERCA } from './ricerca.js';
@@ -313,12 +314,15 @@ $('importa').addEventListener('change', async e => {
 
 
 // Fase 13: due sezioni, «Prodotti» e «Guida FODMAP» (la guida si carica la prima volta che si apre).
-let guidaCaricata = false;
+let guidaCaricata = false, spesaCaricata = false;
 function vai(sezione) {
-  const g = sezione === 'guida'; document.querySelector('main').classList.toggle('vista-guida', g);
-  $('guida').hidden = !g; $('vai-guida').setAttribute('aria-pressed', String(g)); $('vai-prodotti').setAttribute('aria-pressed', String(!g)); $('vai-guida').classList.toggle('attivo', g); $('vai-prodotti').classList.toggle('attivo', !g);
+  const g = sezione === 'guida', sp = sezione === 'spesa'; document.querySelector('main').classList.toggle('vista-guida', g || sp);
+  $('guida').hidden = !g; $('miaspesa').hidden = !sp;
+  for (const [id, on] of [['vai-guida', g], ['vai-spesa', sp], ['vai-prodotti', !g && !sp]]) { $(id).setAttribute('aria-pressed', String(on)); $(id).classList.toggle('attivo', on); }
   if (g && !guidaCaricata) { guidaCaricata = true; avviaGuida($('guida'), scarica).catch(e => { guidaCaricata = false; $('guida').textContent = `Guida non caricata: ${e.message}`; }); }
+  if (sp && !spesaCaricata) { spesaCaricata = true; avviaMiaSpesa($('miaspesa'), scarica).catch(e => { spesaCaricata = false; $('miaspesa').textContent = `La mia spesa non è caricata: ${e.message}`; }); }
 }
 $('vai-prodotti').addEventListener('click', () => vai('prodotti'));
 $('vai-guida').addEventListener('click', () => vai('guida'));
+$('vai-spesa').addEventListener('click', () => vai('spesa'));
 if (location.hash === '#guida') vai('guida');
