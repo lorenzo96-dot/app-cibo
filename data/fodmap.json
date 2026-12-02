@@ -1,0 +1,3701 @@
+{
+ "versione": "1.0",
+ "revisione": "2026-12-02",
+ "nota": "Guida informativa agli alimenti per la dieta low FODMAP, costruita solo da pagine pubbliche lette (vedi «fonti»). Non è una copia di altre app né dell’app Monash, che ha molte porzioni non pubbliche. Non sostituisce dietista o medico.",
+ "fonti": {
+  "S1": {
+   "testo": "Monash University, «High and low FODMAP foods» (elenco di esempio per categoria; la pagina non indica una data, nel piè di pagina «Copyright 2019»)",
+   "url": "https://www.monashfodmap.com/about-fodmap-and-ibs/high-and-low-fodmap-foods/",
+   "data": "senza data",
+   "tipo": "classe",
+   "letta": "2026-12-02"
+  },
+  "S2": {
+   "testo": "Monash University, blog «Low FODMAP Shopping List» (Chloe Valentine, dietista)",
+   "url": "http://www.monashfodmap.com/blog/low-fodmap-shopping-list/",
+   "data": "2025-02-03",
+   "tipo": "porzione",
+   "letta": "2026-12-02"
+  },
+  "S3": {
+   "testo": "Monash University, blog «Getting enough fibre» (Dr Jane Varney): porzioni basse FODMAP in grammi",
+   "url": "http://www.monashfodmap.com/blog/getting-enough-fibre/",
+   "data": "2021-01-14",
+   "tipo": "porzione",
+   "letta": "2026-12-02"
+  },
+  "S4": {
+   "testo": "Monash University, blog «Understanding the traffic lights in the Monash FODMAP Diet App» (Lyndal Collins)",
+   "url": "https://monashfodmap.com/blog/traffic-light-system/",
+   "data": "2018-10-30",
+   "tipo": "porzione",
+   "letta": "2026-12-02"
+  },
+  "S5": {
+   "testo": "Monash University, blog «Serving size and FODMAPs – why is it so important?» (Lyndal Collins)",
+   "url": "https://www.monashfodmap.com/blog/serving-size-and-fodmaps-why-it-so-important/",
+   "data": "2017-12-05",
+   "tipo": "porzione",
+   "letta": "2026-12-02"
+  },
+  "S6": {
+   "testo": "Monash University, blog «Low FODMAP Plant-Based Swaps» (Melissa D’Elia)",
+   "url": "https://www.monashfodmap.com/blog/low-fodmap-plant-based-swaps/",
+   "data": "2026-10-29",
+   "tipo": "classe",
+   "letta": "2026-12-02"
+  },
+  "S7": {
+   "testo": "Monash University, blog «Fructose Changes for Vegetables in the Monash FODMAP App» (Chloe Swiney)",
+   "url": "https://www.monashfodmap.com/blog/fructose-changes-vegetables/",
+   "data": "2024-07-22",
+   "tipo": "porzione",
+   "letta": "2026-12-02"
+  },
+  "S8": {
+   "testo": "Monash University, blog «Avocado and FODMAPs - a smashing new discovery!» (Monash FODMAP Team)",
+   "url": "https://monashfodmap.com/blog/avocado-and-fodmaps-a-smashing-new-discovery/",
+   "data": "2024-02-26",
+   "tipo": "classe",
+   "letta": "2026-12-02"
+  }
+ },
+ "categorie": [
+  {
+   "id": "verdura",
+   "nome": "Verdura"
+  },
+  {
+   "id": "frutta",
+   "nome": "Frutta"
+  },
+  {
+   "id": "cereali",
+   "nome": "Cereali, pane e pasta"
+  },
+  {
+   "id": "legumi",
+   "nome": "Legumi, tofu e proteine vegetali"
+  },
+  {
+   "id": "latte",
+   "nome": "Latte e derivati"
+  },
+  {
+   "id": "carne",
+   "nome": "Carne, pesce e uova"
+  },
+  {
+   "id": "secca",
+   "nome": "Frutta secca e semi"
+  },
+  {
+   "id": "dolcificanti",
+   "nome": "Zuccheri e dolcificanti"
+  },
+  {
+   "id": "bevande",
+   "nome": "Bevande"
+  },
+  {
+   "id": "condimenti",
+   "nome": "Condimenti, spezie e salse"
+  },
+  {
+   "id": "piatti",
+   "nome": "Piatti e prodotti comuni"
+  }
+ ],
+ "gruppi": {
+  "fruttani": "Fruttani",
+  "gos": "GOS",
+  "lattosio": "Lattosio",
+  "fruttosio": "Fruttosio in eccesso",
+  "sorbitolo": "Sorbitolo",
+  "mannitolo": "Mannitolo",
+  "polioli": "Polioli"
+ },
+ "alimenti": [
+  {
+   "id": "A001",
+   "nome": "Bulgur crudo",
+   "sinonimi": [
+    "burghul"
+   ],
+   "categoria": "cereali",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 44,
+     "misura": "¼ di tazza",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A002",
+   "nome": "Lenticchie verdi lessate",
+   "sinonimi": [
+    "lenticchie"
+   ],
+   "categoria": "legumi",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 23,
+     "misura": "¼ di tazza",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A003",
+   "nome": "Mandorle con la pelle",
+   "sinonimi": [
+    "mandorla",
+    "mandorle"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 12,
+     "misura": "10 mandorle",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A004",
+   "nome": "Semi di girasole",
+   "sinonimi": [],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 6,
+     "misura": "2 cucchiaini",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A005",
+   "nome": "Pomodori secchi",
+   "sinonimi": [
+    "pomodoro secco"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 8,
+     "misura": "3 pezzi",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A006",
+   "nome": "Banana acerba",
+   "sinonimi": [
+    "banana poco matura",
+    "banana ferma"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 100,
+     "misura": "1 media",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A007",
+   "nome": "Peperone rosso",
+   "sinonimi": [
+    "peperoni rossi"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "¼ di peperone medio",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello. ATTENZIONE: la lista di esempio Monash (S1, senza data) mette il peperone rosso fra gli alti; le due fonti non concordano e si mostrano entrambe.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A008",
+   "nome": "Ceci in scatola scolati",
+   "sinonimi": [
+    "ceci"
+   ],
+   "categoria": "legumi",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 42,
+     "misura": "¼ di tazza",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A009",
+   "nome": "Mais fresco in pannocchia",
+   "sinonimi": [
+    "pannocchia",
+    "granturco"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 38,
+     "misura": "½ pannocchia",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A010",
+   "nome": "Bacche di goji secche",
+   "sinonimi": [
+    "goji"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 10,
+     "misura": "3 cucchiaini",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A011",
+   "nome": "Farina di mandorle",
+   "sinonimi": [],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 24,
+     "misura": "¼ di tazza",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A012",
+   "nome": "Nocciole",
+   "sinonimi": [
+    "nocciola"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 15,
+     "misura": "10 nocciole",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A013",
+   "nome": "Arachidi",
+   "sinonimi": [
+    "arachide",
+    "noccioline americane"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 28,
+     "misura": "32 arachidi",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A014",
+   "nome": "Noci",
+   "sinonimi": [
+    "noce"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 30,
+     "misura": "10 metà di noce",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A015",
+   "nome": "Bietola",
+   "sinonimi": [
+    "bietole",
+    "silverbeet"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 ½ tazze tritata",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A016",
+   "nome": "Mandarino sbucciato",
+   "sinonimi": [
+    "mandarini",
+    "clementina"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 125,
+     "misura": "2 piccoli",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A017",
+   "nome": "Kiwi giallo",
+   "sinonimi": [
+    "kiwi gold"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 150,
+     "misura": "2 piccoli sbucciati",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A018",
+   "nome": "Noci del Brasile",
+   "sinonimi": [
+    "noce del brasile",
+    "castagne del para"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 40,
+     "misura": "10 noci",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A019",
+   "nome": "Noci macadamia",
+   "sinonimi": [
+    "macadamia"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 40,
+     "misura": "20 noci",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A020",
+   "nome": "Arancia",
+   "sinonimi": [
+    "arance"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 130,
+     "misura": "1 media sbucciata",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A021",
+   "nome": "Pastinaca",
+   "sinonimi": [],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 media",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A022",
+   "nome": "Ananas",
+   "sinonimi": [],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 140,
+     "misura": "1 tazza a pezzi",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A023",
+   "nome": "Melograno",
+   "sinonimi": [
+    "melagrana"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 45,
+     "misura": "¼ di tazza di semi",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A024",
+   "nome": "Quinoa cotta",
+   "sinonimi": [
+    "quinoa"
+   ],
+   "categoria": "cereali",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 155,
+     "misura": "1 tazza cotta",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A025",
+   "nome": "Lamponi",
+   "sinonimi": [
+    "lampone"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 60,
+     "misura": "30 lamponi",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A026",
+   "nome": "Rabarbaro",
+   "sinonimi": [],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 150,
+     "misura": "1 tazza a pezzi",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A027",
+   "nome": "Riso integrale bollito",
+   "sinonimi": [
+    "riso integrale"
+   ],
+   "categoria": "cereali",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 180,
+     "misura": "1 tazza cotto",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A028",
+   "nome": "Semi di lino",
+   "sinonimi": [
+    "lino",
+    "semi di lino"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 15,
+     "misura": "1 cucchiaio",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A029",
+   "nome": "Tahin",
+   "sinonimi": [
+    "tahini",
+    "crema di sesamo"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 30,
+     "misura": "2 cucchiai",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A030",
+   "nome": "Cocco fresco (polpa)",
+   "sinonimi": [
+    "cocco"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 64,
+     "misura": "⅔ di tazza",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A031",
+   "nome": "Noodles di grano saraceno (soba) secchi",
+   "sinonimi": [
+    "soba"
+   ],
+   "categoria": "cereali",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 90,
+     "misura": "⅓ di tazza",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A032",
+   "nome": "Fiocchi d’avena",
+   "sinonimi": [
+    "avena",
+    "porridge"
+   ],
+   "categoria": "cereali",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 52,
+     "misura": "½ tazza di fiocchi crudi",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A033",
+   "nome": "Kiwi verde",
+   "sinonimi": [
+    "kiwi"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 150,
+     "misura": "2 piccoli sbucciati",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A034",
+   "nome": "Frutto della passione",
+   "sinonimi": [
+    "passion fruit",
+    "maracuja"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 46,
+     "misura": "2 frutti",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A035",
+   "nome": "Tofu sodo",
+   "sinonimi": [
+    "tofu",
+    "tofu compatto"
+   ],
+   "categoria": "legumi",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 160,
+     "misura": "⅔ di tazza a cubetti",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A036",
+   "nome": "Grano saraceno cotto",
+   "sinonimi": [
+    "grano saraceno"
+   ],
+   "categoria": "cereali",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 135,
+     "misura": "¾ di tazza cotto",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A037",
+   "nome": "Semi di chia",
+   "sinonimi": [
+    "chia"
+   ],
+   "categoria": "secca",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 24,
+     "misura": "2 cucchiai",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A038",
+   "nome": "Popcorn",
+   "sinonimi": [
+    "pop corn"
+   ],
+   "categoria": "cereali",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 60,
+     "misura": "½ confezione (3,5 tazze)",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: porzione bassa in FODMAP. Per porzioni più grandi la fonte pubblica non dà il livello.",
+   "fonti": [
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A039",
+   "nome": "Lattuga",
+   "sinonimi": [
+    "insalata"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A040",
+   "nome": "Pak choi",
+   "sinonimi": [
+    "bok choy"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A041",
+   "nome": "Cavolo rosso",
+   "sinonimi": [
+    "cavolo viola"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A042",
+   "nome": "Cavolo bianco",
+   "sinonimi": [
+    "cavolo cappuccio",
+    "cappuccio"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A043",
+   "nome": "Cavolo riccio (kale)",
+   "sinonimi": [
+    "kale",
+    "collard greens"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "½ tazza tritata",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2",
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A044",
+   "nome": "Spinaci",
+   "sinonimi": [
+    "spinaci baby"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1,5 tazze tritate",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2",
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A045",
+   "nome": "Carota",
+   "sinonimi": [
+    "carote"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 media",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2",
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A046",
+   "nome": "Patata",
+   "sinonimi": [
+    "patate"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "½ media con buccia",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2",
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A047",
+   "nome": "Patata dolce",
+   "sinonimi": [
+    "patate dolci",
+    "batata"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A048",
+   "nome": "Ravanello",
+   "sinonimi": [
+    "ravanelli"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A049",
+   "nome": "Igname",
+   "sinonimi": [
+    "yam"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A050",
+   "nome": "Taccole",
+   "sinonimi": [
+    "piselli mangiatutto",
+    "mange tout",
+    "snow pea"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A051",
+   "nome": "Fagiolini",
+   "sinonimi": [
+    "fagiolini verdi",
+    "green bean"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "15 fagiolini",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2",
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A052",
+   "nome": "Melanzana",
+   "sinonimi": [
+    "melanzane",
+    "aubergine"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 tazza con buccia",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2",
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A053",
+   "nome": "Peperone verde",
+   "sinonimi": [
+    "peperoni verdi"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A054",
+   "nome": "Cetriolo",
+   "sinonimi": [
+    "cetrioli"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A055",
+   "nome": "Zucca kabocha",
+   "sinonimi": [
+    "kabocha",
+    "zucca giapponese"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A056",
+   "nome": "Barbabietola sott’aceto",
+   "sinonimi": [
+    "barbabietola",
+    "rapa rossa sott’aceto"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A057",
+   "nome": "Pomodoro in scatola",
+   "sinonimi": [
+    "pomodori pelati",
+    "pelati"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A058",
+   "nome": "Broccolo (testa)",
+   "sinonimi": [
+    "broccoli"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "¾ di tazza",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2",
+    "S3"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A059",
+   "nome": "Mais in chicchi",
+   "sinonimi": [
+    "mais dolce"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A060",
+   "nome": "Fungo orecchione",
+   "sinonimi": [
+    "orecchione",
+    "pleurotus",
+    "oyster mushroom"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "1 porzione standard",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [],
+   "nota": "Fonte: basso in FODMAP a 1 porzione standard (75 g).",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A061",
+   "nome": "Avocado",
+   "sinonimi": [
+    "avocado maturo"
+   ],
+   "categoria": "frutta",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 80,
+     "misura": "½ avocado (porzione standard)",
+     "livello": "rosso"
+    },
+    {
+     "g": 45,
+     "misura": "porzione ridotta",
+     "livello": "giallo"
+    },
+    {
+     "g": 30,
+     "misura": "porzione piccola",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [
+    "polioli"
+   ],
+   "nota": "La fonte S4 (2018) dà 80 g rosso, 45 g giallo, 30 g verde e il polialcol sorbitolo; nel 2024 Monash ha trovato che lo zucchero è il perseitolo (non il sorbitolo) e ha aggiornato le porzioni e i semafori senza cambiare il rosso della porzione standard (S8): i grammi aggiornati non sono pubblici, qui restano quelli del 2018.",
+   "fonti": [
+    "S4",
+    "S8"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A062",
+   "nome": "Pane integrale di frumento",
+   "sinonimi": [
+    "pane integrale",
+    "pane di grano integrale"
+   ],
+   "categoria": "cereali",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 48,
+     "misura": "2 fette (porzione tipica, 2 × 24 g)",
+     "livello": "rosso"
+    },
+    {
+     "g": 24,
+     "misura": "1 fetta",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Rosso a 2 fette, verde a 1 fetta (24 g): la fonte S5 non dà il valore di fruttani.",
+   "fonti": [
+    "S5"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A063",
+   "nome": "Broccolini (solo cimette)",
+   "sinonimi": [
+    "broccolini"
+   ],
+   "categoria": "verdura",
+   "tipo": "porzione",
+   "porzioni": [
+    {
+     "g": 75,
+     "misura": "porzione standard",
+     "livello": "rosso"
+    },
+    {
+     "g": 21,
+     "misura": "porzione ridotta",
+     "livello": "verde"
+    }
+   ],
+   "gruppi": [
+    "fruttosio"
+   ],
+   "nota": "Dopo la revisione di luglio 2024 la porzione verde è scesa da 58 g a 21 g (fonte S7).",
+   "fonti": [
+    "S7"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A064",
+   "nome": "Carciofo",
+   "sinonimi": [
+    "carciofi"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato fra le verdure ricche di fruttani.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A065",
+   "nome": "Asparagi",
+   "sinonimi": [
+    "asparago"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A066",
+   "nome": "Aglio",
+   "sinonimi": [
+    "spicchio d’aglio"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato fra le verdure ricche di fruttani.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A067",
+   "nome": "Piselli verdi",
+   "sinonimi": [
+    "piselli",
+    "pisellini"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A068",
+   "nome": "Porro",
+   "sinonimi": [
+    "porri"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato fra le verdure ricche di fruttani.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A069",
+   "nome": "Funghi",
+   "sinonimi": [
+    "fungo",
+    "champignon",
+    "porcini"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "mannitolo"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato fra le verdure ricche di mannitolo. Il fungo orecchione ha una voce a parte (basso a 75 g, fonte S2).",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A070",
+   "nome": "Cipolla",
+   "sinonimi": [
+    "cipolle"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citata fra le verdure ricche di fruttani.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A071",
+   "nome": "Cipollotto",
+   "sinonimi": [
+    "cipolla verde",
+    "cipollotti",
+    "spring onion"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato nel testo fra le verdure ricche di fruttani (non nella tabella dell’elenco di esempio).",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A072",
+   "nome": "Sedano",
+   "sinonimi": [
+    "sedano"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "ricco",
+   "porzioni": [],
+   "gruppi": [
+    "mannitolo"
+   ],
+   "nota": "Fonte S1: «particolarmente ricco» di mannitolo; la fonte non dà il livello né la porzione.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A073",
+   "nome": "Mele",
+   "sinonimi": [
+    "mela"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio",
+    "sorbitolo"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citate fra la frutta con fruttosio in eccesso e sorbitolo.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A074",
+   "nome": "Succo di mela",
+   "sinonimi": [
+    "spremuta di mela"
+   ],
+   "categoria": "bevande",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A075",
+   "nome": "Ciliegie",
+   "sinonimi": [
+    "ciliegia"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio",
+    "sorbitolo"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citate con fruttosio in eccesso e sorbitolo.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A076",
+   "nome": "Frutta secca (uvetta, fichi secchi, datteri…)",
+   "sinonimi": [
+    "frutta disidratata",
+    "uvetta",
+    "uva sultanina",
+    "datteri",
+    "fichi secchi"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte dice «dried fruit» in generale: i singoli frutti (uvetta, datteri) non sono nominati.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A077",
+   "nome": "Mango",
+   "sinonimi": [],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato con fruttosio in eccesso.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A078",
+   "nome": "Nettarine",
+   "sinonimi": [
+    "nettarina",
+    "pesca noce"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A079",
+   "nome": "Pesche",
+   "sinonimi": [
+    "pesca"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "sorbitolo"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citate fra i frutti ricchi di sorbitolo.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A080",
+   "nome": "Pere",
+   "sinonimi": [
+    "pera"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio",
+    "sorbitolo"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fruttosio e sorbitolo sono i FODMAP principali della pera.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A081",
+   "nome": "Pera nashi",
+   "sinonimi": [
+    "nashi"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio",
+    "sorbitolo"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citata con fruttosio in eccesso e sorbitolo (nel testo, non nella tabella).",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A082",
+   "nome": "Prugne",
+   "sinonimi": [
+    "susine",
+    "prugna",
+    "susina"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "sorbitolo"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citate fra i frutti ricchi di sorbitolo.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A083",
+   "nome": "Anguria",
+   "sinonimi": [
+    "cocomero"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citata con fruttosio in eccesso.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A084",
+   "nome": "Fico",
+   "sinonimi": [
+    "fichi"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato con fruttosio in eccesso (nel testo, non nella tabella).",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A085",
+   "nome": "Melone cantalupo",
+   "sinonimi": [
+    "cantalupo",
+    "melone"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A086",
+   "nome": "Mirtilli",
+   "sinonimi": [
+    "mirtillo"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Anche S2 lo elenca fra i frutti bassi, senza porzione.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A087",
+   "nome": "Fragole",
+   "sinonimi": [
+    "fragola"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: frutto basso, la porzione è nell’app Monash.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A088",
+   "nome": "Carambola",
+   "sinonimi": [
+    "frutto stella",
+    "star fruit"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: la porzione è nell’app Monash.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A089",
+   "nome": "Papaya",
+   "sinonimi": [
+    "papaia"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: la porzione è nell’app Monash.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A090",
+   "nome": "Litchi in scatola",
+   "sinonimi": [
+    "lychee"
+   ],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: la porzione è nell’app Monash.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A091",
+   "nome": "Chips di banana",
+   "sinonimi": [],
+   "categoria": "frutta",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: la porzione è nell’app Monash.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A092",
+   "nome": "Latte vaccino",
+   "sinonimi": [
+    "latte",
+    "latte intero",
+    "latte parzialmente scremato"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "lattosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Il lattosio è il FODMAP principale del latte.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A093",
+   "nome": "Budino e crema pasticcera",
+   "sinonimi": [
+    "custard",
+    "crema",
+    "budino"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A094",
+   "nome": "Latte evaporato",
+   "sinonimi": [],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A095",
+   "nome": "Gelato",
+   "sinonimi": [
+    "gelati"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A096",
+   "nome": "Latte condensato zuccherato",
+   "sinonimi": [
+    "latte condensato"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A097",
+   "nome": "Yogurt",
+   "sinonimi": [
+    "yoghurt"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "lattosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Elencato fra i latticini ad alto lattosio.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A098",
+   "nome": "Formaggi freschi molli",
+   "sinonimi": [
+    "ricotta",
+    "mascarpone",
+    "stracchino",
+    "crescenza",
+    "formaggio spalmabile"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "lattosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte dice «soft cheeses» ad alto lattosio; i singoli formaggi (ricotta, stracchino…) non sono nominati: l’elenco dei sinonimi è un’associazione nostra.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A099",
+   "nome": "Latte senza lattosio",
+   "sinonimi": [
+    "latte delattosato",
+    "latticini senza lattosio"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonti S1 e S2.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A100",
+   "nome": "Formaggi stagionati",
+   "sinonimi": [
+    "grana",
+    "parmigiano",
+    "pecorino",
+    "formaggi a pasta dura",
+    "hard cheese"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte dice «hard cheeses» (basso lattosio); i singoli formaggi italiani non sono nominati.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A101",
+   "nome": "Brie e camembert",
+   "sinonimi": [
+    "brie",
+    "camembert"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A102",
+   "nome": "Feta",
+   "sinonimi": [],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A103",
+   "nome": "Burro",
+   "sinonimi": [],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Il testo S1 lo cita fra i latticini naturalmente bassi in lattosio.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A104",
+   "nome": "Latte di mandorla",
+   "sinonimi": [],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonti S1 e S6.",
+   "fonti": [
+    "S1",
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A105",
+   "nome": "Latte di riso",
+   "sinonimi": [],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S6 (2026).",
+   "fonti": [
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A106",
+   "nome": "Latte di soia da proteine di soia",
+   "sinonimi": [
+    "bevanda di soia",
+    "latte di soia"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Basso solo se fatto con proteine di soia; vedi la voce del latte di soia da fagioli interi (alto). Fonti S1, S2, S6.",
+   "fonti": [
+    "S1",
+    "S2",
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A107",
+   "nome": "Latte di soia da fagioli interi",
+   "sinonimi": [
+    "soia in grani"
+   ],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Alto se fatto con i fagioli interi di soia.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A108",
+   "nome": "Yogurt di cocco",
+   "sinonimi": [],
+   "categoria": "latte",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S6 (2026).",
+   "fonti": [
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A109",
+   "nome": "Carne semplice cotta",
+   "sinonimi": [
+    "pollo",
+    "manzo",
+    "maiale",
+    "agnello",
+    "tacchino",
+    "carne"
+   ],
+   "categoria": "carne",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte dice che carni, pollame e pesce naturali sono privi di FODMAP; le versioni marinate o lavorate possono avere aglio e cipolla.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A110",
+   "nome": "Pesce e frutti di mare semplici",
+   "sinonimi": [
+    "pesce",
+    "gamberi",
+    "frutti di mare"
+   ],
+   "categoria": "carne",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Come la carne semplice.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A111",
+   "nome": "Uova",
+   "sinonimi": [
+    "uovo"
+   ],
+   "categoria": "carne",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonti S1 e S2.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A112",
+   "nome": "Carni marinate",
+   "sinonimi": [
+    "carne marinata"
+   ],
+   "categoria": "carne",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte dice «alcune»: dipende dalla marinata (aglio, cipolla).",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A113",
+   "nome": "Salumi e salsicce",
+   "sinonimi": [
+    "salame",
+    "salsiccia",
+    "wurstel",
+    "mortadella"
+   ],
+   "categoria": "carne",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte dice «alcune carni lavorate (per esempio salsiccia, salame)»; i singoli salumi italiani non sono nominati.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A114",
+   "nome": "Legumi (la maggior parte)",
+   "sinonimi": [
+    "fagioli",
+    "legumi"
+   ],
+   "categoria": "legumi",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "gos"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte dice «most legumes/pulses»: i GOS sono il FODMAP principale; le eccezioni (lenticchie verdi, ceci in scatola) hanno una voce a parte con grammi.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A115",
+   "nome": "Fagioli rossi",
+   "sinonimi": [
+    "fagioli kidney",
+    "kidney beans"
+   ],
+   "categoria": "legumi",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "gos"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citati fra i legumi ricchi di GOS.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A116",
+   "nome": "Piselli spezzati secchi",
+   "sinonimi": [
+    "split peas"
+   ],
+   "categoria": "legumi",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "gos"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citati fra i legumi ricchi di GOS.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A117",
+   "nome": "Falafel",
+   "sinonimi": [],
+   "categoria": "legumi",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "gos"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citato fra i legumi ricchi di GOS.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A118",
+   "nome": "Fagioli al forno",
+   "sinonimi": [
+    "baked beans"
+   ],
+   "categoria": "legumi",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "gos"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citati fra i legumi ricchi di GOS.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A119",
+   "nome": "Tempeh",
+   "sinonimi": [],
+   "categoria": "legumi",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonti S1, S2, S6.",
+   "fonti": [
+    "S1",
+    "S2",
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A120",
+   "nome": "Micoproteina (carne vegetale macinata)",
+   "sinonimi": [
+    "mycoprotein",
+    "quorn"
+   ],
+   "categoria": "legumi",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S6 (2026): «a standard serve is low FODMAP»; la porzione è nell’app Monash.",
+   "fonti": [
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A121",
+   "nome": "Carne vegetale macinata (di legumi)",
+   "sinonimi": [
+    "vegetarian mince"
+   ],
+   "categoria": "legumi",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Elencata fra le opzioni alte nei condimenti e salse.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A122",
+   "nome": "Fiori di banano in scatola",
+   "sinonimi": [
+    "banana blossom"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S6 (2026), scolati.",
+   "fonti": [
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A123",
+   "nome": "Jackfruit giovane in scatola",
+   "sinonimi": [
+    "jackfruit"
+   ],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S6 (2026), scolato.",
+   "fonti": [
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A124",
+   "nome": "Cavolfiore",
+   "sinonimi": [],
+   "categoria": "verdura",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S6 (2026): è stato ritestato e ora ha una porzione bassa più grande; i grammi non sono pubblici. Le regole del voto lo danno medio senza porzione.",
+   "fonti": [
+    "S6"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A125",
+   "nome": "Pane di frumento, segale o orzo",
+   "sinonimi": [
+    "pane",
+    "pane di grano",
+    "pane di segale"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Alto alla porzione tipica; per il pane integrale a fette c’è una voce con grammi.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A126",
+   "nome": "Cereali da colazione",
+   "sinonimi": [
+    "cereali",
+    "corn flakes di frumento"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte non distingue i tipi.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A127",
+   "nome": "Biscotti e snack",
+   "sinonimi": [
+    "biscotti",
+    "snack"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte non distingue i tipi.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A128",
+   "nome": "Muesli con frumento",
+   "sinonimi": [
+    "muesli"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A129",
+   "nome": "Pasta di frumento",
+   "sinonimi": [
+    "pasta",
+    "spaghetti",
+    "penne"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citata fra i cereali ricchi di fruttani.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A130",
+   "nome": "Cracker di segale",
+   "sinonimi": [
+    "rye crispbread",
+    "pane croccante di segale"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A131",
+   "nome": "Pane di spelta a lievitazione naturale",
+   "sinonimi": [
+    "sourdough spelt",
+    "pane di spelta"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S1; S2 elenca anche il pane a lievitazione naturale in generale.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A132",
+   "nome": "Pane senza glutine",
+   "sinonimi": [
+    "pane senza frumento"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: controllare gli ingredienti (farine di soia o legumi).",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A133",
+   "nome": "Fiocchi di quinoa",
+   "sinonimi": [],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A134",
+   "nome": "Pasta di riso o di mais",
+   "sinonimi": [
+    "pasta senza glutine",
+    "pasta di mais",
+    "pasta di riso"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonti S1 e S2: controllare gli ingredienti delle paste senza glutine.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A135",
+   "nome": "Gallette di riso",
+   "sinonimi": [
+    "gallette di riso semplici",
+    "rice cakes"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A136",
+   "nome": "Riso",
+   "sinonimi": [
+    "riso bianco"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: la porzione è nell’app Monash.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A137",
+   "nome": "Miglio",
+   "sinonimi": [],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A138",
+   "nome": "Couscous senza glutine",
+   "sinonimi": [],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2. Il couscous normale (di frumento) non è nominato da nessuna fonte letta.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A139",
+   "nome": "Fiocchi di mais senza glutine",
+   "sinonimi": [
+    "corn flakes senza glutine"
+   ],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A140",
+   "nome": "Noodles di riso",
+   "sinonimi": [],
+   "categoria": "cereali",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A141",
+   "nome": "Anacardi",
+   "sinonimi": [
+    "anacardo",
+    "noci di acagiù"
+   ],
+   "categoria": "secca",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "gos",
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citati con GOS e fruttani.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A142",
+   "nome": "Pistacchi",
+   "sinonimi": [
+    "pistacchio"
+   ],
+   "categoria": "secca",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "gos",
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Citati fra le noci alte; per il gruppo FODMAP la fonte indica GOS e fruttani per le noci in generale.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A143",
+   "nome": "Noci pecan",
+   "sinonimi": [
+    "pecan"
+   ],
+   "categoria": "secca",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A144",
+   "nome": "Castagne",
+   "sinonimi": [
+    "castagna"
+   ],
+   "categoria": "secca",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A145",
+   "nome": "Semi di zucca",
+   "sinonimi": [
+    "zucca semi",
+    "pepitas"
+   ],
+   "categoria": "secca",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonti S1 e S2.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A146",
+   "nome": "Semi di canapa",
+   "sinonimi": [
+    "hemp"
+   ],
+   "categoria": "secca",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A147",
+   "nome": "Semi di sesamo",
+   "sinonimi": [
+    "sesamo"
+   ],
+   "categoria": "secca",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A148",
+   "nome": "Sciroppo di glucosio-fruttosio",
+   "sinonimi": [
+    "sciroppo di mais ad alto fruttosio",
+    "HFCS"
+   ],
+   "categoria": "dolcificanti",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A149",
+   "nome": "Miele",
+   "sinonimi": [],
+   "categoria": "dolcificanti",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttosio"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A150",
+   "nome": "Dolciumi senza zucchero",
+   "sinonimi": [
+    "caramelle senza zucchero",
+    "gomme senza zucchero"
+   ],
+   "categoria": "dolcificanti",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "polioli"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. La fonte cita sorbitolo, xilitolo ed eritritolo fra i polioli.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A151",
+   "nome": "Cioccolato fondente",
+   "sinonimi": [],
+   "categoria": "dolcificanti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A152",
+   "nome": "Sciroppo d’acero",
+   "sinonimi": [],
+   "categoria": "dolcificanti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A153",
+   "nome": "Sciroppo di riso",
+   "sinonimi": [],
+   "categoria": "dolcificanti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A154",
+   "nome": "Zucchero da tavola",
+   "sinonimi": [
+    "zucchero",
+    "saccarosio"
+   ],
+   "categoria": "dolcificanti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A155",
+   "nome": "Succo di mirtillo rosso",
+   "sinonimi": [
+    "cranberry"
+   ],
+   "categoria": "bevande",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A156",
+   "nome": "Salsa barbecue",
+   "sinonimi": [
+    "bbq"
+   ],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A157",
+   "nome": "Maionese",
+   "sinonimi": [],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonti S1 e S2.",
+   "fonti": [
+    "S1",
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A158",
+   "nome": "Salsa di soia",
+   "sinonimi": [],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A159",
+   "nome": "Chutney",
+   "sinonimi": [],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A160",
+   "nome": "Marinate e salse con aglio e cipolla",
+   "sinonimi": [
+    "salse con aglio",
+    "sughi con cipolla"
+   ],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "alto",
+   "porzioni": [],
+   "gruppi": [
+    "fruttani"
+   ],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni.",
+   "fonti": [
+    "S1"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A161",
+   "nome": "Erbe aromatiche",
+   "sinonimi": [
+    "basilico",
+    "prezzemolo",
+    "erbe fresche",
+    "erbe secche"
+   ],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: erbe fresche e secche.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A162",
+   "nome": "Spezie",
+   "sinonimi": [
+    "spezie"
+   ],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: la maggior parte delle spezie; sono escluse aglio e cipolla, che sono alti.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A163",
+   "nome": "Salse di pesce, hoisin, menta, ostriche, satay, aceto",
+   "sinonimi": [
+    "salsa di pesce",
+    "salsa hoisin",
+    "salsa di ostriche",
+    "salsa satay",
+    "aceto"
+   ],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A164",
+   "nome": "Marmellate",
+   "sinonimi": [
+    "confettura",
+    "marmellata"
+   ],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A165",
+   "nome": "Senape",
+   "sinonimi": [],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A166",
+   "nome": "Burro di arachidi",
+   "sinonimi": [],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  },
+  {
+   "id": "A167",
+   "nome": "Oli e grassi",
+   "sinonimi": [
+    "olio",
+    "olio d’oliva"
+   ],
+   "categoria": "condimenti",
+   "tipo": "classe",
+   "classe": "basso",
+   "porzioni": [],
+   "gruppi": [],
+   "nota": "Fonte S1: elenco di esempio per classe, senza porzioni. Fonte S2: «just about anything»; l’olio aromatizzato all’aglio o alla cipolla è un buon modo di dare sapore.",
+   "fonti": [
+    "S2"
+   ],
+   "rivista": "2026-12-02"
+  }
+ ],
+ "non_coperte": [
+  {
+   "alimento": "farro",
+   "motivo": "la fonte nomina solo il pane di spelta (spelt) a lievitazione naturale, non il farro in generale"
+  },
+  {
+   "alimento": "cous cous",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "kamut",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "semolino",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "scalogno",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "agave",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "kefir",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "latticello",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "more",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "fave",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "tortellini",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "pasta fresca",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "focaccia",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "pizza",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "pane multicereali",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "barrette ai cereali",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "tisana al finocchio",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "camomilla",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "acqua di cocco",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "farina di cocco",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "farina di castagne",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "cherimoya",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "tamarillo",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "feijoa",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "pinoli",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "cavoletti di bruxelles",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "verza",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "zucca butternut",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "gombo",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "vino",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "birra",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  },
+  {
+   "alimento": "succo d'ananas",
+   "motivo": "nessuna fonte pubblica letta per questo alimento"
+  }
+ ],
+ "lacune_coperte": [
+  {
+   "lacuna": "asparagi",
+   "voci": [
+    "A065"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "carciofi",
+   "voci": [
+    "A064"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "cavolfiore",
+   "voci": [
+    "A124"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "datteri",
+   "voci": [
+    "A076"
+   ],
+   "per_classe": true
+  },
+  {
+   "lacuna": "anacardi",
+   "voci": [
+    "A141"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "pistacchi",
+   "voci": [
+    "A142"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "uvetta",
+   "voci": [
+    "A076"
+   ],
+   "per_classe": true
+  },
+  {
+   "lacuna": "susine",
+   "voci": [
+    "A082"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "taccole",
+   "voci": [
+    "A050"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "falafel",
+   "voci": [
+    "A117"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "muesli",
+   "voci": [
+    "A128"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "mandorle",
+   "voci": [
+    "A003",
+    "A011"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "nocciole",
+   "voci": [
+    "A012"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "avocado",
+   "voci": [
+    "A061"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "sedano",
+   "voci": [
+    "A072"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "pomodori secchi",
+   "voci": [
+    "A005"
+   ],
+   "per_classe": false
+  },
+  {
+   "lacuna": "wurstel",
+   "voci": [
+    "A113"
+   ],
+   "per_classe": true
+  },
+  {
+   "lacuna": "salame",
+   "voci": [
+    "A113"
+   ],
+   "per_classe": true
+  },
+  {
+   "lacuna": "mortadella",
+   "voci": [
+    "A113"
+   ],
+   "per_classe": true
+  }
+ ]
+}

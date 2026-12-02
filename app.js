@@ -5,6 +5,7 @@ import { apriArchivio, salvaProdotto, cercaProdotti, eliminaProdotto, esisteProd
 import { leggiTestoFoto } from './ocr.js';
 import { calcolaVoto, coloreNutriscore } from './voto.js';
 import { completaDati } from './completa.js';
+import { avviaGuida } from './guida_ui.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
 import { registra, leggiRegistro, distinti, inCsv } from './registro.js';
@@ -306,3 +307,14 @@ $('importa').addEventListener('change', async e => {
   e.target.value = '';
 });
 
+
+// Fase 13: due sezioni, «Prodotti» e «Guida FODMAP» (la guida si carica la prima volta che si apre).
+let guidaCaricata = false;
+function vai(sezione) {
+  const g = sezione === 'guida'; document.querySelector('main').classList.toggle('vista-guida', g);
+  $('guida').hidden = !g; $('vai-guida').setAttribute('aria-pressed', String(g)); $('vai-prodotti').setAttribute('aria-pressed', String(!g)); $('vai-guida').classList.toggle('attivo', g); $('vai-prodotti').classList.toggle('attivo', !g);
+  if (g && !guidaCaricata) { guidaCaricata = true; avviaGuida($('guida'), scarica).catch(e => { guidaCaricata = false; $('guida').textContent = `Guida non caricata: ${e.message}`; }); }
+}
+$('vai-prodotti').addEventListener('click', () => vai('prodotti'));
+$('vai-guida').addEventListener('click', () => vai('guida'));
+if (location.hash === '#guida') vai('guida');

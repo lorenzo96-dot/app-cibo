@@ -66,4 +66,4 @@ test('C6 energia solo in kcal e sodio: conversioni', () => {
 test('C7 la frutta/verdura entra nella tabella estratta', () => {
   assert.equal(estraiNutrienti({ nutriments: { 'fruits-vegetables-legumes-estimate-from-ingredients_100g': 55 } }).per100.frutta, 55);
 });
-test('C8 service worker v32 con i file nuovi', () => { assert.match(sw, /v32/); assert.match(sw, /nutriscore\.js/); assert.match(sw, /completa\.js/); });
+test('C8 service worker v32 con i file nuovi', () => { assert.match(sw, /app-cibo-static-v3[2-9]/); assert.match(sw, /nutriscore\.js/); assert.match(sw, /completa\.js/); });

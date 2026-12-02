@@ -4,12 +4,14 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><title>App cibo</title></head>
 <body><main>
   <header class="testa"><h1>App cibo</h1><p>Un voto da 0 a 100 per ogni prodotto, pensato per te.</p></header>
+  <nav class="schede" aria-label="Sezioni"><button type="button" id="vai-prodotti" class="attivo" aria-pressed="true">Prodotti</button><button type="button" id="vai-guida" aria-pressed="false">Guida FODMAP</button></nav>
   <section class="cerca" aria-label="Cerca un prodotto">
     <button type="button" id="scansiona" class="grande">Scansiona il codice a barre</button>
     <form id="cerca-form"><label for="cerca">Oppure scrivi il nome o il codice</label><div class="riga"><input id="cerca" type="search" inputmode="search" autocomplete="off" placeholder="nome o codice a barre" required><button>Cerca</button></div></form>
     <div id="nome-risultati"></div>
     <p id="messaggio" role="status"></p>
   </section>
+  <section id="guida" hidden aria-label="Guida FODMAP agli alimenti"><p class="piccolo">Carico la guida…</p></section>
   <section id="scheda" hidden aria-live="polite"></section>
   <section id="foto-sezione" hidden aria-labelledby="tit-foto"><h2 id="tit-foto">Etichetta del prodotto</h2><p>Prodotto non trovato. Fotografa l'etichetta e controlla il testo prima di salvare.</p>
     <label for="foto">Foto etichetta</label><input id="foto" type="file" accept="image/*" capture="environment">
