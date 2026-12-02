@@ -4,6 +4,7 @@ import { preparaOffline } from './offline.js';
 import { apriArchivio, salvaProdotto, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { leggiTestoFoto } from './ocr.js';
 import { calcolaVoto, coloreNutriscore } from './voto.js';
+import { completaDati } from './completa.js';
 import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
 import { registra, leggiRegistro, distinti, inCsv } from './registro.js';
@@ -53,6 +54,7 @@ function mostraScheda(s) {
   $('foto-sezione').hidden = true;
   $('scheda').hidden = false;
   const f = s.fodmap;
+  completaDati(s); // Nutri-Score calcolato dalla tabella e NOVA stimato, solo se Open Food Facts non li dà (fase 12)
   const nutri = coloreNutriscore(s.nutriscore);
   const v = calcolaVoto(s);
   const unici = [...new Map(f.motivi.map(m => [m.termine, m])).values()];
@@ -60,8 +62,10 @@ function mostraScheda(s) {
   const extra = [`Additivi: ${s.additivi.elenco.join(', ') || 'nessuno dichiarato'}`, `Allergeni: ${s.allergeni.stato === 'sconosciuti' ? 'sconosciuti' : s.allergeni.elenco.join(', ')}`];
   $('scheda').className = 'scheda';
   $('scheda').innerHTML = `<h2>${escape(s.nome || 'Prodotto senza nome')}</h2>`
-    + `<div class="voto-card" style="--c:${v.fascia.colore};--t:${COLORE_TESTO[v.fascia.nome] ?? '#111'}" aria-label="Voto ${v.voto} su 100, ${escape(v.fascia.nome)}"><span class="voto-numero">${v.voto}</span><span><span class="voto-fascia">${escape(v.fascia.nome)}</span><br><span class="voto-sub">su 100</span></span></div>`
-    + `<div class="pastiglie"><span class="pill ${escape(f.stato)}">${escape(FRASE_FODMAP[f.stato] ?? 'FODMAP medio')}</span><span class="pill nutri"><span class="punto" style="background:${nutri.colore}">${escape(nutri.lettera)}</span>Nutri-Score</span><span class="pill nova">NOVA ${escape(s.nova)}</span></div>`
+    + (v.voto === null
+      ? `<div class="voto-card senza-voto" id="voto-non-calcolabile"><span><span class="voto-fascia">Voto non calcolabile: manca ${escape(v.mancanti.join(', '))}</span><br><span class="voto-sub">Senza tutti i dati l’app non dà un voto.</span></span></div>`
+      : `<div class="voto-card" style="--c:${v.fascia.colore};--t:${COLORE_TESTO[v.fascia.nome] ?? '#111'}" aria-label="Voto ${v.voto} su 100, ${escape(v.fascia.nome)}"><span class="voto-numero">${v.voto}</span><span><span class="voto-fascia">${escape(v.fascia.nome)}</span><br><span class="voto-sub">su 100</span></span></div>`)
+    + `<div class="pastiglie"><span class="pill ${escape(f.stato)}">${escape(FRASE_FODMAP[f.stato] ?? 'FODMAP medio')}</span><span class="pill nutri"><span class="punto" style="background:${nutri.colore}">${escape(nutri.lettera)}</span>Nutri-Score${s.nutriscore_origine === 'calcolato' ? ' <em>calcolato</em>' : ''}</span><span class="pill nova">NOVA ${escape(s.nova)}${s.nova_origine === 'stimato' ? ' <em>stimato</em>' : ''}</span></div>`
     + `<p class="spiega">${escape(righeSpiega(f))}</p>`
     + `<details class="perche"><summary>Perché questo voto</summary><p class="piccolo">${escape(v.motivo)}</p>${motivi}<p class="piccolo">FODMAP stimato dagli ingredienti, non verificato sulla porzione.</p></details>`
     + `<details id="tabella-nutrizionale"><summary>Tabella nutrizionale</summary>${tabellaHtml(s.nutrienti)}</details>`
@@ -71,9 +75,9 @@ function mostraScheda(s) {
   const el = document.createElement('button'); el.type = 'button'; el.id = 'elimina-prodotto'; el.className = 'secondario'; el.textContent = 'Elimina questo prodotto';
   el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);
   if (s.foto?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = s.foto; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
-  if (!String(s.ingredienti ?? '').trim()) {
+  if (v.mancanti.some(m => m.startsWith('ingredienti'))) {
     const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'ingredienti-mancanti';
-    box.innerHTML = '<p><strong>Gli ingredienti di questo prodotto non sono nella banca dati.</strong> Fotografa l’elenco ingredienti sulla confezione: l’app legge il testo e calcola il colore.</p>';
+    box.innerHTML = `<p><strong>${String(s.ingredienti ?? '').trim() ? 'Gli ingredienti sono in una lingua che l’app non legge bene.' : 'Gli ingredienti di questo prodotto non sono nella banca dati.'}</strong> Fotografa l’elenco ingredienti sulla confezione: l’app legge il testo e calcola colore e voto.</p>`;
     const b = document.createElement('button'); b.type = 'button'; b.id = 'foto-mancanti'; b.textContent = 'Fotografa gli ingredienti';
     b.addEventListener('click', () => apriFoto(s));
     box.append(b); $('scheda').querySelector('.voto-card').before(box);
@@ -123,6 +127,7 @@ async function completaNutrienti(p) {
   const nuovo = { ...p, categorie: (prod.categories_tags ?? []).filter(t => /^en:[a-z0-9-]+$/.test(t)), nutrienti: estraiNutrienti(prod) };
   if (!await esisteProdotto(db, p.codice)) return;
   await salvaProdotto(db, nuovo); Object.assign(p, nuovo);
+  if (corrente?.codice === p.codice && completaDati({ ...p })) { mostraScheda(p); return; } // fase 12: con la tabella ora disponibile il Nutri-Score si può calcolare
   if (corrente?.codice === p.codice) { const d = $('tabella-nutrizionale'); if (d) { d.querySelector('summary').nextElementSibling?.remove?.(); d.querySelectorAll('table,p').forEach(x => x.remove()); d.insertAdjacentHTML('beforeend', tabellaHtml(p.nutrienti)); } }
 }
 // Punto 6 e 8: foto per i prodotti vecchi e miniatura salvata per l'uso senza internet.

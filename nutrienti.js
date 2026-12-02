@@ -1,7 +1,7 @@
 // Tabella nutrizionale da Open Food Facts: valore assente = null («dato mancante»), mai uno 0 inventato.
 const CAMPI = [
   ['energia_kcal', 'energy-kcal'], ['energia_kj', 'energy-kj'], ['grassi', 'fat'], ['saturi', 'saturated-fat'],
-  ['carboidrati', 'carbohydrates'], ['zuccheri', 'sugars'], ['fibre', 'fiber'], ['proteine', 'proteins'], ['sale', 'salt']
+  ['carboidrati', 'carbohydrates'], ['zuccheri', 'sugars'], ['fibre', 'fiber'], ['proteine', 'proteins'], ['sale', 'salt'], ['frutta', 'fruits-vegetables-legumes-estimate-from-ingredients']
 ];
 const numero = v => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null : Number(v);
 export function estraiNutrienti(p) {

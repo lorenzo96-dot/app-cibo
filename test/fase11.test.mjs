@@ -38,8 +38,8 @@ test('A4c ogni rosso per posizione ha fonte pubblica letta; nessuna fonte «vide
   }
 });
 test('A5 pesi e punti invariati', () => {
-  assert.equal(calcolaVoto({ fodmap: { stato: 'grigio' }, nutriscore: 'A', nova: 1 }).voto, 95);
-  assert.equal(calcolaVoto({ fodmap: { stato: 'arancione' }, nutriscore: 'A', nova: 1 }).voto, 49);
+  assert.equal(calcolaVoto({ fodmap: { stato: 'grigio' }, nutriscore: 'A', nova: 1, ingredienti: 'farina' }).voto, 95);
+  assert.equal(calcolaVoto({ fodmap: { stato: 'arancione' }, nutriscore: 'A', nova: 1, ingredienti: 'farina' }).voto, 49);
 });
 
 // B: niente provvisorio
@@ -48,7 +48,7 @@ test('B1 nessuna parola «provvisorio» e simili', () => {
   for (const [n, t] of [['app', app], ['html', html], ['voto', voto], ['regole', JSON.stringify(json)]]) assert.ok(!vietate.test(t), n);
   const v = calcolaVoto({ fodmap: { stato: 'grigio' }, nutriscore: 'A', nova: 'non determinabile' });
   assert.ok(!('provvisorio' in v) && !/provvisori/i.test(v.motivo));
-  assert.ok(v.voto <= 74);
+  assert.equal(v.voto, null);
 });
 
 // C: niente ripetizioni

@@ -5,7 +5,7 @@ import { calcolaVoto } from '../voto.js';
 import { analizzaIngredienti } from '../motore.js';
 
 const regole = JSON.parse(readFileSync(new URL('../regole_fodmap.json', import.meta.url))).regole;
-const S = (stato, nutriscore, nova) => ({ fodmap: { stato }, nutriscore, nova });
+const S = (stato, nutriscore, nova) => ({ fodmap: { stato }, nutriscore, nova, ingredienti: 'farina, acqua' });
 const V = (...a) => calcolaVoto(S(...a)).voto;
 const st = t => analizzaIngredienti(t, regole).stato;
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -14,7 +14,7 @@ const motore = readFileSync(new URL('../motore.js', import.meta.url), 'utf8');
 
 // V: voto senza porzione (CRITERI fase 10)
 test('V3 esempi della tabella', () => {
-  const att = [['grigio', 'A', 1, 95], ['grigio', 'A', 3, 86], ['grigio', 'A', 4, 77], ['grigio', 'B', 1, 89], ['grigio', 'B', 3, 80], ['grigio', 'C', 3, 74], ['grigio', 'C', 4, 65], ['grigio', 'D', 4, 49], ['grigio', 'A', 'non determinabile', 74], ['arancione', 'A', 1, 49], ['rosso', 'A', 1, 39]];
+  const att = [['grigio', 'A', 1, 95], ['grigio', 'A', 3, 86], ['grigio', 'A', 4, 77], ['grigio', 'B', 1, 89], ['grigio', 'B', 3, 80], ['grigio', 'C', 3, 74], ['grigio', 'C', 4, 65], ['grigio', 'D', 4, 49], ['arancione', 'A', 1, 49], ['rosso', 'A', 1, 39]];
   for (const [s, n, v, x] of att) assert.equal(V(s, n, v), x, `${s}${n}${v}`);
 });
 test('V4 nessun tetto 74 per nessun rischio trovato: Eccellente raggiungibile', () => {
@@ -22,11 +22,11 @@ test('V4 nessun tetto 74 per nessun rischio trovato: Eccellente raggiungibile', 
   assert.equal(calcolaVoto(S('grigio', 'B', 3)).fascia.nome, 'Eccellente');
   assert.equal(calcolaVoto(S('grigio', 'C', 3)).fascia.nome, 'Buono');
 });
-test('V5 provvisorio mai sopra 74', () => {
+test('V5 (fase 12) dato mancante: nessun voto, mai un numero', () => {
   for (const n of ['A', 'B', 'C', 'D', 'E', 'non determinabile']) for (const v of [1, 2, 3, 4, 'non determinabile']) {
-    const r = calcolaVoto(S('grigio', n, v)); if (r.mancanti.length > 0) assert.ok(r.voto <= 74, `${n}${v}`);
+    const r = calcolaVoto(S('grigio', n, v));
+    if (r.mancanti.length > 0) { assert.equal(r.voto, null, `${n}${v}`); assert.equal(r.fascia, null); } else assert.ok(Number.isInteger(r.voto));
   }
-  assert.ok(calcolaVoto(S('grigio', 'A', 'non determinabile')).tetti.some(t => t.max === 74));
 });
 test('V1 stato verde non esiste più', () => {
   assert.notEqual(analizzaIngredienti('riso', regole, { verde: { fonte: 'x', porzione: '30 g' } }).stato, 'verde');

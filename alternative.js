@@ -29,6 +29,7 @@ async function candidati(tagList, soloItalia, scarica) {
 export async function cercaAlternative(scheda, regole, scarica, massimo = 5) {
   const trovati = new Map();
   const votoBase = calcolaVoto(scheda).voto;
+  if (votoBase === null) return []; // fase 12: senza voto completo non c'è un confronto
   const tags = tagCategorie(scheda.categorie ?? scheda.categorie_tags);
   const metti = hits => {
     for (const h of hits) {

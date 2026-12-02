@@ -67,3 +67,5 @@ details[open]>summary::after{content:"\2212"}
 #scanner .mirino{position:relative;width:78%;max-width:420px;height:36%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 100vmax #0006}
 #scanner p{position:absolute;left:0;right:0;bottom:5.5rem;margin:0;text-align:center;color:#fff;font-weight:600;text-shadow:0 1px 4px #000}
 #scanner-chiudi{position:absolute;left:50%;transform:translateX(-50%);bottom:1.2rem;font-size:1.1rem;padding:.8rem 2rem}
+
+.voto-card.senza-voto{background:#eceeed;color:#222;border:2px dashed #8a8a8a}.pill em{font-style:normal;font-weight:600;font-size:.8em;opacity:.85}

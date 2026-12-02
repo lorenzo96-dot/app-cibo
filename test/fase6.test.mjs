@@ -8,7 +8,7 @@ import { costruisciScheda } from '../motore.js';
 import { parametroScan, codiceValido, vibra } from '../scansione.js';
 
 const regole = JSON.parse(readFileSync(new URL('../regole_fodmap.json', import.meta.url))).regole;
-const S = (stato, nutriscore, nova) => ({ fodmap: { stato }, nutriscore, nova });
+const S = (stato, nutriscore, nova) => ({ fodmap: { stato }, nutriscore, nova, ingredienti: 'farina, acqua' });
 const STATI = ['rosso', 'arancione', 'grigio'], NS = ['A', 'B', 'C', 'D', 'E', 'non determinabile'], NV = [1, 2, 3, 4, 'non determinabile'];
 const V = (...a) => calcolaVoto(S(...a)).voto;
 
@@ -51,10 +51,9 @@ test('V8 casi noti', () => {
   assert.equal(calcolaVoto(S('arancione', 'E', 4)).fascia.nome, 'Scarso');
   assert.equal(calcolaVoto(S('rosso', 'E', 4)).fascia.nome, 'Scarso');
 });
-test('V9 dato mancante = caso peggiore, provvisorio, intero 0-100', () => {
-  for (const s of STATI) for (const n of NS) for (const v of NV) { const x = V(s, n, v); assert.ok(Number.isInteger(x) && x >= 0 && x <= 100); }
+test('V9 (fase 12) intero 0-100 o null se manca un dato', () => {
+  for (const s of STATI) for (const n of NS) for (const v of NV) { const x = V(s, n, v); assert.ok(x === null || (Number.isInteger(x) && x >= 0 && x <= 100)); }
   assert.equal(calcolaVoto(S('grigio', 'non determinabile', 'non determinabile')).mancanti.length > 0, true);
-  for (const s of STATI) assert.ok(V(s, 'non determinabile', 1) <= V(s, 'B', 1));
 });
 test('V10 la spiegazione descrive la scala', () => {
   const m = calcolaVoto(S('arancione', 'B', 2)).motivo;
