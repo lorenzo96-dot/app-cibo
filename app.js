@@ -2,7 +2,8 @@ import { costruisciScheda, analizzaIngredienti, normalizzaRisultato, servePrimaF
 import { creaMiniatura } from './miniatura.js';
 import { preparaOffline } from './offline.js';
 import { apriArchivio, salvaProdotto, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
-import { leggiTestoFoto } from './ocr.js';
+import { avviaFoto, preparaFoto, campiTabella, fotoDaSalvare, mancaOra } from './foto_ui.js';
+import { cosaManca, componiScheda } from './foto.js';
 import { calcolaVoto, coloreNutriscore } from './voto.js';
 import { completaDati } from './completa.js';
 import { avviaGuida } from './guida_ui.js';
@@ -16,7 +17,7 @@ import { parametroScan, codiceValido, vibra } from './scansione.js';
 const $ = id => document.getElementById(id);
 const msg = testo => { $('messaggio').textContent = testo; };
 const escape = testo => String(testo ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
-let db, regole, corrente = null, stream = null, fotoUrl = null;
+let db, regole, corrente = null, stream = null;
 const COLORE_TESTO = { Eccellente: '#fff', Buono: '#111', Mediocre: '#111', Scarso: '#fff' };
 // Foto del prodotto: se manca o non si carica resta un segnaposto, mai un errore (fase 4).
 function segnaposto(classe) { const s = document.createElement('span'); s.className = `${classe} segnaposto`; s.textContent = 'Nessuna foto'; s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Nessuna foto disponibile'); return s; }
@@ -43,6 +44,8 @@ try {
   chiediMemoriaPersistente().catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 } catch (errore) { msg(`Avvio non riuscito: ${errore.message}`); }
+
+avviaFoto();
 
 const FRASE_FODMAP = { rosso: 'FODMAP alto', arancione: 'FODMAP medio', grigio: 'FODMAP basso (stimato)' };
 const GRUPPI = { fruttani: 'fruttani', gos: 'GOS', fruttosio: 'fruttosio', polioli: 'polioli', lattosio: 'lattosio', generico: 'ingrediente generico' };
@@ -78,11 +81,14 @@ function mostraScheda(s) {
   $('scheda').prepend(immagine(s.foto_url, 'foto-prodotto', `Foto del prodotto ${s.nome || ''}`.trim(), s.foto_miniatura));
   const el = document.createElement('button'); el.type = 'button'; el.id = 'elimina-prodotto'; el.className = 'secondario'; el.textContent = 'Elimina questo prodotto';
   el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);
-  if (s.foto?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = s.foto; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
-  if (v.mancanti.some(m => m.startsWith('ingredienti'))) {
+  for (const f of [s.foto, ...(s.foto_altre ?? [])]) if (f?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = f; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
+  const manca = cosaManca(s);
+  if (manca.ingredienti || manca.tabella) {
     const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'ingredienti-mancanti';
-    box.innerHTML = `<p><strong>${String(s.ingredienti ?? '').trim() ? 'Gli ingredienti sono in una lingua che l’app non legge bene.' : 'Gli ingredienti di questo prodotto non sono nella banca dati.'}</strong> Fotografa l’elenco ingredienti sulla confezione: l’app legge il testo e calcola colore e voto.</p>`;
-    const b = document.createElement('button'); b.type = 'button'; b.id = 'foto-mancanti'; b.textContent = 'Fotografa gli ingredienti';
+    const frase = !manca.ingredienti ? 'La tabella nutrizionale di questo prodotto manca.' : String(s.ingredienti ?? '').trim() ? 'Gli ingredienti sono in una lingua che l’app non legge bene.' : 'Gli ingredienti di questo prodotto non sono nella banca dati.';
+    const cosa = manca.ingredienti && manca.tabella ? 'Manca anche la tabella nutrizionale: fotografa tutte e due, anche con più foto.' : manca.ingredienti ? 'Fotografa l’elenco ingredienti sulla confezione, anche con più foto.' : 'Fotografala sulla confezione, anche con più foto.';
+    box.innerHTML = `<p><strong>${frase}</strong> ${cosa}</p>`;
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'foto-mancanti'; b.textContent = manca.ingredienti && manca.tabella ? 'Fotografa gli ingredienti e la tabella' : manca.ingredienti ? 'Fotografa gli ingredienti' : 'Fotografa la tabella';
     b.addEventListener('click', () => apriFoto(s));
     box.append(b); $('scheda').querySelector('.voto-card').before(box);
   }
@@ -96,7 +102,7 @@ function tabellaHtml(n) {
   if (!haNutrienti(n)) return '<p class="piccolo">Dato mancante: Open Food Facts non ha la tabella nutrizionale di questo prodotto (o è un prodotto salvato prima di questa versione: riaprilo con internet).</p>';
   const conPorzione = !!n.porzione;
   const righe = righeTabella(n).map(r => `<tr class="${r.nome.startsWith('di cui') ? 'sub' : ''}"><th scope="row">${escape(r.nome)}</th><td>${escape(r.per100)}</td>${conPorzione ? `<td>${escape(r.porzione)}</td>` : ''}</tr>`).join('');
-  return `<table class="nutrienti"><thead><tr><th></th><th scope="col">per 100 g</th>${conPorzione ? `<th scope="col">per porzione${n.porzione.etichetta ? ' (' + escape(n.porzione.etichetta) + ')' : ''}</th>` : ''}</tr></thead><tbody>${righe}</tbody></table>`;
+  return `${n.origine ? `<p class="piccolo">Valori ${escape(n.origine)}.</p>` : ''}<table class="nutrienti"><thead><tr><th></th><th scope="col">per ${n.base === '100 ml' ? '100 ml' : '100 g'}</th>${conPorzione ? `<th scope="col">per porzione${n.porzione.etichetta ? ' (' + escape(n.porzione.etichetta) + ')' : ''}</th>` : ''}</tr></thead><tbody>${righe}</tbody></table>`;
 }
 const TITOLO_ALT = '<h3>Alternative con voto più alto</h3>';
 async function caricaAlternative(s) {
@@ -167,9 +173,9 @@ $('prepara-offline').addEventListener('click', async () => {
 });
 function apriFoto(base) {
   corrente = base ?? { codice: `foto-${Date.now()}` };
-  $('nome-manuale').value = base?.nome ?? '';
+  preparaFoto(base);
   $('scheda').hidden = !base;
-  $('foto-sezione').hidden = false; $('foto-sezione').scrollIntoView({ behavior: 'smooth' }); $('foto').click();
+  $('foto-sezione').hidden = false; $('foto-sezione').scrollIntoView({ behavior: 'smooth' });
 }
 
 async function cercaCodice(codice, origine = 'elenco') {
@@ -184,7 +190,7 @@ async function cercaCodice(codice, origine = 'elenco') {
     // Open Food Facts risponde 404 a un codice che non conosce: è «non trovato», non un guasto del servizio (fase 9, riga datata in CRITERI).
     if (!risposta.ok && risposta.status !== 404) throw new Error(`Servizio non disponibile (${risposta.status})`);
     const scheda = costruisciScheda(risposta.status === 404 ? { status: 0 } : await risposta.json(), regole);
-    if (!scheda.trovato) { registra(localStorage, { codice, origine, esito: 'non_trovato', mostrato: false }); aggiornaRegistro(); corrente = { codice }; $('scheda').hidden = true; $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
+    if (!scheda.trovato) { registra(localStorage, { codice, origine, esito: 'non_trovato', mostrato: false }); aggiornaRegistro(); corrente = { codice }; $('scheda').hidden = true; preparaFoto(null); $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
     mostraScheda(scheda); $('scheda').scrollIntoView({ behavior: 'smooth' });
     registra(localStorage, { codice, origine, esito: 'trovato', mostrato: true, scheda }); aggiornaRegistro();
     await salvaProdotto(db, { ...scheda, fonte: 'Open Food Facts', salvato_il: new Date().toISOString() });
@@ -245,26 +251,19 @@ $('scanner-chiudi').addEventListener('click', fermaCamera);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && stream) fermaCamera(); });
 if (parametroScan(location.search)) avviaScansione(); // ?scan=1: scansione subito all'apertura (il browser può chiedere il permesso della fotocamera)
 
-$('foto').addEventListener('change', async e => {
-  const file = e.target.files?.[0]; if (!file) return;
-  if (fotoUrl) URL.revokeObjectURL(fotoUrl);
-  fotoUrl = URL.createObjectURL(file); $('anteprima').src = fotoUrl; $('anteprima').hidden = false;
-  $('ocr-avviso').textContent = 'Lettura locale in corso…';
-  const testo = await leggiTestoFoto(file);
-  if (testo === null) $('ocr-avviso').textContent = 'Riconoscimento locale non disponibile. Trascrivi gli ingredienti a mano.';
-  else { $('testo-etichetta').value = testo; $('ocr-avviso').textContent = 'Controlla e correggi il testo prima di confermare.'; }
-});
 $('conferma-foto').addEventListener('click', async () => {
   if (!db || !regole) return;
-  const ingredienti = $('testo-etichetta').value.trim();
-  if (!ingredienti) return msg('Trascrivi gli ingredienti prima di confermare.');
-  const nome = $('nome-manuale').value.trim() || corrente?.nome || 'Etichetta senza nome';
-  const s = { fodmap: analizzaIngredienti(ingredienti, regole), nutriscore: corrente?.nutriscore ?? 'non determinabile', nova: corrente?.nova ?? 'non determinabile', additivi: corrente?.additivi ?? { elenco: [] }, allergeni: corrente?.allergeni ?? { stato: 'sconosciuti', elenco: [] }, trovato: true, codice: corrente?.codice || `foto-${Date.now()}`, nome, ingredienti };
+  const manca = mancaOra();
+  const ingredienti = manca.ingredienti ? $('testo-etichetta').value.trim() : '';
+  const { valori, errati } = campiTabella();
+  const conTabella = manca.tabella && Object.values(valori).some(v => v !== null);
+  if (manca.tabella && errati.length) return msg(`Correggi o svuota: ${errati.join(', ')}.`);
+  if (!ingredienti && !conTabella) return msg(manca.ingredienti ? (manca.tabella ? 'Trascrivi gli ingredienti o scrivi i numeri della tabella prima di confermare.' : 'Trascrivi gli ingredienti prima di confermare.') : 'Scrivi i numeri della tabella prima di confermare.');
   try {
-    const file = $('foto').files?.[0];
-    if (!file) return msg('Seleziona una foto dell’etichetta.');
-    const foto = await new Promise((resolve, reject) => { const lettore = new FileReader(); lettore.onload = () => resolve(lettore.result); lettore.onerror = () => reject(lettore.error); lettore.readAsDataURL(file); });
-    const prodotto = { ...s, foto, fonte: 'foto etichetta', salvato_il: new Date().toISOString() };
+    const base = corrente?.trovato ? corrente : null;
+    const foto = await fotoDaSalvare();
+    const s = componiScheda(base, { codice: corrente?.codice || `foto-${Date.now()}`, nome: $('nome-manuale').value.trim(), ingredienti, valori, per: $('base-tabella').value }, regole);
+    const prodotto = { ...s, ...(foto.length ? { foto: foto[0], foto_altre: foto.slice(1) } : {}), salvato_il: new Date().toISOString() };
     await salvaProdotto(db, prodotto); mostraScheda(prodotto); await aggiornaArchivio(); msg('Etichetta confermata e salvata.');
   }
   catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }

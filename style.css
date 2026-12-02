@@ -98,3 +98,17 @@ main.vista-guida>section:not(#guida):not(#miaspesa):not(#leggenda){display:none}
 .alt-per{color:var(--titolo);font-weight:600}
 .note-spesa{margin:.4rem 0;padding-left:1.1rem}.ctl{color:#7a4a00}
 .marca-disaccordo{background:#fff3e0;color:#8a4b00;border-color:#ffcc80}
+
+/* fase 15: più foto */
+.gruppo-foto{border-top:1px solid var(--linea);margin-top:1rem}
+.scheda-foto{border:1px solid var(--linea);border-radius:14px;padding:.7rem;margin:.6rem 0;text-align:center}
+.titolo-foto{font-weight:700;margin:0 0 .4rem}
+.zona{position:relative;display:inline-block;max-width:calc(100% - 24px);line-height:0}
+.zona img{max-width:100%;max-height:55vh;user-select:none;-webkit-user-drag:none}
+.zona.ritagliabile{touch-action:none;cursor:crosshair}
+.cornice{position:absolute;border:3px solid #ffb000;box-shadow:0 0 0 2px #000a;pointer-events:none}
+.scheda-foto .riga{justify-content:center}
+.campi-tabella{display:grid;grid-template-columns:1fr 7rem;gap:.4rem .6rem;align-items:center;margin-top:.6rem}.campi-tabella label{margin:0}
+.avvisi{color:var(--rosso-testo);padding-left:1.1rem}
+button.neutro{background:#fff;color:var(--verde);border:1.5px solid var(--bordo-pulsante)}
+mark{background:#ffe08a}

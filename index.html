@@ -14,9 +14,23 @@
   <section id="guida" hidden aria-label="Guida FODMAP agli alimenti"><p class="piccolo">Carico la guida…</p></section>
   <section id="miaspesa" hidden aria-label="La mia spesa"><p class="piccolo">Carico la mia spesa…</p></section>
   <section id="scheda" hidden aria-live="polite"></section>
-  <section id="foto-sezione" hidden aria-labelledby="tit-foto"><h2 id="tit-foto">Etichetta del prodotto</h2><p>Prodotto non trovato. Fotografa l'etichetta e controlla il testo prima di salvare.</p>
-    <label for="foto">Foto etichetta</label><input id="foto" type="file" accept="image/*" capture="environment">
-    <div class="affiancati"><img id="anteprima" alt="Foto dell'etichetta" hidden><div><label for="testo-etichetta">Ingredienti trascritti</label><textarea id="testo-etichetta" rows="8"></textarea><p id="ocr-avviso" class="piccolo">Se il riconoscimento locale non è disponibile, trascrivi gli ingredienti a mano.</p></div></div>
+  <section id="foto-sezione" hidden aria-labelledby="tit-foto"><h2 id="tit-foto">Foto dell'etichetta</h2><p id="foto-intro"></p><p class="piccolo">Le foto restano sul telefono, non vengono inviate.</p>
+    <div id="gruppo-ingredienti" class="gruppo-foto"><h3>Ingredienti</h3>
+      <div class="lista-foto"></div>
+      <div class="riga"><button type="button" data-apri="camera">Scatta una foto</button><button type="button" class="neutro" data-apri="galleria">Dalla galleria</button></div>
+      <input data-fonte="camera" type="file" accept="image/*" capture="environment" hidden><input data-fonte="galleria" type="file" accept="image/*" multiple hidden>
+      <label for="testo-etichetta">Ingredienti trascritti</label><textarea id="testo-etichetta" rows="8"></textarea>
+      <button type="button" id="rifai-testo" class="neutro" hidden>Rifai il testo dalle foto (perdi le correzioni)</button>
+      <p id="ocr-avviso" class="piccolo" role="status"></p><p id="parole-incerte" class="piccolo"></p>
+    </div>
+    <div id="gruppo-tabella" class="gruppo-foto"><h3>Tabella nutrizionale</h3>
+      <div class="lista-foto"></div>
+      <div class="riga"><button type="button" data-apri="camera">Scatta una foto</button><button type="button" class="neutro" data-apri="galleria">Dalla galleria</button></div>
+      <input data-fonte="camera" type="file" accept="image/*" capture="environment" hidden><input data-fonte="galleria" type="file" accept="image/*" multiple hidden>
+      <p class="piccolo">I numeri si copiano a mano guardando la foto: la lettura automatica sbagliava troppo. Lascia vuoto ciò che non si legge, non scrivere zero.</p>
+      <label for="base-tabella">Valori per</label><select id="base-tabella"><option value="100 g">100 g</option><option value="100 ml">100 ml</option></select>
+      <div id="campi-tabella" class="campi-tabella"></div><ul id="tabella-avvisi" class="avvisi" role="status"></ul>
+    </div>
     <label for="nome-manuale">Nome prodotto</label><input id="nome-manuale"><button id="conferma-foto" type="button">Conferma e salva</button>
   </section>
   <section id="leggenda" class="menu" aria-labelledby="tit-leggenda"><details id="leggenda-box"><summary id="tit-leggenda">Come si legge il voto</summary>
@@ -36,7 +50,7 @@
     </div>
   </details></section>
   <section class="menu" aria-label="Altro">
-    <details><summary id="tit-foto-sempre">Fotografa un'etichetta</summary><div class="dentro"><p>Per un prodotto non in banca dati: fotografa l'elenco ingredienti.</p><button type="button" id="apri-foto">Fotografa l'etichetta</button></div></details>
+    <details><summary id="tit-foto-sempre">Fotografa un'etichetta</summary><div class="dentro"><p>Per un prodotto non in banca dati: fotografa ingredienti e tabella nutrizionale.</p><button type="button" id="apri-foto">Fotografa l'etichetta</button></div></details>
     <details><summary id="tit-archivio">Archivio</summary><div class="dentro"><label for="ricerca">Cerca fra i prodotti salvati sul telefono</label><input id="ricerca" type="search"><div id="risultati"></div>
       <div class="riga"><button id="esporta" type="button">Esporta</button><label class="bottone" for="importa">Importa</label><input id="importa" type="file" accept="application/json,.json"></div>
       <p class="piccolo">Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></div></details>

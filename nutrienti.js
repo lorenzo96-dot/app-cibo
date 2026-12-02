@@ -30,3 +30,26 @@ export function righeTabella(n) {
   }));
 }
 export const haNutrienti = n => !!n && Object.values(n.per100 ?? {}).some(v => v !== null);
+
+// Fase 15: tabella copiata a mano dalle foto. La lettura automatica non ha superato la prova (02/12/2026): non c'è.
+// Campo lasciato vuoto = dato mancante (mai zero, mai stima).
+export const CAMPI_TABELLA = [
+  ['energia_kcal', 'Energia', 'kcal'], ['grassi', 'Grassi', 'g'], ['saturi', 'di cui saturi', 'g'], ['carboidrati', 'Carboidrati', 'g'],
+  ['zuccheri', 'di cui zuccheri', 'g'], ['fibre', 'Fibre', 'g'], ['proteine', 'Proteine', 'g'], ['sale', 'Sale', 'g']
+];
+const c_e = v => v !== null && v !== undefined && Number.isFinite(v);
+// Controlli di coerenza: sono avvisi, non correggono nulla.
+export function controllaTabella(v) {
+  const a = [];
+  if (c_e(v.zuccheri) && c_e(v.carboidrati) && v.zuccheri > v.carboidrati) a.push('Gli zuccheri sono più dei carboidrati: controlla i due numeri.');
+  if (c_e(v.saturi) && c_e(v.grassi) && v.saturi > v.grassi) a.push('I grassi saturi sono più dei grassi totali: controlla i due numeri.');
+  if (c_e(v.energia_kcal) && (v.energia_kcal > 900 || v.energia_kcal < 0)) a.push('Le kcal per 100 non possono superare 900: controlla il numero.');
+  for (const k of ['grassi', 'saturi', 'carboidrati', 'zuccheri', 'fibre', 'proteine', 'sale']) if (c_e(v[k]) && (v[k] > 100 || v[k] < 0)) { a.push('Un valore è fuori da 0-100 g: controlla.'); break; }
+  if (c_e(v.grassi) && c_e(v.carboidrati) && c_e(v.proteine)) {
+    const somma = v.grassi + v.carboidrati + v.proteine + (v.fibre ?? 0) + (v.sale ?? 0);
+    if (somma > 105) a.push('La somma dei valori supera 100 g: controlla i numeri.');
+    const attese = 9 * v.grassi + 4 * v.carboidrati + 4 * v.proteine + 2 * (v.fibre ?? 0);
+    if (c_e(v.energia_kcal) && Math.abs(attese - v.energia_kcal) > Math.max(40, 0.2 * v.energia_kcal)) a.push('Le kcal non tornano con grassi, carboidrati e proteine: controlla i numeri.');
+  }
+  return a;
+}
