@@ -1,5 +1,6 @@
 // Fase 12 (D1332): Nutri-Score calcolato dalla tabella con l'algoritmo 2023 (alimenti generali). Criteri C1-C2: work/app-cibo-fase12-20261202/CRITERI.md.
-// Bevande, grassi/oli/noci, formaggi, carni rosse: regola propria non implementata, quindi NESSUN grado (mai la regola generale).
+// Bevande, grassi/oli/noci, formaggi, carni rosse hanno regole proprie (calcolaNutriscoreCategoria, più sotto), usate quando la categoria la sceglie Lorenzo o è una bevanda;
+// calcolaNutriscore (qui) dà il grado solo ai generici: per le categorie speciali della banca dati non applica mai la regola generale.
 const SOGLIE = {
   energia: [335, 670, 1005, 1340, 1675, 2010, 2345, 2680, 3015, 3350],
   zuccheri: [3.4, 6.8, 10, 14, 17, 20, 24, 27, 31, 34, 37, 41, 44, 48, 51],
@@ -17,8 +18,8 @@ const CATEGORIE_SPECIALI = {
   formaggio: ['en:cheeses', 'en:cheese'],
   carne_rossa: ['en:meats', 'en:red-meats', 'en:beef', 'en:pork', 'en:lamb', 'en:charcuterie', 'en:cured-meats', 'en:salamis', 'en:hams', 'en:sausages', 'en:meat-based-products', 'en:prepared-meats', 'en:processed-meats', 'en:delicatessen-meats', 'en:cold-cuts']
 };
-// D1419 (155 A): categorie tra cui Lorenzo sceglie per un prodotto fuori banca dati. Sono le sole che cambiano il calcolo di questo codice:
-// «generico» calcola il grado; le altre quattro hanno regola propria non implementata, quindi nessun grado, con il motivo.
+// D1419 (155 A), D1424: categorie tra cui Lorenzo sceglie per un prodotto senza categoria. Sono le sole che cambiano il calcolo di questo codice:
+// ognuna delle cinque ha la sua regola di calcolo.
 export const CATEGORIE_SCELTE = [
   { id: 'generico', nome: 'Alimento generico (non bevanda, grasso, formaggio o carne rossa)', tag: 'en:foods' },
   { id: 'bevanda', nome: 'Bevanda', tag: 'en:beverages' },

@@ -1,16 +1,16 @@
 import { costruisciScheda, analizzaIngredienti, normalizzaRisultato, servePrimaFoto, fotoProdotto } from './motore.js';
 import { creaMiniatura } from './miniatura.js';
 import { preparaOffline } from './offline.js';
-import { apriArchivio, salvaProdotto, tutti, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
+import { apriArchivio, salvaProdotto, tutti, cercaProdotti, eliminaProdotto, esisteProdotto, leggiProdotto, aggiornaProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { avviaFoto, preparaFoto, campiTabella, fotoDaSalvare, mancaOra } from './foto_ui.js';
-import { cosaManca, componiScheda, aggiungiFrutta } from './foto.js';
+import { cosaManca, componiScheda, aggiungiFrutta, unisciConSalvato, puoCorreggere, campiPerCorrezione, correggiTabella } from './foto.js';
 import { calcolaVoto, coloreNutriscore } from './voto.js';
-import { completaDati, nutriscoreCalcolato, ricalcolaSalvati, MOTIVO_SENZA_VOTO } from './completa.js';
+import { completaDati, nutriscoreCalcolato, ricalcolaSalvati, mostraSceltaCategoria, MOTIVO_SENZA_VOTO } from './completa.js';
 import { CATEGORIE_SCELTE } from './nutriscore.js';
 import { proponiCategoria } from './categoria_auto.js';
 import { avviaGuida } from './guida_ui.js';
 import { avviaMiaSpesa } from './miaspesa_ui.js';
-import { righeTabella, haNutrienti, haValoriTabella, estraiNutrienti } from './nutrienti.js';
+import { righeTabella, haNutrienti, haValoriTabella, estraiNutrienti, controllaTabella, CAMPI_TABELLA } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
 import { filtraRisultati, righeNascosti, CAMPI_RICERCA } from './ricerca.js';
 import { registra, leggiRegistro, distinti, inCsv } from './registro.js';
@@ -89,6 +89,7 @@ function mostraScheda(s) {
     box.querySelector('button').addEventListener('click', async () => {
       const r = aggiungiFrutta(s, box.querySelector('input').value);
       if (r.errore) { box.querySelector('#frutta-esito').textContent = r.errore; return; }
+      completaDati(r.scheda); // v50: il voto calcolato si salva subito, non solo a video
       try { await salvaProdotto(db, r.scheda); mostraScheda(r.scheda); await aggiornaArchivio(); } catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }
     });
     $('scheda').querySelector('#nutri-motivo').after(box);
@@ -98,6 +99,7 @@ function mostraScheda(s) {
   el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);
   for (const f of [s.foto, ...(s.foto_altre ?? [])]) if (f?.startsWith('data:image/')) { const img = document.createElement('img'); img.src = f; img.alt = 'Foto dell’etichetta'; img.className = 'foto-scheda'; $('scheda').append(img); }
   boxCategoria(s);
+  boxCorrezione(s);
   const manca = cosaManca(s);
   if (manca.ingredienti || manca.tabella) {
     const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'ingredienti-mancanti';
@@ -114,9 +116,9 @@ function mostraScheda(s) {
     await caricaAlternative(s);
   })().catch(() => {});
 }
-// D1419 (155 A): prodotto fuori banca dati con tabella copiata: la categoria la sceglie Lorenzo, nessuna preselezionata, cambiabile.
+// D1419 (155 A), v50: prodotto senza categoria (foto o banca dati) con tabella: la categoria la sceglie Lorenzo, nessuna preselezionata, cambiabile.
 function boxCategoria(s) {
-  if (!haNutrienti(s.nutrienti) || (Array.isArray(s.categorie) && s.categorie.length) || s.fonte !== 'foto etichetta') return;
+  if (!mostraSceltaCategoria(s)) return;
   const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'categoria-box';
   const r = nutriscoreCalcolato(s);
   const frase = s.categoria_scelta ? (r.grado ? '' : `Nutri-Score non calcolabile: ${r.motivo}.`) : 'Voto non calcolabile: scegli la categoria del prodotto, serve al calcolo del Nutri-Score.';
@@ -135,9 +137,38 @@ function boxCategoria(s) {
   box.querySelector('select').addEventListener('change', async e => {
     const agg = { ...s }; if (e.target.value) agg.categoria_scelta = e.target.value; else delete agg.categoria_scelta;
     if (agg.nutriscore_origine === 'calcolato') { agg.nutriscore = 'non determinabile'; delete agg.nutriscore_origine; }
+    completaDati(agg);
     try { await salvaProdotto(db, agg); mostraScheda(agg); await aggiornaArchivio(); } catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }
   });
   $('scheda').querySelector('.voto-card').after(box);
+}
+// v50 (310 A): un errore di battitura nei numeri scritti a mano si corregge senza eliminare il prodotto.
+function boxCorrezione(s) {
+  if (!puoCorreggere(s)) return;
+  const tab = $('tabella-nutrizionale');
+  const apri = document.createElement('button'); apri.type = 'button'; apri.id = 'correggi-numeri'; apri.className = 'neutro'; apri.textContent = 'Correggi i numeri';
+  apri.addEventListener('click', () => {
+    const attuali = campiPerCorrezione(s), base = s.nutrienti.base === '100 ml' ? '100 ml' : '100 g';
+    const form = document.createElement('form'); form.id = 'correzione'; form.noValidate = true;
+    form.innerHTML = '<p class="piccolo">Cambia solo i numeri sbagliati. Vuoto = dato mancante, non zero.</p>'
+      + `<label for="c-base">Valori per</label><select id="c-base">${['100 g', '100 ml'].map(b => `<option value="${b}"${b === base ? ' selected' : ''}>${b}</option>`).join('')}</select>`
+      + `<div class="campi-tabella">${CAMPI_TABELLA.map(([k, nome, unita]) => `<label for="c-${k}">${escape(nome)} (${escape(unita)})</label><input id="c-${k}" inputmode="decimal" autocomplete="off" value="${escape(attuali[k])}">`).join('')}</div>`
+      + '<ul class="avvisi" id="c-avvisi" role="status"></ul><p class="piccolo" id="c-esito" role="status"></p>'
+      + '<div class="riga"><button type="submit" id="c-salva">Salva le correzioni</button><button type="button" id="c-annulla" class="neutro">Annulla</button></div>';
+    const campi = () => Object.fromEntries(CAMPI_TABELLA.map(([k]) => [k, form.querySelector(`#c-${k}`).value]));
+    const avvisa = () => { const r = correggiTabella(s, campi(), form.querySelector('#c-base').value); form.querySelector('#c-avvisi').replaceChildren(...(r.scheda ? controllaTabella(r.scheda.nutrienti.per100) : []).map(a => { const li = document.createElement('li'); li.textContent = a; return li; })); };
+    form.addEventListener('input', avvisa);
+    form.querySelector('#c-annulla').addEventListener('click', () => { form.remove(); apri.hidden = false; });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const r = correggiTabella(s, campi(), form.querySelector('#c-base').value);
+      if (r.errore) { form.querySelector('#c-esito').textContent = r.errore; return; }
+      completaDati(r.scheda);
+      try { await salvaProdotto(db, r.scheda); mostraScheda(r.scheda); await aggiornaArchivio(); msg('Numeri corretti e salvati.'); } catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }
+    });
+    apri.hidden = true; tab.append(form); avvisa();
+  });
+  tab.append(apri);
 }
 function tabellaHtml(n) {
   if (!haNutrienti(n)) return '<p class="piccolo">Dato mancante: Open Food Facts non ha la tabella nutrizionale di questo prodotto (o è un prodotto salvato prima di questa versione: riaprilo con internet).</p>';
@@ -191,9 +222,9 @@ async function completaFoto(p) {
   }
   if (nuovo.foto_url && !nuovo.foto_miniatura) { const m = await creaMiniatura(nuovo.foto_url); if (m) { nuovo.foto_miniatura = m; cambiato = true; } }
   if (!cambiato) return;
-  if (!await esisteProdotto(db, p.codice)) return; // eliminato nel frattempo: non risalvarlo
-  await salvaProdotto(db, nuovo);
-  Object.assign(p, nuovo);
+  const foto = { ...(nuovo.foto_url ? { foto_url: nuovo.foto_url } : {}), ...(nuovo.foto_miniatura ? { foto_miniatura: nuovo.foto_miniatura } : {}) };
+  if (!await aggiornaProdotto(db, p.codice, foto)) return; // v50: solo le foto; eliminato nel frattempo: non risalvarlo
+  Object.assign(p, foto);
   if (corrente?.codice === p.codice) { const vecchia = $('scheda').querySelector('.foto-prodotto'); if (vecchia) vecchia.replaceWith(immagine(nuovo.foto_url, 'foto-prodotto', `Foto del prodotto ${nuovo.nome || ''}`.trim(), nuovo.foto_miniatura)); }
   await aggiornaArchivio();
 }
@@ -230,11 +261,17 @@ async function cercaCodice(codice, origine = 'elenco') {
     const risposta = await scarica(url);
     // Open Food Facts risponde 404 a un codice che non conosce: è «non trovato», non un guasto del servizio (fase 9, riga datata in CRITERI).
     if (!risposta.ok && risposta.status !== 404) throw new Error(`Servizio non disponibile (${risposta.status})`);
-    const scheda = costruisciScheda(risposta.status === 404 ? { status: 0 } : await risposta.json(), regole);
+    let scheda = costruisciScheda(risposta.status === 404 ? { status: 0 } : await risposta.json(), regole);
     if (!scheda.trovato) { registra(localStorage, { codice, origine, esito: 'non_trovato', mostrato: false }); aggiornaRegistro(); corrente = { codice }; $('scheda').hidden = true; preparaFoto(null); $('foto-sezione').hidden = false; msg('Prodotto non trovato: usa la foto dell’etichetta.'); return; }
+    // v50: la scheda ha subito fonte e data (le scelte fatte dalla scheda le conservano) e tiene ciò che Lorenzo aveva scritto.
+    const salvata = await leggiProdotto(db, scheda.codice).catch(() => undefined);
+    scheda = { ...unisciConSalvato(scheda, salvata), fonte: 'Open Food Facts', salvato_il: new Date().toISOString() };
+    completaDati(scheda);
+    let nonSalvata = null;
+    await salvaProdotto(db, { ...scheda }).catch(e => { nonSalvata = e; });
     mostraScheda(scheda); $('scheda').scrollIntoView({ behavior: 'smooth' });
     registra(localStorage, { codice, origine, esito: 'trovato', mostrato: true, scheda }); aggiornaRegistro();
-    await salvaProdotto(db, { ...scheda, fonte: 'Open Food Facts', salvato_il: new Date().toISOString() });
+    if (nonSalvata) return msg(`Scheda mostrata ma non salvata: ${nonSalvata.message}.`);
     await aggiornaArchivio();
     msg('Scheda salvata sul telefono.');
   } catch (errore) { registra(localStorage, { codice, origine, esito: 'errore', mostrato: false }); aggiornaRegistro(); msg(`Ricerca non riuscita: ${errore.message}. I prodotti salvati restano nell’archivio.`); }

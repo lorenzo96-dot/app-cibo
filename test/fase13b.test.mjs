@@ -101,7 +101,7 @@ test('C5b nessuna contraddizione con le regole del voto dopo le nuove voci', () 
   const r = coerenzaConRegole(guida, regole); assert.deepEqual(r.contraddizioni, [], JSON.stringify(r.contraddizioni)); assert.ok(r.confrontate >= 8);
 });
 test('C6 pagina: blocco di calcolo, tipi marcati e service worker v34', () => {
-  assert.match(ui, /bloccoCalcolo/); assert.match(ui, /Come si calcola/); assert.match(ui, /dedotto/); assert.match(sw, /v(3[4-9]|4[0-9])/);
+  assert.match(ui, /bloccoCalcolo/); assert.match(ui, /Come si calcola/); assert.match(ui, /dedotto/); assert.match(sw, /v(3[4-9]|[45][0-9])/);
 });
 test('frasi di salute: avviso fisso e nessuna promessa di cura', () => {
   assert.match(guida.nota, /non sostituisce dietista o medico/i);

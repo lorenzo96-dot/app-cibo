@@ -1,4 +1,5 @@
 // Fase 12 (D1332): recupero dei dati mancanti. Nutri-Score «calcolato» dalla tabella, NOVA «stimato» dagli ingredienti. Mai se il dato c'è già da Open Food Facts.
+import { haNutrienti } from './nutrienti.js';
 import { calcolaNutriscore, tagDaCategoriaScelta, calcolaNutriscoreCategoria, analizzaDolcificanti, haFruttaOVerdura, kcalAKj, categoriaSpeciale } from './nutriscore.js';
 const norm = t => ` ${String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\be\s+(\d{3,4})\b/g, 'e$1').replace(/[^a-z0-9]+/g, ' ').trim()} `;
 // Marcatori NOVA 4 (ingredienti industriali e additivi cosmetici) in italiano, inglese, francese, spagnolo, tedesco.
@@ -67,4 +68,9 @@ export function completaDati(s) {
     if (n) { s.nova = n; s.nova_origine = 'stimato'; cambiato = true; }
   }
   return cambiato;
+}
+// v50 (310 A): quando la scheda offre la scelta della categoria. Foto: come prima. Open Food Facts senza categoria: solo se il Nutri-Score non è già ufficiale.
+export function mostraSceltaCategoria(s) {
+  if (!s || !haNutrienti(s.nutrienti) || (Array.isArray(s.categorie) && s.categorie.length)) return false;
+  return s.fonte === 'foto etichetta' || s.nutriscore_origine === 'calcolato' || !validoNS(s.nutriscore); // con un grado ufficiale la scelta non conterebbe
 }

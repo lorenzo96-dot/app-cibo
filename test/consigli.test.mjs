@@ -40,4 +40,4 @@ test('C2 La mia spesa: il blocco delle alternative parte chiuso', () => {
   const ui = readFileSync(new URL('../miaspesa_ui.js', import.meta.url), 'utf8');
   assert.ok(!/chiave === 'alternative'\) det\.open = true/.test(ui)); assert.match(ui, /if \(chiave === 'ok'\) det\.open = true/);
 });
-test('C3 service worker v49', () => assert.match(sw, /app-cibo-static-v49/));
+test('C3 service worker v50', () => assert.match(sw, /app-cibo-static-v50/));

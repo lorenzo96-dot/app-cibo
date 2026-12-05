@@ -40,6 +40,7 @@ export function eliminaProdotto(db, codice) {
     tx.onabort = () => reject(tx.error || new Error('Eliminazione interrotta'));
   });
 }
+export const leggiProdotto = (db, codice) => operazione(db, 'prodotti', 'readonly', store => store.get(codice));
 export const esisteProdotto = (db, codice) => operazione(db, 'prodotti', 'readonly', store => store.count(codice)).then(n => n > 0);
 export const tutti = (db, tabella) => {
   if (!tabelle.includes(tabella)) throw new Error('Tabella non valida');
@@ -72,4 +73,13 @@ export async function importaDati(db, testo) {
 export async function chiediMemoriaPersistente() {
   if (!navigator.storage?.persist) return false;
   return navigator.storage.persist();
+}
+// v50: legge e aggiorna solo alcuni campi nella stessa transazione, così non annulla una scelta salvata intanto. false = prodotto eliminato (non si ricrea).
+export function aggiornaProdotto(db, codice, campi) {
+  let trovato = false;
+  return operazione(db, 'prodotti', 'readwrite', store => {
+    const req = store.get(codice);
+    req.onsuccess = () => { if (req.result) { trovato = true; store.put({ ...req.result, ...campi }); } };
+    return req;
+  }).then(() => trovato);
 }

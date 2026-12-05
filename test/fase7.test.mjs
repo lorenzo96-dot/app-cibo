@@ -19,4 +19,4 @@ test('U1b il codice non apre tendine all\'avvio', () => { for (const m of app.ma
 test('U2 sezioni secondarie in tendine', () => { for (const id of ['tit-foto-sempre', 'tit-offline', 'tit-archivio']) assert.ok(new RegExp(`<details[^>]*>\s*<summary[^>]*id="${id}"`).test(html), id); });
 test('U5 elementi toccabili alti almeno 44 px', () => { assert.ok(/min-height:\s*(44px|2\.8rem|3rem)/.test(css)); });
 test('U6 niente scorrimento orizzontale', () => { assert.ok(/overflow-x:\s*hidden|max-width:100%/.test(css)); });
-test('P4 service worker nuova versione', () => { const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); assert.ok(/v(2|3|4)[0-9]/.test(sw)); });
+test('P4 service worker nuova versione', () => { const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); assert.ok(/v(2|3|4|5)[0-9]/.test(sw)); });

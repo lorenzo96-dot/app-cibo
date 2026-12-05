@@ -136,4 +136,4 @@ test('C-FASE tolta la scelta della fase: nessuna traccia nel codice, nello stile
   assert.equal(perTe.length <= 2, true); assert.ok(!/f\.fase/.test(g));
   const r = cerca(guida, { fase: 'eliminazione', soloPerTe: true, tolleranze: { lattosio: 'prova' } }); assert.ok(Array.isArray(r));
 });
-test('SW v35 e file dati del test dei livelli di partenza presente', () => { assert.match(sw, /v(3[5-9]|4[0-9])/); });
+test('SW v35 e file dati del test dei livelli di partenza presente', () => { assert.match(sw, /v(3[5-9]|[45][0-9])/); });
