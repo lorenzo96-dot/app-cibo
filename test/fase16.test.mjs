@@ -78,7 +78,7 @@ test('dati salvati e riletti, export e backup compresi', () => {
   assert.equal(letto.prodotti[0].categoria_scelta, 'bevanda'); assert.equal(letto.prodotti[1].categoria_scelta, 'bevanda');
   const r = structuredClone(letto.prodotti[1]); completaDati(r); assert.equal(r.nutriscore, 'non determinabile');
 });
-test('riga di aiuto per le foto illeggibili e service worker v48', () => {
+test('riga di aiuto per le foto illeggibili e service worker v49', () => {
   assert.match(leggi('index.html'), /Copia testo dall'immagine/);
-  assert.match(leggi('sw.js'), /app-cibo-static-v48/);
+  assert.match(leggi('sw.js'), /app-cibo-static-v49/);
 });

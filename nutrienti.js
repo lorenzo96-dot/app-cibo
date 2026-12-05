@@ -29,19 +29,25 @@ const RIGHE = [
 ];
 export function righeTabella(n) {
   const ha = n?.porzione;
-  return RIGHE.map(([nome, k, u]) => ({
+  const righe = RIGHE.map(([nome, k, u]) => ({
     nome,
     per100: fmt(n?.per100?.[k] ?? null, u),
     porzione: ha ? fmt(ha.valori[k] ?? null, u) : null
   }));
+  // 308 A: la quota di frutta e verdura si vede solo se nota (dato dell'etichetta o stima della banca dati, non una riga fissa)
+  if (Number.isFinite(n?.per100?.frutta)) righe.push({ nome: 'Frutta e verdura', per100: fmt(n.per100.frutta, '%'), porzione: ha ? fmt(ha.valori?.frutta ?? null, '%') : null });
+  return righe;
 }
-export const haNutrienti = n => !!n && Object.values(n.per100 ?? {}).some(v => v !== null);
+// 308 A: la sola stima di frutta e verdura non è una tabella nutrizionale.
+export const haNutrienti = n => !!n && Object.entries(n.per100 ?? {}).some(([k, v]) => k !== 'frutta' && v !== null && v !== undefined);
+export const haValoriTabella = valori => !!valori && Object.entries(valori).some(([k, v]) => k !== 'frutta' && v !== null && v !== undefined);
 
 // Fase 15: tabella copiata a mano dalle foto. La lettura automatica non ha superato la prova (02/12/2026): non c'è.
 // Campo lasciato vuoto = dato mancante (mai zero, mai stima).
 export const CAMPI_TABELLA = [
   ['energia_kcal', 'Energia', 'kcal'], ['grassi', 'Grassi', 'g'], ['saturi', 'di cui saturi', 'g'], ['carboidrati', 'Carboidrati', 'g'],
-  ['zuccheri', 'di cui zuccheri', 'g'], ['fibre', 'Fibre', 'g'], ['proteine', 'Proteine', 'g'], ['sale', 'Sale', 'g']
+  ['zuccheri', 'di cui zuccheri', 'g'], ['fibre', 'Fibre', 'g'], ['proteine', 'Proteine', 'g'], ['sale', 'Sale', 'g'],
+  ['frutta', 'Frutta e verdura', '%, facoltativo'] // 308 A: serve al voto di generici e bevande; vuoto = non nota, 0 = zero vero
 ];
 const c_e = v => v !== null && v !== undefined && Number.isFinite(v);
 // Controlli di coerenza: sono avvisi, non correggono nulla.

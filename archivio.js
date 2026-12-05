@@ -58,10 +58,12 @@ export async function importaDati(db, testo) {
   const dati = importaArchivio(testo);
   return new Promise((resolve, reject) => {
     const tx = db.transaction(tabelle, 'readwrite');
-    for (const nome of tabelle) tx.objectStore(nome).clear();
-    for (const p of dati.prodotti) tx.objectStore('prodotti').put(p);
-    for (const o of dati.osservazioni) tx.objectStore('osservazioni').put(o);
-    for (const [chiave, valore] of Object.entries(dati.impostazioni)) tx.objectStore('impostazioni').put({ chiave, valore });
+    try {
+      for (const nome of tabelle) tx.objectStore(nome).clear();
+      for (const p of dati.prodotti) tx.objectStore('prodotti').put(p);
+      for (const o of dati.osservazioni) tx.objectStore('osservazioni').put(o);
+      for (const [chiave, valore] of Object.entries(dati.impostazioni)) tx.objectStore('impostazioni').put({ chiave, valore });
+    } catch (errore) { try { tx.abort(); } catch { /* già chiusa */ } reject(errore); return; } // R949: un errore dopo lo svuotamento annulla tutto, l'archivio resta com'era
     tx.oncomplete = resolve;
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error || new Error('Importazione interrotta'));

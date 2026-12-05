@@ -118,7 +118,7 @@ function leggiFoto(f) {
 export function campiTabella() { return leggiNumeri(Object.fromEntries(CAMPI_TABELLA.map(([k]) => [k, $(`v-${k}`).value]))); }
 function controlla() {
   const { valori, errati } = campiTabella();
-  const avvisi = [...errati.map(n => `${n}: scrivi solo il numero (per esempio 6,3). Se c’è «<» o non si legge, lascia vuoto.`), ...controllaTabella(valori)];
+  const avvisi = [...errati.map(n => n.startsWith('Frutta') ? 'Frutta e verdura: scrivi un numero da 0 a 100 (per esempio 35), oppure lascia vuoto.' : `${n}: scrivi solo il numero (per esempio 6,3). Se c’è «<» o non si legge, lascia vuoto.`), ...controllaTabella(valori)];
   $('tabella-avvisi').replaceChildren(...avvisi.map(a => el('li', { textContent: a })));
 }
 

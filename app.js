@@ -1,16 +1,16 @@
 import { costruisciScheda, analizzaIngredienti, normalizzaRisultato, servePrimaFoto, fotoProdotto } from './motore.js';
 import { creaMiniatura } from './miniatura.js';
 import { preparaOffline } from './offline.js';
-import { apriArchivio, salvaProdotto, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
+import { apriArchivio, salvaProdotto, tutti, cercaProdotti, eliminaProdotto, esisteProdotto, esportaDati, importaDati, chiediMemoriaPersistente } from './archivio.js';
 import { avviaFoto, preparaFoto, campiTabella, fotoDaSalvare, mancaOra } from './foto_ui.js';
-import { cosaManca, componiScheda } from './foto.js';
+import { cosaManca, componiScheda, aggiungiFrutta } from './foto.js';
 import { calcolaVoto, coloreNutriscore } from './voto.js';
-import { completaDati, nutriscoreCalcolato } from './completa.js';
+import { completaDati, nutriscoreCalcolato, ricalcolaSalvati, MOTIVO_SENZA_VOTO } from './completa.js';
 import { CATEGORIE_SCELTE } from './nutriscore.js';
 import { proponiCategoria } from './categoria_auto.js';
 import { avviaGuida } from './guida_ui.js';
 import { avviaMiaSpesa } from './miaspesa_ui.js';
-import { righeTabella, haNutrienti, estraiNutrienti } from './nutrienti.js';
+import { righeTabella, haNutrienti, haValoriTabella, estraiNutrienti } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
 import { filtraRisultati, righeNascosti, CAMPI_RICERCA } from './ricerca.js';
 import { registra, leggiRegistro, distinti, inCsv } from './registro.js';
@@ -43,6 +43,7 @@ try {
   for (const f of dati.fonti ?? []) { const li = document.createElement('li'); li.textContent = f.testo; $('fonti-elenco').append(li); }
   db = archivio;
   await aggiornaArchivio();
+  await rinfrescaVoti().catch(() => {});
   chiediMemoriaPersistente().catch(() => {});
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
 } catch (errore) { msg(`Avvio non riuscito: ${errore.message}`); }
@@ -82,6 +83,16 @@ function mostraScheda(s) {
     + `<details><summary>Ingredienti, additivi e allergeni</summary><p>${escape(s.ingredienti || 'Non disponibili')}</p><p class="piccolo">${extra.map(escape).join('<br>')}</p></details>`
     + `<div class="consigli"><button type="button" id="consigli-btn" class="consigli-btn" aria-expanded="false" aria-controls="alternative">Consigli per me: alternative</button><div id="alternative" hidden></div></div>`;
   { const cb = $('consigli-btn'); cb.addEventListener('click', () => { const apri = cb.getAttribute('aria-expanded') !== 'true'; cb.setAttribute('aria-expanded', String(apri)); $('alternative').hidden = !apri; }); } // D1369: tendina chiusa all'apertura
+  if (nutriMotivo === MOTIVO_SENZA_VOTO && s.nutrienti?.per100) { // R949: la quota di frutta e verdura si può scrivere anche dopo
+    const box = document.createElement('div'); box.className = 'indicatore'; box.id = 'frutta-box';
+    box.innerHTML = '<label for="frutta-valore"><strong>Frutta e verdura (%)</strong></label><input id="frutta-valore" inputmode="decimal" autocomplete="off" placeholder="0-100"><button type="button" id="frutta-salva" class="neutro">Salva e calcola</button><p class="piccolo" id="frutta-esito" role="status">Se la sai (dall’etichetta), scrivila: serve al Nutri-Score di generici e bevande. Se non la sai lascia vuoto.</p>';
+    box.querySelector('button').addEventListener('click', async () => {
+      const r = aggiungiFrutta(s, box.querySelector('input').value);
+      if (r.errore) { box.querySelector('#frutta-esito').textContent = r.errore; return; }
+      try { await salvaProdotto(db, r.scheda); mostraScheda(r.scheda); await aggiornaArchivio(); } catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }
+    });
+    $('scheda').querySelector('#nutri-motivo').after(box);
+  }
   $('scheda').prepend(immagine(s.foto_url, 'foto-prodotto', `Foto del prodotto ${s.nome || ''}`.trim(), s.foto_miniatura));
   const el = document.createElement('button'); el.type = 'button'; el.id = 'elimina-prodotto'; el.className = 'secondario'; el.textContent = 'Elimina questo prodotto';
   el.addEventListener('click', () => eliminaCorrente(s)); $('scheda').append(el);
@@ -286,7 +297,7 @@ $('conferma-foto').addEventListener('click', async () => {
   const manca = mancaOra();
   const ingredienti = manca.ingredienti ? $('testo-etichetta').value.trim() : '';
   const { valori, errati } = campiTabella();
-  const conTabella = manca.tabella && Object.values(valori).some(v => v !== null);
+  const conTabella = manca.tabella && haValoriTabella(valori);
   if (manca.tabella && errati.length) return msg(`Correggi o svuota: ${errati.join(', ')}.`);
   if (!ingredienti && !conTabella) return msg(manca.ingredienti ? (manca.tabella ? 'Trascrivi gli ingredienti o scrivi i numeri della tabella prima di confermare.' : 'Trascrivi gli ingredienti prima di confermare.') : 'Scrivi i numeri della tabella prima di confermare.');
   try {
@@ -299,6 +310,10 @@ $('conferma-foto').addEventListener('click', async () => {
   catch (errore) { msg(`Salvataggio non riuscito: ${errore.message}`); }
 });
 
+// R949: i voti calcolati salvati con una regola vecchia si aggiornano all'avvio (prima restavano nell'archivio e nelle esportazioni fino alla riapertura della scheda).
+async function rinfrescaVoti() {
+  for (const p of ricalcolaSalvati(await tutti(db, 'prodotti'))) if (await esisteProdotto(db, p.codice)) await salvaProdotto(db, p);
+}
 async function aggiornaArchivio() {
   if (!db) return;
   const prodotti = await cercaProdotti(db, $('ricerca').value);

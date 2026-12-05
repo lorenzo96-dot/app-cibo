@@ -76,6 +76,6 @@ test('la proposta è solo una proposta: nessuna scelta automatica, correggibile 
   assert.match(app, /<option value="">Scegli…<\/option>/);
   assert.ok(!/categoria_scelta\s*=\s*prop/.test(app), 'la proposta non diventa scelta da sola');
 });
-test('service worker v48 con il file nuovo', () => {
-  const sw = leggi('sw.js'); assert.match(sw, /app-cibo-static-v48/); assert.match(sw, /\.\/categoria_auto\.js/);
+test('service worker v49 con il file nuovo', () => {
+  const sw = leggi('sw.js'); assert.match(sw, /app-cibo-static-v49/); assert.match(sw, /\.\/categoria_auto\.js/);
 });

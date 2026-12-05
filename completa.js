@@ -29,7 +29,7 @@ export function tagPerCalcolo(s) {
 // 304 A: dopo la prova del 05/12/2026, generici e bevande richiedono una quota nota (anche 0).
 // Nei test del solo algoritmo .clear() disattiva questo controllo.
 export const CLASSI_CON_QUOTA = new Set(['generico', 'bevanda']);
-const MOTIVO_SENZA_VOTO = 'la quota di frutta e verdura non è nota: senza quella il voto sarebbe troppo spesso sbagliato';
+export const MOTIVO_SENZA_VOTO = 'la quota di frutta e verdura non è nota: senza quella il voto sarebbe troppo spesso sbagliato';
 export function nutriscoreCalcolato(s) {
   const per100 = s.nutrienti?.per100; if (!per100) return { grado: null, motivo: 'tabella nutrizionale mancante' };
   const { tags, scelta } = tagPerCalcolo(s);
@@ -43,6 +43,12 @@ export function nutriscoreCalcolato(s) {
   // D1424: con la categoria scelta da Lorenzo si applica la regola ufficiale di quella categoria (bevande, grassi, formaggi, carne rossa).
   if ((scelta && classe !== 'generico') || classe === 'bevanda') { const dol = classe === 'bevanda' ? analizzaDolcificanti(s.ingredienti) : { n: null }; return calcolaNutriscoreCategoria({ energia_kj, grassi: p.grassi, carboidrati: p.carboidrati, saturi: p.saturi, zuccheri: p.zuccheri, sale: p.sale, fibre: p.fibre, proteine: p.proteine, frutta: p.frutta, dolcificanti: dol.n, dolcificanti_motivo: dol.motivo, conFrutta: classe === 'bevanda' && haFruttaOVerdura(s.ingredienti) }, classe); }
   return calcolaNutriscore({ energia_kj, grassi: p.grassi, carboidrati: p.carboidrati, saturi: p.saturi, zuccheri: p.zuccheri, sale: p.sale, fibre: p.fibre, proteine: p.proteine, frutta: p.frutta }, tags);
+}
+// R949: copie dei prodotti salvati il cui voto o NOVA calcolati cambiano con le regole attuali (da salvare all'avvio).
+export function ricalcolaSalvati(prodotti) {
+  const cambiati = [];
+  for (const p of prodotti ?? []) { const c = { ...p }; if (completaDati(c)) cambiati.push(c); }
+  return cambiati;
 }
 export function completaDati(s) {
   let cambiato = false;

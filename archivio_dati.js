@@ -16,4 +16,9 @@ function valida(dati) {
     !dati.impostazioni || typeof dati.impostazioni !== 'object' || Array.isArray(dati.impostazioni)) {
     throw new Error('Archivio non valido');
   }
+  // R949: un prodotto senza codice o una voce non oggetto fanno fallire la scrittura DOPO che l'archivio è stato svuotato: si rifiutano prima.
+  const oggetto = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  if (!dati.prodotti.every(p => oggetto(p) && typeof p.codice === 'string' && p.codice !== '') || !dati.osservazioni.every(o => oggetto(o) && (!('id' in o) || typeof o.id === 'number' || typeof o.id === 'string'))) {
+    throw new Error('Archivio non valido: prodotto senza codice o voce non riconosciuta');
+  }
 }
