@@ -1,7 +1,7 @@
 {
  "versione": "2.1",
  "revisione": "2026-12-02",
- "nota": "Guida informativa agli alimenti per la dieta low FODMAP. Tre tipi di voce, sempre dichiarati: «calcolato» (composizione dalla letteratura e soglie per porzione pubblicate), «solo classe» o porzione dell’elenco pubblico Monash, «dedotto» (regola scritta o alimento analogo). Non è una copia di altre app. Non sostituisce dietista o medico. Le voci dedotte sono grigie: il livello non e misurato ne confermato.",
+ "nota": "Guida informativa agli alimenti per la dieta low FODMAP. Tre tipi di voce, sempre dichiarati: «calcolato» (composizione dalla letteratura e soglie per porzione pubblicate), «solo classe» o porzione dell’elenco pubblico Monash, «dedotto» (regola scritta o alimento analogo). Non è una copia di altre app. Non sostituisce dietista o medico. Le voci dedotte hanno il colore del livello dedotto e l’etichetta «dedotto»: il livello non è misurato né confermato.",
  "fonti": {
   "S1": {
    "testo": "Monash University, «High and low FODMAP foods» (elenco di esempio per categoria; la pagina non indica una data, nel piè di pagina «Copyright 2019»)",
@@ -9533,7 +9533,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -9555,7 +9555,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -9576,7 +9576,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -9598,7 +9598,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttosio"
    ],
@@ -9621,7 +9621,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "sorbitolo"
    ],
@@ -9644,7 +9644,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -9665,7 +9665,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -9686,7 +9686,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -9707,7 +9707,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttosio"
    ],
@@ -9745,7 +9745,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -9767,7 +9767,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttosio"
    ],
@@ -9790,7 +9790,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -9811,7 +9811,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -9833,7 +9833,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -9854,7 +9854,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -9875,7 +9875,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -9898,7 +9898,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -9919,7 +9919,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -9940,7 +9940,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -9961,7 +9961,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -9983,7 +9983,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttosio"
    ],
@@ -10014,7 +10014,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttosio"
    ],
@@ -10037,7 +10037,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttosio"
    ],
@@ -10060,7 +10060,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -10084,7 +10084,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10106,7 +10106,7 @@
    "sinonimi": [],
    "categoria": "secca",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -10129,7 +10129,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -10150,7 +10150,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10172,7 +10172,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10194,7 +10194,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10216,7 +10216,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -10237,7 +10237,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -10273,7 +10273,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10295,7 +10295,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10317,7 +10317,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10339,7 +10339,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10361,7 +10361,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10383,7 +10383,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10405,7 +10405,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10427,7 +10427,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10449,7 +10449,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -10472,7 +10472,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -10495,7 +10495,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -10518,7 +10518,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -10539,7 +10539,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -10575,7 +10575,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -10596,7 +10596,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -10619,7 +10619,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -10640,7 +10640,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10662,7 +10662,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -10683,7 +10683,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "lattosio"
    ],
@@ -10714,7 +10714,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "lattosio"
    ],
@@ -10760,7 +10760,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -10781,7 +10781,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -10804,7 +10804,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -10825,7 +10825,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -10862,7 +10862,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [
     "polioli"
    ],
@@ -10885,7 +10885,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -10906,7 +10906,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "gos"
    ],
@@ -10929,7 +10929,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "gos"
    ],
@@ -10969,7 +10969,7 @@
    "sinonimi": [],
    "categoria": "legumi",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "gos"
    ],
@@ -10992,7 +10992,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11013,7 +11013,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11035,7 +11035,7 @@
    "sinonimi": [],
    "categoria": "secca",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11058,7 +11058,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -11079,7 +11079,7 @@
    "sinonimi": [],
    "categoria": "piatti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -11102,7 +11102,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11124,7 +11124,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11146,7 +11146,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11169,7 +11169,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11191,7 +11191,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11213,7 +11213,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11236,7 +11236,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -11261,7 +11261,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttosio"
    ],
@@ -11284,7 +11284,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani",
     "gos"
@@ -11309,7 +11309,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11331,7 +11331,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11353,7 +11353,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [
     "fruttani",
     "gos"
@@ -11393,7 +11393,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -11414,7 +11414,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11436,7 +11436,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11458,7 +11458,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11481,7 +11481,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -11504,7 +11504,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "polioli"
    ],
@@ -11527,7 +11527,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11548,7 +11548,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11570,7 +11570,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -11591,7 +11591,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "lattosio"
    ],
@@ -11615,7 +11615,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "polioli"
    ],
@@ -11653,7 +11653,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -11689,7 +11689,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11735,7 +11735,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "polioli"
    ],
@@ -11758,7 +11758,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "polioli"
    ],
@@ -11781,7 +11781,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11804,7 +11804,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttosio"
    ],
@@ -11827,7 +11827,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -11848,7 +11848,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11869,7 +11869,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -11891,7 +11891,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11913,7 +11913,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11935,7 +11935,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11957,7 +11957,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -11979,7 +11979,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12001,7 +12001,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12023,7 +12023,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12045,7 +12045,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12067,7 +12067,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12089,7 +12089,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12111,7 +12111,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12133,7 +12133,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -12154,7 +12154,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12176,7 +12176,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12198,7 +12198,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12221,7 +12221,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -12260,7 +12260,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -12282,7 +12282,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12305,7 +12305,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -12327,7 +12327,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R7",
@@ -12349,7 +12349,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12372,7 +12372,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "lattosio"
    ],
@@ -12419,7 +12419,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12444,7 +12444,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12469,7 +12469,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12494,7 +12494,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12519,7 +12519,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -12543,7 +12543,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -12564,7 +12564,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -12585,7 +12585,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -12621,7 +12621,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12643,7 +12643,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12665,7 +12665,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12688,7 +12688,7 @@
    "sinonimi": [],
    "categoria": "piatti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12711,7 +12711,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12733,7 +12733,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12755,7 +12755,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12807,7 +12807,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [
     "fruttani"
    ],
@@ -12832,7 +12832,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -12863,7 +12863,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -12884,7 +12884,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12906,7 +12906,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -12929,7 +12929,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -12952,7 +12952,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -12973,7 +12973,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -12995,7 +12995,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -13016,7 +13016,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13039,7 +13039,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -13060,7 +13060,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13082,7 +13082,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13104,7 +13104,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -13135,7 +13135,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13157,7 +13157,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13212,7 +13212,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13234,7 +13234,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13257,7 +13257,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -13278,7 +13278,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [
     "mannitolo"
    ],
@@ -13301,7 +13301,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -13310,7 +13310,7 @@
     "spiegazione": "In quantità d’uso fino a 5 g.",
     "stima": "verde"
    },
-   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla. Fonte debole (blog di dietista, 2017, risposta a un commento): 1 cucchiaino di semi di finocchio low FODMAP; non basta per il verde, la voce resta dedotta e grigia.",
+   "nota": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla. Fonte debole (blog di dietista, 2017, risposta a un commento): 1 cucchiaino di semi di finocchio low FODMAP; non basta per il verde, la voce resta dedotta.",
    "fonti": [
     "F1",
     "W1"
@@ -13323,7 +13323,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -13344,7 +13344,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -13382,7 +13382,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13404,7 +13404,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13451,7 +13451,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13474,7 +13474,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "polioli"
    ],
@@ -13497,7 +13497,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13519,7 +13519,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13540,7 +13540,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13561,7 +13561,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13582,7 +13582,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -13603,7 +13603,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "sorbitolo"
    ],
@@ -13626,7 +13626,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "sorbitolo"
    ],
@@ -13649,7 +13649,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13705,7 +13705,7 @@
    "sinonimi": [],
    "categoria": "frutta",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13743,7 +13743,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -13764,7 +13764,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13786,7 +13786,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13808,7 +13808,7 @@
    "sinonimi": [],
    "categoria": "piatti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -13833,7 +13833,7 @@
    "sinonimi": [],
    "categoria": "cereali",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13855,7 +13855,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13877,7 +13877,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13899,7 +13899,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "fruttani"
    ],
@@ -13939,7 +13939,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -13961,7 +13961,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -13982,7 +13982,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -14005,7 +14005,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -14027,7 +14027,7 @@
    "sinonimi": [],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -14049,7 +14049,7 @@
    "sinonimi": [],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R6",
@@ -14070,7 +14070,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "gruppi": [
     "polioli"
    ],
@@ -14093,7 +14093,7 @@
    "sinonimi": [],
    "categoria": "latte",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -14147,7 +14147,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -14168,7 +14168,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -14189,7 +14189,7 @@
    "sinonimi": [],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "gruppi": [],
    "dedotto": {
     "regola": "R4",
@@ -14210,7 +14210,7 @@
    "sinonimi": [],
    "categoria": "dolcificanti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R5",
@@ -14246,7 +14246,7 @@
    "sinonimi": [],
    "categoria": "carne",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "verde",
    "gruppi": [],
    "dedotto": {
     "regola": "R1",
@@ -14784,7 +14784,7 @@
    ],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "porzioni": [],
    "gruppi": [],
    "dedotto": {
@@ -14794,7 +14794,7 @@
     "spiegazione": "Lista ospedaliera 2012, senza misure",
     "stima": "giallo"
    },
-   "nota": "Lista ospedaliera del 2012 (Stanford/Baptist, fonte debole): «bamboo shoots» fra gli alimenti da mangiare. La fonte dice «basso» ma è debole (nessuna misura, nessuna porzione): per questo il livello resta grigio e la stima è «giallo».",
+   "nota": "Lista ospedaliera del 2012 (Stanford/Baptist, fonte debole): «bamboo shoots» fra gli alimenti da mangiare. La fonte dice «basso» ma è debole (nessuna misura, nessuna porzione): per questo il giallo è solo dedotto.",
    "fonti": [
     "W2"
    ],
@@ -14808,7 +14808,7 @@
    ],
    "categoria": "condimenti",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "porzioni": [],
    "gruppi": [],
    "dedotto": {
@@ -14818,7 +14818,7 @@
     "spiegazione": "Lista ospedaliera 2012, senza misure",
     "stima": "giallo"
    },
-   "nota": "Lista ospedaliera del 2012 (Stanford/Baptist, fonte debole): «olives» fra i condimenti da mangiare. La fonte dice «basso» ma è debole (nessuna misura, nessuna porzione): per questo il livello resta grigio e la stima è «giallo».",
+   "nota": "Lista ospedaliera del 2012 (Stanford/Baptist, fonte debole): «olives» fra i condimenti da mangiare. La fonte dice «basso» ma è debole (nessuna misura, nessuna porzione): per questo il giallo è solo dedotto.",
    "fonti": [
     "W2"
    ],
@@ -14832,7 +14832,7 @@
    ],
    "categoria": "verdura",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "porzioni": [],
    "gruppi": [],
    "dedotto": {
@@ -14856,7 +14856,7 @@
    ],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "porzioni": [],
    "gruppi": [],
    "dedotto": {
@@ -14880,7 +14880,7 @@
    ],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "rosso",
    "porzioni": [],
    "gruppi": [],
    "dedotto": {
@@ -14904,7 +14904,7 @@
    ],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "porzioni": [],
    "gruppi": [],
    "dedotto": {
@@ -14914,7 +14914,7 @@
     "spiegazione": "Blog di dietista, fonte parziale",
     "stima": "giallo"
    },
-   "nota": "Blog di dietista (Scarlata, 2017, fonte debole, lista dall'app Monash): il chai è basso solo se l'infuso è debole; il chai forte non è trattato. Fonte parziale: la voce resta grigia.",
+   "nota": "Blog di dietista (Scarlata, 2017, fonte debole, lista dall'app Monash): il chai è basso solo se l'infuso è debole; il chai forte non è trattato. Fonte parziale: la voce resta dedotta.",
    "fonti": [
     "W1"
    ],
@@ -14928,7 +14928,7 @@
    ],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "porzioni": [],
    "gruppi": [],
    "dedotto": {
@@ -14938,7 +14938,7 @@
     "spiegazione": "Monash, fonte parziale: intensità non indicata",
     "stima": "giallo"
    },
-   "nota": "Blog Monash del 30/03/2020: «i tè verde e menta sono tè low FODMAP»; la fonte non distingue l'infuso forte o debole, quindi per il tè verde intenso il dato è parziale e la voce resta grigia.",
+   "nota": "Blog Monash del 30/03/2020: «i tè verde e menta sono tè low FODMAP»; la fonte non distingue l'infuso forte o debole, quindi per il tè verde intenso il dato è parziale e la voce resta dedotta.",
    "fonti": [
     "S13"
    ],
@@ -14953,7 +14953,7 @@
    ],
    "categoria": "bevande",
    "tipo": "dedotto",
-   "livello": "grigio",
+   "livello": "giallo",
    "porzioni": [],
    "gruppi": [],
    "dedotto": {
@@ -14963,7 +14963,7 @@
     "spiegazione": "Monash, fonte parziale: solo oltre 250 ml e vino dolce",
     "stima": "giallo"
    },
-   "nota": "Blog Monash del 23/06/2022: il vino rosso oltre 250 ml e il vino dolce sono alti in FODMAP. Per le porzioni più piccole e per gli altri vini la fonte non dice nulla: dato parziale, la voce resta grigia.",
+   "nota": "Blog Monash del 23/06/2022: il vino rosso oltre 250 ml e il vino dolce sono alti in FODMAP. Per le porzioni più piccole e per gli altri vini la fonte non dice nulla: dato parziale, la voce resta dedotta.",
    "fonti": [
     "S17"
    ],
@@ -18222,12 +18222,12 @@
   "R1": "Senza carboidrati: nessun FODMAP per composizione (alimento semplice; i FODMAP sono carboidrati; BMC Nutr 2020).",
   "R2": "Calcolato dalla composizione in letteratura (formula e soglie in «Come si calcola»).",
   "R3": "Voce dalla classe o dalla porzione dell’elenco pubblico Monash.",
-  "R4": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. Il livello mostrato e grigio; la stima e solo informazione.",
+  "R4": "Dedotto da un alimento analogo (stessa famiglia): livello dell’analogo ma mai verde (giallo = dato non confermato), da verificare. Parere ChatGPT 02/12/2026. Il livello mostrato è dedotto, non misurato.",
   "R5": "Composto definito per costituzione chimica.",
   "R6": "Spezia o erba nelle quantità d’uso reali (un pizzico o un cucchiaino, fino a 5 g): sotto la soglia di 0,20 g di oligosaccaridi se il contenuto è sotto 4 g/100 g (aglio e cipolla in polvere esclusi). Non vale per quantità grandi né per miscele con aglio o cipolla.",
   "R7": "Prodotto composto: livello dell’ingrediente principale ma mai verde (giallo = dato non confermato); anche ingredienti minori come aglio, cipolla o inulina possono cambiare il livello: controlla l’etichetta.",
   "R0": "Non deducibile: nessuna fonte letta né alimento analogo.",
-  "R8": "Indicazione da fonte debole o parziale (lista ospedaliera del 2012, blog di dietista, fonte che non copre tutta la voce): non basta per un livello. La voce resta dedotta e grigia; la stima non è mai verde ed è solo informazione; il dato della fonte è scritto nella nota. Mai «per te: ok». Regola della fonte (Per te 117): prima gli studi, poi la fonte più autorevole, poi il dedotto."
+  "R8": "Indicazione da fonte debole o parziale (lista ospedaliera del 2012, blog di dietista, fonte che non copre tutta la voce): non basta per un livello. La voce resta dedotta; il livello dedotto non è mai verde; il dato della fonte è scritto nella nota. Mai «per te: ok». Regola della fonte (Per te 117): prima gli studi, poi la fonte più autorevole, poi il dedotto."
  },
- "regola_fonti": "Regola delle fonti (Lorenzo, 02/12/2026): prevalgono sempre gli studi con misure (calcolo completo); altrimenti la fonte piu autorevole (Monash prima di FODMAP Friendly, poi altre); altrimenti il livello e dedotto e si mostra in grigio (la stima resta scritta nella scheda). Il calcolo parziale puo solo dire alto. Fase 13d: le fonti deboli (lista ospedaliera 2012, blog di dietista) o parziali non danno un livello: la voce resta dedotta e grigia (regola R8), con la stima mai verde. Le fonti forti (classe Monash, studio con misure) danno una voce vera."
+ "regola_fonti": "Regola delle fonti (Lorenzo, 02/12/2026): prevalgono sempre gli studi con misure (calcolo completo); altrimenti la fonte piu autorevole (Monash prima di FODMAP Friendly, poi altre); altrimenti il livello è dedotto: si mostra col suo colore e l’etichetta «dedotto» (Lorenzo 05/12/2026). Il calcolo parziale puo solo dire alto. Fase 13d: le fonti deboli (lista ospedaliera 2012, blog di dietista) o parziali non danno un livello: la voce resta dedotta (regola R8), con il livello dedotto mai verde. Le fonti forti (classe Monash, studio con misure) danno una voce vera."
 }

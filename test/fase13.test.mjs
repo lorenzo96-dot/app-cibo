@@ -32,7 +32,7 @@ test('F2 ogni voce ha fonte nota con data e data di revisione; nessuna voce senz
     if (a.tipo === 'porzione') for (const p of a.porzioni) assert.ok(['verde', 'giallo', 'rosso'].includes(p.livello));
     else if (a.tipo === 'classe') assert.ok(['alto', 'basso', 'ricco'].includes(a.classe), a.nome);
     else if (a.tipo === 'calcolato') assert.ok(a.calcolo && a.calcolo.contenuti, a.nome);
-    else { assert.equal(a.tipo, 'dedotto', a.nome); assert.ok(a.dedotto && a.dedotto.regola, a.nome); assert.ok(['verde', 'giallo', 'rosso', 'grigio'].includes(a.livello), a.nome); }
+    else { assert.equal(a.tipo, 'dedotto', a.nome); assert.ok(a.dedotto && a.dedotto.regola, a.nome); assert.ok(['verde', 'giallo', 'rosso'].includes(a.livello), a.nome); }
   }
 });
 test('F2 fonti discordanti: il peperone rosso mostra la discordanza fra S1 e S3', () => {

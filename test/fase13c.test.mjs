@@ -30,12 +30,11 @@ test('R117 ordine delle fonti: tra le fonti di livello solo Monash e studi, ness
   assert.ok(guida.regola_fonti && /studi/i.test(guida.regola_fonti) && /Monash/.test(guida.regola_fonti) && /dedott/i.test(guida.regola_fonti));
 });
 test('R117 livelli salvati = ricalcolati con la regola nuova (nessuna incoerenza)', () => { assert.deepEqual(verificaCalcoli(guida), []); });
-test('R118 le dedotte sono tutte grigie, con la stima conservata; nessuna dedotta è verde, gialla o rossa (13d: 200 = 219 - 27 + 8)', () => {
+test('R118, superata da v51 (Lorenzo 05/12): le dedotte hanno il colore del livello dedotto, nessuna grigia (13d: 200 = 219 - 27 + 8)', () => {
   assert.equal(dedotti.length, 200);
-  for (const a of dedotti) { assert.equal(a.livello, 'grigio', a.nome); assert.ok(['verde', 'giallo', 'rosso'].includes(a.dedotto.stima), a.nome); }
-  for (const l of ['verde', 'giallo', 'rosso']) assert.ok(cerca(guida, { livello: l }).every(a => a.tipo !== 'dedotto'), l);
-  assert.equal(cerca(guida, { livello: 'grigio' }).length, 200);
-  assert.ok(guida.alimenti.filter(a => a.tipo !== 'dedotto').every(a => livelloStandard(a) !== 'grigio'));
+  for (const a of dedotti) { assert.ok(['verde', 'giallo', 'rosso'].includes(a.dedotto.stima), a.nome); assert.equal(a.livello, a.dedotto.stima, a.nome); }
+  assert.equal(cerca(guida, { livello: 'grigio' }).length, 0);
+  assert.ok(guida.alimenti.every(a => livelloStandard(a) !== 'grigio'));
 });
 test('R118 la stima segue le regole di prima (R1 e R6 verde, R4 e R7 mai verde, mai più morbida dell’analogo)', () => {
   const GR = { verde: 0, giallo: 1, rosso: 2 };
@@ -45,16 +44,16 @@ test('R118 la stima segue le regole di prima (R1 e R6 verde, R4 e R7 mai verde, 
     if (['R4', 'R7', 'R8'].includes(a.dedotto.regola)) assert.notEqual(a.dedotto.stima, 'verde', a.nome);
   }
 });
-test('R118 «per te»: una voce grigia senza tolleranze è «incerto», mai «ok»; il filtro «per te ok» la esclude', () => {
+test('R118 «per te»: una voce dedotta senza tolleranze è «incerto», mai «ok»; il filtro «per te ok» la esclude', () => {
   for (const a of dedotti) { const s = perTe(a, {}).stato; assert.ok(s === 'incerto', a.nome); }
   assert.ok(cerca(guida, { soloPerTe: true, tolleranze: {} }).every(a => a.tipo !== 'dedotto'));
 });
 test('R118 coerenza con le regole del voto sulla stima (la protezione non si indebolisce)', () => {
   const r = coerenzaConRegole(guida, regole); assert.deepEqual(r.contraddizioni, []); assert.ok(r.confrontate >= 8);
 });
-test('R118 pagina: filtro «Dedotto (grigio)», legenda dei colori con il grigio, nome livello', () => {
-  assert.match(ui, /Dedotto \(grigio\)/); assert.match(ui, /Legenda dei colori/); assert.match(ui, /grigio: 'dedotto'|grigio: 'Dedotto'|grigio:\s*'dedotto/i);
-  assert.match(css, /\.semaforo\.grigio/); assert.match(css, /\.chip-porz\.grigio|\.esito-porzione\.grigio/);
+test('v51 pagina: legenda dei colori, etichetta «dedotto», nessun grigio', () => {
+  assert.match(ui, /Legenda dei colori/); assert.match(ui, /etichetta-dedotto/); assert.doesNotMatch(ui, /grigi/i);
+  assert.match(css, /\.etichetta-dedotto/); assert.doesNotMatch(css, /\.(semaforo|chip-porz|esito-porzione)\.grigio/);
 });
 // --- CSS ---
 function leggiCss(tema) {
@@ -104,14 +103,14 @@ test('CSS: testo di pagina leggibile (il tema scuro automatico e stato tolto in 
 });
 // --- ordinamento ---
 test('ORD criteri e predefinito', () => { assert.deepEqual(ORDINAMENTI.map(o => o[0]), ['nome', 'livello', 'categoria', 'gruppo', 'sicurezza']); });
-test('ORD nome A-Z; livello verde, giallo, rosso, grigio; stesso insieme di voci', () => {
+test('ORD nome A-Z; livello verde, giallo, rosso; stesso insieme di voci', () => {
   const tutte = cerca(guida, {}); assert.equal(tutte.length, guida.alimenti.length);
   const ids = l => l.map(a => a.id).sort().join();
   const n = ordina(guida, tutte, 'nome'); for (let i = 1; i < n.length; i++) assert.ok(n[i - 1].nome.localeCompare(n[i].nome, 'it') <= 0);
-  const L = { verde: 0, giallo: 1, rosso: 2, grigio: 3 }, o = ordina(guida, tutte, 'livello');
+  const L = { verde: 0, giallo: 1, rosso: 2 }, o = ordina(guida, tutte, 'livello');
   assert.equal(ids(o), ids(tutte));
   for (let i = 1; i < o.length; i++) { const a = L[livelloStandard(o[i - 1])], b = L[livelloStandard(o[i])]; assert.ok(a <= b); if (a === b) assert.ok(o[i - 1].nome.localeCompare(o[i].nome, 'it') <= 0); }
-  assert.equal(livelloStandard(o[0]), 'verde'); assert.equal(livelloStandard(o.at(-1)), 'grigio');
+  assert.equal(livelloStandard(o[0]), 'verde'); assert.equal(livelloStandard(o.at(-1)), 'rosso');
 });
 test('ORD categoria (ordine della guida), gruppo (ordine dei gruppi, senza gruppo in fondo), sicurezza del dato', () => {
   const tutte = cerca(guida, {}), cat = guida.categorie.map(c => c.id), gr = Object.keys(guida.gruppi);

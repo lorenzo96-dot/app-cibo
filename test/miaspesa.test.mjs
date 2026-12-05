@@ -20,10 +20,10 @@ test('M4 ogni KO e da limitare ha un motivo; i KO hanno almeno una alternativa; 
 test('M5 le alternative suggerite non sono prodotti già nei OK dello stesso pasto e dicono dove cercare', () => {
   for (const p of d.pasti) { const ok = new Set(p.ok.map(i => i.nome.replace(/\s*\(.*?\)/, '').toLowerCase())); for (const a of p.alternative) { assert.ok(!ok.has(a.nome.toLowerCase()), a.nome); assert.ok(a.dove && a.perche && a.per.length, a.nome); assert.ok(['V', 'D', 'N'].includes(a.guida)); } }
 });
-test('M6 sezione collegata: bottone, sezione, vai(), service worker v50 con i file nuovi', () => {
+test('M6 sezione collegata: bottone, sezione, vai(), service worker v51 con i file nuovi', () => {
   assert.match(html, /id="vai-spesa"[^>]*>La mia spesa</); assert.match(html, /<section id="miaspesa" hidden/);
   assert.match(app, /avviaMiaSpesa/); assert.match(app, /vai\('spesa'\)/);
-  assert.match(sw, /app-cibo-static-v50/); for (const f of ['./miaspesa.js', './miaspesa_ui.js', './data/miaspesa.json']) assert.ok(sw.includes(`'${f}'`), f);
+  assert.match(sw, /app-cibo-static-v51/); for (const f of ['./miaspesa.js', './miaspesa_ui.js', './data/miaspesa.json']) assert.ok(sw.includes(`'${f}'`), f);
   assert.match(css, /:not\(#miaspesa\)/);
 });
 test('M7 il giudizio è onesto: gli OK dedotti sono dichiarati e sommano', () => {

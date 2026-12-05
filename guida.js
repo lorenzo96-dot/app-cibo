@@ -24,10 +24,10 @@ export function calcolaLivello(guida, calcolo, g) {
   const gruppo = chiavi.reduce((m, k) => (r[k] > r[m] ? k : m)), x = r[gruppo];
   return { livello: x >= 1 - 1e-9 ? 'rosso' : x >= banda ? 'giallo' : 'verde', rapporto: Math.round(x * 1000) / 1000, gruppo, rapporti: r };
 }
-// Fase 13c: livello grigio = voce dedotta (nessun dato proprio). La stima di prima resta in a.dedotto.stima, solo per informazione e per il controllo di coerenza con le regole del voto.
+// v51 (Lorenzo 05/12): una voce dedotta (nessun dato proprio) ha il colore del suo livello dedotto, a.dedotto.stima, e l’etichetta «dedotto». Per «per te» resta da verificare.
 export const livelloPerRegole = a => a.dedotto?.stima ?? livelloStandard(a);
-export const LIVELLI = ['verde', 'giallo', 'rosso', 'grigio'];
-export const ORDINAMENTI = [['nome', 'Nome (A-Z)'], ['livello', 'Livello (verde, giallo, rosso, grigio)'], ['categoria', 'Categoria'], ['gruppo', 'Gruppo FODMAP'], ['sicurezza', 'Sicurezza del dato (studi, Monash, solo classe, dedotto)']];
+export const LIVELLI = ['verde', 'giallo', 'rosso'];
+export const ORDINAMENTI = [['nome', 'Nome (A-Z)'], ['livello', 'Livello (verde, giallo, rosso)'], ['categoria', 'Categoria'], ['gruppo', 'Gruppo FODMAP'], ['sicurezza', 'Sicurezza del dato (studi, Monash, solo classe, dedotto)']];
 const perNome = (a, b) => a.nome.localeCompare(b.nome, 'it');
 const rangoSicurezza = a => a.tipo === 'calcolato' ? (a.calcolo?.completo ? 0 : 1) : a.tipo === 'porzione' ? 2 : a.tipo === 'classe' ? 3 : 4;
 export function ordina(guida, lista, criterio = 'nome') {
@@ -35,16 +35,17 @@ export function ordina(guida, lista, criterio = 'nome') {
   const chiave = { livello: a => LIVELLI.indexOf(livelloStandard(a)), categoria: a => { const i = cat.indexOf(a.categoria); return i < 0 ? 99 : i; }, gruppo: a => a.gruppi.length ? Math.min(...a.gruppi.map(g => { const i = gr.indexOf(g); return i < 0 ? 98 : i; })) : 99, sicurezza: rangoSicurezza }[criterio];
   return [...lista].sort(chiave ? (a, b) => chiave(a) - chiave(b) || perNome(a, b) : perNome);
 }
-const BASE = { grigio: ['incerto', 'Livello dedotto, non misurato: non confermato.'], verde: ['ok', 'Basso in FODMAP.'], giallo: ['attenzione', 'Livello medio o non indicato: dipende dalla porzione.'], rosso: ['evita', 'Alto in FODMAP.'] };
+const BASE = { dedotto: ['incerto', 'Livello dedotto, non misurato: non confermato.'], verde: ['ok', 'Basso in FODMAP.'], giallo: ['attenzione', 'Livello medio o non indicato: dipende dalla porzione.'], rosso: ['evita', 'Alto in FODMAP.'] };
 // Stato «per te»: 'ok' | 'attenzione' | 'evita' | 'incerto'. Fase 13c: nessuna scelta di fase (Lorenzo 02/12); valgono il livello e le tolleranze per gruppo segnate dall'utente (valori sconosciuti ignorati).
 export function perTe(a, tolleranze = {}) {
   const lv = livelloStandard(a), t = tolleranze && typeof tolleranze === 'object' ? tolleranze : {}, gr = a.gruppi ?? [];
   const no = gr.filter(g => t[g] === 'no'), parz = gr.filter(g => t[g] === 'parziale');
   if (no.length) return { stato: 'evita', testo: `Contiene ${no.join(', ')}: lo hai segnato come non tollerato.` };
   if (parz.length) return { stato: 'attenzione', testo: `Contiene ${parz.join(', ')}: tollerato solo in parte.` };
-  if (lv === 'verde') return { stato: 'ok', testo: 'Basso in FODMAP.' };
+  const dedotto = a.tipo === 'dedotto';
+  if (lv === 'verde' && !dedotto) return { stato: 'ok', testo: 'Basso in FODMAP.' };
   if (gr.length && gr.every(g => t[g] === 'si')) return { stato: 'ok', testo: 'I suoi FODMAP li hai segnati come tollerati.' };
-  const [stato, testo] = BASE[lv] ?? BASE.grigio; return { stato, testo };
+  const [stato, testo] = BASE[dedotto ? 'dedotto' : lv] ?? BASE.dedotto; return { stato, testo };
 }
 export function cerca(guida, f = {}) {
   const q = norm(f.testo);
@@ -88,7 +89,7 @@ export function verificaCalcoli(guida) {
     const c = a.calcolo, ric = calcolaLivello(guida, c, c.rif_g);
     if (ric.livello !== c.sul_rif.livello) errori.push({ id: a.id, nome: a.nome, cosa: 'livello al rif', salvato: c.sul_rif.livello, ricalcolato: ric.livello });
     for (const p of c.porzioni) { const r2 = calcolaLivello(guida, c, p.g); if (r2.livello !== p.livello) errori.push({ id: a.id, nome: a.nome, cosa: `porzione ${p.g} g`, salvato: p.livello, ricalcolato: r2.livello }); }
-    // Fase 13c (Per te 117): studi con misure (calcolo completo) prima di Monash; calcolo parziale solo se dice «alto»; poi Monash; poi grigio.
+    // Fase 13c (Per te 117): studi con misure (calcolo completo) prima di Monash; calcolo parziale solo se dice «alto»; poi Monash; poi dedotto.
     let atteso;
     if (a.tipo === 'porzione') { const p0 = a.porzioni[0], l0 = calcolaLivello(guida, c, p0.g).livello; atteso = (c.completo || l0 === 'rosso') ? l0 : p0.livello; }
     else { const mon = a.confronto?.monash ?? CLASSE[a.classe] ?? null; atteso = c.completo ? ric.livello : ric.livello === 'rosso' ? 'rosso' : (mon ?? 'giallo'); }

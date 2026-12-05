@@ -31,9 +31,9 @@ test('N4.1 27 dedotte diventano voci vere con il livello della fonte (classe Mon
   }
   assert.equal(Object.values(DA_DEDOTTO).flat().length, 27);
 });
-test('N4.1/N2 Wasabi resta dedotta e grigia; Semi di finocchio resta dedotta con la fonte debole scritta', () => {
-  assert.equal(nome('Wasabi').tipo, 'dedotto'); assert.equal(livelloStandard(nome('Wasabi')), 'grigio');
-  const s = nome('Semi di finocchio'); assert.equal(s.tipo, 'dedotto'); assert.equal(livelloStandard(s), 'grigio'); assert.ok(s.fonti.some(f => /^W\d+$/.test(f)));
+test('N4.1/N2 Wasabi resta dedotta (v51: col colore del livello dedotto); Semi di finocchio resta dedotta con la fonte debole scritta', () => {
+  assert.equal(nome('Wasabi').tipo, 'dedotto'); assert.equal(livelloStandard(nome('Wasabi')), nome('Wasabi').dedotto.stima);
+  const s = nome('Semi di finocchio'); assert.equal(s.tipo, 'dedotto'); assert.equal(livelloStandard(s), s.dedotto.stima); assert.ok(s.fonti.some(f => /^W\d+$/.test(f)));
   assert.match(s.nota, /fonte debole|fonte secondaria/i);
 });
 test('N2 corrispondenze di nome: Cherimoya, Lime e «Scalogno, parte verde» dichiarate nella nota; Pawpaw non usata', () => {
@@ -62,9 +62,9 @@ test('N3 sorgo: calcolato con la formula (Alowo 2025), completo, livello = quell
   assert.ok(Math.abs(r.rapporti.oligosaccaridi - (0.63 + 0.22) * 0.4 / 0.3) < 1e-6);
   assert.ok(c.porzioni.every(p => p.livello === calcolaLivello(guida, c, p.g).livello)); assert.ok(a.fonti.some(f => /Alowo/.test(guida.fonti[f].testo)));
 });
-test('N1/N4.2 otto voci deboli o parziali: dedotte R8, grigie, stima mai verde, fonte con tipo debole o parziale scritto; mai «per te: ok»', () => {
+test('N1/N4.2 otto voci deboli o parziali: dedotte R8, livello dedotto mai verde, fonte con tipo debole o parziale scritto; mai «per te: ok»', () => {
   for (const [n, stima] of Object.entries(DEBOLI)) {
-    const a = nome(n); assert.ok(a, n); assert.equal(a.tipo, 'dedotto', n); assert.equal(a.dedotto.regola, 'R8', n); assert.equal(livelloStandard(a), 'grigio', n);
+    const a = nome(n); assert.ok(a, n); assert.equal(a.tipo, 'dedotto', n); assert.equal(a.dedotto.regola, 'R8', n); assert.equal(livelloStandard(a), stima, n);
     assert.equal(a.dedotto.stima, stima, n); assert.notEqual(a.dedotto.stima, 'verde', n); assert.equal(perTe(a, {}).stato, 'incerto', n); assert.match(a.nota, /fonte debole|parziale|preliminare|secondaria/i, n);
     assert.ok(a.fonti.length >= 1 && a.fonti.every(f => guida.fonti[f]?.url), n);
   }
@@ -91,9 +91,9 @@ test('N4.4 nessun’altra voce cambia livello: le voci già presenti hanno il li
   const nuovi = guida.alimenti.filter(a => !(a.id in vecchi)); assert.equal(nuovi.length, 20 + 1 + 8, 'voci nuove');
   assert.equal(new Set(guida.alimenti.map(a => a.id)).size, guida.alimenti.length); assert.equal(guida.alimenti.length, 443 + 29);
 });
-test('N4.2 conteggi: dedotte 200 (219 meno 27 meno 0 plus 8), grigie = dedotte, non deducibili restano 22 con motivo', () => {
+test('N4.2 conteggi: dedotte 200 (219 meno 27 meno 0 plus 8), nessuna grigia (v51), non deducibili restano 22 con motivo', () => {
   const ded = guida.alimenti.filter(a => a.tipo === 'dedotto'); assert.equal(ded.length, 219 - 27 + 8);
-  assert.equal(cerca(guida, { livello: 'grigio' }).length, ded.length); assert.ok(guida.alimenti.filter(a => a.tipo !== 'dedotto').every(a => livelloStandard(a) !== 'grigio'));
+  assert.equal(cerca(guida, { livello: 'grigio' }).length, 0); assert.ok(guida.alimenti.every(a => livelloStandard(a) !== 'grigio'));
   const nd = guida.copertura.voci.filter(x => x.regola === 'R0'); assert.deepEqual(nd.map(x => x.nome).sort(), [...NON_DEDUCIBILI_RESTANO].sort());
   for (const x of nd) assert.ok(guida.non_coperte.some(y => y.alimento.toLowerCase() === x.nome.toLowerCase()), x.nome);
   assert.equal(guida.copertura.riassunto_confronto.non_confrontabili, 22);

@@ -97,10 +97,10 @@ test('308 A: archivio ed esportazione conservano la frutta 0 e 45', () => {
   assert.deepEqual(dentro.prodotti.map(x => x.nutrienti.per100.frutta), [0, 45, null]);
 });
 
-test('308 A: versione 50 uguale nel service worker e in pagina; campo e aiuto nella pagina', () => {
+test('308 A: versione 51 uguale nel service worker e in pagina; campo e aiuto nella pagina', () => {
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.equal(sw.match(/app-cibo-static-v(\d+)/)[1], '50');
-  assert.match(html, /id="versione">Versione 50</);
+  assert.equal(sw.match(/app-cibo-static-v(\d+)/)[1], '51');
+  assert.match(html, /id="versione">Versione 51</);
   assert.match(html, /id="aiuto-frutta"/);
 });
