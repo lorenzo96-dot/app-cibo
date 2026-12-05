@@ -1,4 +1,6 @@
 // Fase 16 (02/12/2026, D1419): categoria scelta a mano (Per te 155 A) per i prodotti fuori banca dati e riga di aiuto per le foto illeggibili.
+import { CLASSI_CON_QUOTA } from '../completa.js';
+CLASSI_CON_QUOTA.clear(); // 304 A: queste prove isolano il solo algoritmo; il controllo della quota è verificato in fase21.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -76,7 +78,7 @@ test('dati salvati e riletti, export e backup compresi', () => {
   assert.equal(letto.prodotti[0].categoria_scelta, 'bevanda'); assert.equal(letto.prodotti[1].categoria_scelta, 'bevanda');
   const r = structuredClone(letto.prodotti[1]); completaDati(r); assert.equal(r.nutriscore, 'non determinabile');
 });
-test('riga di aiuto per le foto illeggibili e service worker v47', () => {
+test('riga di aiuto per le foto illeggibili e service worker v48', () => {
   assert.match(leggi('index.html'), /Copia testo dall'immagine/);
-  assert.match(leggi('sw.js'), /app-cibo-static-v47/);
+  assert.match(leggi('sw.js'), /app-cibo-static-v48/);
 });

@@ -64,6 +64,7 @@ function mostraScheda(s) {
   const f = s.fodmap;
   completaDati(s); // Nutri-Score calcolato dalla tabella e NOVA stimato, solo se Open Food Facts non li dà (fase 12)
   const nutri = coloreNutriscore(s.nutriscore);
+  const nutriMotivo = /^[A-E]$/i.test(String(s.nutriscore ?? '')) ? null : nutriscoreCalcolato(s).motivo;
   const v = calcolaVoto(s);
   const unici = [...new Map(f.motivi.map(m => [m.termine, m])).values()];
   const motivi = unici.length ? `<ul>${unici.map(m => `<li><strong>${escape(m.termine)}</strong> <span class="piccolo">${escape(GRUPPI[m.gruppo] ?? m.gruppo)}, livello ${escape(m.livello)}</span></li>`).join('')}</ul>` : '';
@@ -74,6 +75,7 @@ function mostraScheda(s) {
       ? `<div class="voto-card senza-voto" id="voto-non-calcolabile"><span><span class="voto-fascia">Voto non calcolabile: manca ${escape(v.mancanti.join(', '))}</span><br><span class="voto-sub">Senza tutti i dati l’app non dà un voto.</span></span></div>`
       : `<div class="voto-card" style="--c:${v.fascia.colore};--t:${COLORE_TESTO[v.fascia.nome] ?? '#111'}" aria-label="Voto ${v.voto} su 100, ${escape(v.fascia.nome)}"><span class="voto-numero">${v.voto}</span><span><span class="voto-fascia">${escape(v.fascia.nome)}</span><br><span class="voto-sub">su 100</span></span></div>`)
     + `<div class="pastiglie"><span class="pill ${escape(f.stato)}">${escape(FRASE_FODMAP[f.stato] ?? 'FODMAP medio')}</span><span class="pill nutri"><span class="punto" style="background:${nutri.colore}">${escape(nutri.lettera)}</span>Nutri-Score${s.nutriscore_origine === 'calcolato' ? ` <em>calcolato${s.categoria_scelta ? ', categoria scelta da te' : ''}</em>` : ''}</span><span class="pill nova">NOVA ${escape(s.nova)}${s.nova_origine === 'stimato' ? ' <em>stimato</em>' : ''}</span></div>`
+    + (nutriMotivo ? `<p class="piccolo" id="nutri-motivo">Nutri-Score non calcolato: ${escape(nutriMotivo)}.</p>` : '')
     + `<p class="spiega">${escape(righeSpiega(f))}</p>`
     + `<details class="perche"><summary>Perché questo voto</summary><p class="piccolo">${escape(v.motivo)}</p>${motivi}<p class="piccolo">FODMAP stimato dagli ingredienti, non verificato sulla porzione.</p></details>`
     + `<details id="tabella-nutrizionale"><summary>Tabella nutrizionale</summary>${tabellaHtml(s.nutrienti)}</details>`
@@ -165,7 +167,7 @@ async function completaNutrienti(p) {
   const nuovo = { ...p, categorie: (prod.categories_tags ?? []).filter(t => /^en:[a-z0-9-]+$/.test(t)), nutrienti: estraiNutrienti(prod) };
   if (!await esisteProdotto(db, p.codice)) return;
   await salvaProdotto(db, nuovo); Object.assign(p, nuovo);
-  if (corrente?.codice === p.codice && completaDati({ ...p })) { mostraScheda(p); return; } // fase 12: con la tabella ora disponibile il Nutri-Score si può calcolare
+  if (corrente?.codice === p.codice && (completaDati({ ...p }) || $('nutri-motivo'))) { mostraScheda(p); return; } // fase 12: con la tabella ora disponibile il Nutri-Score si può calcolare
   if (corrente?.codice === p.codice) { const d = $('tabella-nutrizionale'); if (d) { d.querySelector('summary').nextElementSibling?.remove?.(); d.querySelectorAll('table,p').forEach(x => x.remove()); d.insertAdjacentHTML('beforeend', tabellaHtml(p.nutrienti)); } }
 }
 // Punto 6 e 8: foto per i prodotti vecchi e miniatura salvata per l'uso senza internet.

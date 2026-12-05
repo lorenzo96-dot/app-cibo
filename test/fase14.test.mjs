@@ -1,4 +1,6 @@
 // Fase 14 (D1356): alternative con categoria piu specifica obbligatoria e FODMAP prima del voto; ricerca per nome senza prodotti privi di dati. Criteri: work/app-cibo-fase14-20261202/CRITERI.md della Control Room.
+import { CLASSI_CON_QUOTA } from '../completa.js';
+CLASSI_CON_QUOTA.clear(); // 304 A: queste prove isolano il solo algoritmo; il controllo della quota è verificato in fase21.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

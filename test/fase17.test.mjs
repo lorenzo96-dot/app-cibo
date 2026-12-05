@@ -16,7 +16,7 @@ for (const cat of ['formaggio', 'bevanda', 'grassi', 'carne_rossa']) {
     const lista = corpus[cat].prodotti; assert.ok(lista.length >= 25, `solo ${lista.length}`);
     let ok = 0; const diff = [];
     let conVoto = 0;
-    for (const p of lista) { const r = calcolaNutriscoreCategoria(val(p, fr(p)), cat); if (!r.grado) { assert.match(r.motivo, /acqua/, `${p.code}: ${r.motivo}`); continue; } conVoto++; if (r.grado === p.grado.toUpperCase()) ok++; else diff.push(p.code); }
+    for (const p of lista) { const r = calcolaNutriscoreCategoria(val(p, fr(p)), cat); if (!r.grado) { assert.match(r.motivo, cat === "bevanda" && /dolcificanti|ingredienti/.test(r.motivo) ? /dolcificanti|ingredienti/ : /acqua/, `${p.code}: ${r.motivo}`); continue; } conVoto++; if (r.grado === p.grado.toUpperCase()) ok++; else diff.push(p.code); }
     assert.ok(conVoto >= 25, `solo ${conVoto} con voto`); assert.ok(ok / conVoto >= 0.95, `${ok}/${conVoto}, differenze: ${diff.join(' ')}`);
   });
 }
@@ -47,12 +47,14 @@ test('regole ufficiali: carne rossa limita le proteine a 2 punti; formaggio cont
   const olio = calcolaNutriscoreCategoria({ saturi: 14, grassi: 100, zuccheri: 0, sale: 0, fibre: 0, proteine: 0, frutta: 0 }, 'grassi');
   assert.equal(olio.punteggio, 5); assert.equal(olio.grado, 'C'); // energia dai saturi 14x37=518 kJ = 4 punti; rapporto 14% = 1 punto; resto 0
 });
-test('scheda fuori banca dati: la categoria scelta usa la sua regola, il generico resta quello di prima', () => {
+test('scheda fuori banca dati: la categoria scelta usa la sua regola, il generico richiede la quota', () => {
   const p = corpus.formaggio.prodotti[0];
   const s = { fonte: 'foto etichetta', nutriscore: 'non determinabile', categoria_scelta: 'formaggio', ingredienti: p.ing, nutrienti: { per100: { energia_kj: p.n.kj ?? null, energia_kcal: p.n.kj == null ? p.n.kcal : null, saturi: p.n.saturi, zuccheri: p.n.zuccheri, sale: p.n.sale, fibre: p.n.fibre, proteine: p.n.proteine, frutta: null, grassi: p.n.grassi } } };
   completaDati(s); assert.equal(s.nutriscore_origine, 'calcolato'); assert.match(s.nutriscore, /^[A-E]$/);
   s.categoria_scelta = 'generico'; s.nutriscore = 'non determinabile'; delete s.nutriscore_origine; completaDati(s);
-  assert.equal(s.nutriscore, calcolaNutriscore({ energia_kj: s.nutrienti.per100.energia_kj ?? s.nutrienti.per100.energia_kcal * 4.184, saturi: p.n.saturi, zuccheri: p.n.zuccheri, sale: p.n.sale, fibre: p.n.fibre, proteine: p.n.proteine, frutta: null }, ['en:foods']).grado);
+  assert.equal(s.nutriscore, 'non determinabile'); assert.match(nutriscoreCalcolato(s).motivo, /quota/);
+  s.nutrienti.per100.frutta = 0; completaDati(s);
+  assert.equal(s.nutriscore, calcolaNutriscore({ energia_kj: s.nutrienti.per100.energia_kj ?? s.nutrienti.per100.energia_kcal * 4.184, saturi: p.n.saturi, zuccheri: p.n.zuccheri, sale: p.n.sale, fibre: p.n.fibre, proteine: p.n.proteine, frutta: 0 }, ['en:foods']).grado);
   assert.ok(nutriscoreCalcolato({ ...s, categoria_scelta: 'bevanda', ingredienti: '' }).motivo.includes('dolcificanti'));
 });
 test('categoria proposta: su 100 prodotti veri con categoria nota al massimo il 2% di proposte sbagliate', () => {
@@ -74,6 +76,6 @@ test('la proposta è solo una proposta: nessuna scelta automatica, correggibile 
   assert.match(app, /<option value="">Scegli…<\/option>/);
   assert.ok(!/categoria_scelta\s*=\s*prop/.test(app), 'la proposta non diventa scelta da sola');
 });
-test('service worker v47 con il file nuovo', () => {
-  const sw = leggi('sw.js'); assert.match(sw, /app-cibo-static-v47/); assert.match(sw, /\.\/categoria_auto\.js/);
+test('service worker v48 con il file nuovo', () => {
+  const sw = leggi('sw.js'); assert.match(sw, /app-cibo-static-v48/); assert.match(sw, /\.\/categoria_auto\.js/);
 });

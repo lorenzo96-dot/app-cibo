@@ -112,3 +112,4 @@ main.vista-guida>section:not(#guida):not(#miaspesa):not(#leggenda){display:none}
 .avvisi{color:var(--rosso-testo);padding-left:1.1rem}
 button.neutro{background:#fff;color:var(--verde);border:1.5px solid var(--bordo-pulsante)}
 mark{background:#ffe08a}
+footer{text-align:center;margin-top:1.5rem}

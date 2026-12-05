@@ -1,4 +1,6 @@
 // Fase 12 (D1332): dati mancanti, scelta C di Lorenzo (Per te 108). Criteri C1-C6: work/app-cibo-fase12-20261202/CRITERI.md della Control Room.
+import { CLASSI_CON_QUOTA } from '../completa.js';
+CLASSI_CON_QUOTA.clear(); // 304 A: queste prove isolano il solo algoritmo; il controllo della quota è verificato in fase21.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

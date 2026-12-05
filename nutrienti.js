@@ -3,7 +3,13 @@ const CAMPI = [
   ['energia_kcal', 'energy-kcal'], ['energia_kj', 'energy-kj'], ['grassi', 'fat'], ['saturi', 'saturated-fat'],
   ['carboidrati', 'carbohydrates'], ['zuccheri', 'sugars'], ['fibre', 'fiber'], ['proteine', 'proteins'], ['sale', 'salt'], ['frutta', 'fruits-vegetables-legumes-estimate-from-ingredients']
 ];
-const numero = v => (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) ? null : Number(v);
+// D1431: solo numeri veri o testi numerici («3,5» ok); spazi, booleani e liste sono dato mancante, mai 0.
+const numero = v => {
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  if (typeof v !== 'string') return null;
+  const t = v.trim().replace(',', '.');
+  return /^[+-]?\d+(\.\d+)?([eE][+-]?\d+)?$/.test(t) ? Number(t) : null;
+};
 export function estraiNutrienti(p) {
   const n = p?.nutriments ?? {};
   const per100 = {}, serv = {};
