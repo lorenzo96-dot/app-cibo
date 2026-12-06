@@ -49,3 +49,7 @@ test('C2 la chiave non finisce nell\'indirizzo né nei messaggi: app.js la passa
   assert.equal((app.match(/leggiChiave\(localStorage\)/g) || []).length, 2);
   assert.doesNotMatch(app, /[?&]key=/);
 });
+test('C6 esclusione anche nelle categorie quando sono un elenco (revisione D1557)', () => {
+  const hits = [p('1', { categories: ['en:cereals', 'en:gluten-free'] }), p('2')];
+  assert.deepEqual(scartaEsclusi(hits, ['gluten']).map(h => h.code), ['2']);
+});

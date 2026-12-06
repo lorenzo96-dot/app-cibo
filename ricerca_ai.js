@@ -114,6 +114,7 @@ export function urlRicercaOFF(piano, pagina = 1, dimensione = 50) {
 
 const CAMPI_ESCLUSIONI = ['product_name', 'product_name_it', 'generic_name_it', 'ingredients_text', 'ingredients_text_it', 'categories'];
 function senzaAccenti(testo) {
+  if (Array.isArray(testo)) return testo.map(senzaAccenti).join(' ');
   return typeof testo === 'string' ? testo.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase() : '';
 }
 

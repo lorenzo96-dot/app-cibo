@@ -8,7 +8,7 @@
   <section class="cerca" aria-label="Cerca un prodotto">
     <button type="button" id="scansiona" class="grande">Scansiona il codice a barre</button>
     <form id="cerca-form"><label for="cerca">Oppure scrivi il nome o il codice</label><div class="riga"><input id="cerca" type="search" inputmode="search" autocomplete="off" placeholder="nome o codice a barre" required><button>Cerca</button></div></form>
-    <form id="frase-form"><label for="frase">Oppure scrivi cosa cerchi, con l'AI</label><div class="riga"><input id="frase" type="search" autocomplete="off" maxlength="200" placeholder="es. voglio dei biscotti al cioccolato" required><button>Cerca con AI</button></div></form>
+    <form id="frase-form"><label for="frase">Oppure scrivi cosa cerchi, con l'AI</label><div class="riga"><input id="frase" type="search" autocomplete="off" minlength="2" maxlength="200" placeholder="es. voglio dei biscotti al cioccolato" required><button>Cerca con AI</button></div></form>
     <div id="frase-risultati"></div>
     <div id="nome-risultati"></div>
     <p id="messaggio" role="status"></p>

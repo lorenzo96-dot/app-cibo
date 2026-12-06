@@ -305,7 +305,9 @@ $('cerca-form').addEventListener('submit', e => {
   if (/^\d{8,14}$/.test(q)) cercaCodice(q, 'digitato'); else cercaPerNome(q);
 });
 // v52 (D1557): ricerca con una frase. L'AI (Gemini, chiave di Lorenzo salvata solo su questo telefono) trasforma la frase in parole di ricerca; poi Open Food Facts (Italia, più scansionati) e il voto dell'app. Senza chiave o con errore: ricerca a parole di prima.
+let ultimaFrase = 0; // risposte lente di una ricerca vecchia non coprono la nuova
 async function cercaConFrase(frase) {
+  const mia = ++ultimaFrase;
   const box = $('frase-risultati'); box.replaceChildren(); $('nome-risultati').replaceChildren();
   const ripiego = testo => { msg(`${testo} Uso la ricerca a parole.`); return cercaPerNome(frase); };
   const chiave = leggiChiave(localStorage);
@@ -319,9 +321,11 @@ async function cercaConFrase(frase) {
     const r = await scarica(urlRicercaOFF(piano));
     if (!r.ok) throw new Error(`Servizio non disponibile (${r.status})`);
     const hits = (await r.json()).hits ?? [];
+    if (mia !== ultimaFrase) return;
     const esaminabili = scartaEsclusi(hits, piano.escludi);
     if (!esaminabili.length) return msg(`Nessun prodotto «${piano.prodotto}» trovato in Italia. Prova a scrivere in modo diverso.`);
     const voci = ordinaPerVoto(await valutaRisultati(esaminabili, regole, scarica)).slice(0, 10);
+    if (mia !== ultimaFrase) return;
     const riga = document.createElement('p'); riga.className = 'piccolo'; riga.id = 'frase-riepilogo'; riga.textContent = riepilogo(esaminabili.length, voci.length);
     for (const v of voci) {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
