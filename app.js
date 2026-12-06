@@ -12,7 +12,8 @@ import { avviaGuida } from './guida_ui.js';
 import { avviaMiaSpesa } from './miaspesa_ui.js';
 import { righeTabella, haNutrienti, haValoriTabella, estraiNutrienti, controllaTabella, CAMPI_TABELLA } from './nutrienti.js';
 import { cercaAlternative } from './alternative.js';
-import { filtraRisultati, righeNascosti, CAMPI_RICERCA } from './ricerca.js';
+import { filtraRisultati, righeNascosti, CAMPI_RICERCA, valutaRisultati } from './ricerca.js';
+import { chiediPiano, urlRicercaOFF, scartaEsclusi, ordinaPerVoto, riepilogo, leggiChiave, salvaChiave, cancellaChiave, leggiModello } from './ricerca_ai.js';
 import { registra, leggiRegistro, distinti, inCsv } from './registro.js';
 import { parametroScan, codiceValido, vibra } from './scansione.js';
 
@@ -303,6 +304,44 @@ $('cerca-form').addEventListener('submit', e => {
   const q = $('cerca').value.trim();
   if (/^\d{8,14}$/.test(q)) cercaCodice(q, 'digitato'); else cercaPerNome(q);
 });
+// v52 (D1557): ricerca con una frase. L'AI (Gemini, chiave di Lorenzo salvata solo su questo telefono) trasforma la frase in parole di ricerca; poi Open Food Facts (Italia, più scansionati) e il voto dell'app. Senza chiave o con errore: ricerca a parole di prima.
+async function cercaConFrase(frase) {
+  const box = $('frase-risultati'); box.replaceChildren(); $('nome-risultati').replaceChildren();
+  const ripiego = testo => { msg(`${testo} Uso la ricerca a parole.`); return cercaPerNome(frase); };
+  const chiave = leggiChiave(localStorage);
+  if (!chiave) return ripiego('Per la ricerca con l’AI serve la chiave (sezione «Ricerca con AI», più in basso).');
+  msg('Capisco cosa cerchi…');
+  let piano;
+  try { piano = await chiediPiano(frase, chiave, leggiModello(localStorage), (u, o) => fetch(u, o)); }
+  catch (errore) { return ripiego(`${String(errore.message).replace(/\.$/, '')}.`); }
+  msg(`Cerco «${piano.prodotto}» tra i prodotti più scansionati in Italia…`);
+  try {
+    const r = await scarica(urlRicercaOFF(piano));
+    if (!r.ok) throw new Error(`Servizio non disponibile (${r.status})`);
+    const hits = (await r.json()).hits ?? [];
+    const esaminabili = scartaEsclusi(hits, piano.escludi);
+    if (!esaminabili.length) return msg(`Nessun prodotto «${piano.prodotto}» trovato in Italia. Prova a scrivere in modo diverso.`);
+    const voci = ordinaPerVoto(await valutaRisultati(esaminabili, regole, scarica)).slice(0, 10);
+    const riga = document.createElement('p'); riga.className = 'piccolo'; riga.id = 'frase-riepilogo'; riga.textContent = riepilogo(esaminabili.length, voci.length);
+    for (const v of voci) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'voce';
+      const testo = document.createElement('span');
+      const titolo = document.createElement('strong'); titolo.textContent = `${v.voto}/100 · ${v.risultato.nome || 'Senza nome'}${v.risultato.marca ? ' · ' + v.risultato.marca : ''}`;
+      const motivo = document.createElement('small'); motivo.textContent = v.motivo;
+      testo.append(titolo, document.createElement('br'), motivo);
+      b.append(immagine(v.risultato.miniatura, 'miniatura', ''), testo);
+      b.addEventListener('click', () => { box.replaceChildren(); cercaCodice(v.risultato.codice); });
+      box.append(b);
+    }
+    box.append(riga);
+    msg(voci.length ? `I migliori ${voci.length} per «${piano.prodotto}», dal voto più alto. Tocca un prodotto per la scheda.` : 'Nessun prodotto ha dati sufficienti per il voto.');
+  } catch (errore) { msg(`Ricerca non riuscita: ${errore.message}. Riprova.`); }
+}
+$('frase-form').addEventListener('submit', e => { e.preventDefault(); const f = $('frase').value.trim(); if (f.length >= 2) cercaConFrase(f); });
+const mostraChiave = () => { $('chiave-stato').textContent = leggiChiave(localStorage) ? 'Chiave salvata su questo telefono.' : 'Nessuna chiave salvata: la ricerca con AI usa la ricerca a parole.'; };
+$('salva-chiave').addEventListener('click', () => { salvaChiave(localStorage, $('chiave-ai').value); $('chiave-ai').value = ''; mostraChiave(); });
+$('togli-chiave').addEventListener('click', () => { cancellaChiave(localStorage); $('chiave-ai').value = ''; mostraChiave(); });
+mostraChiave();
 $('apri-foto').addEventListener('click', () => apriFoto(null));
 
 function fermaCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } $('video').srcObject = null; $('scanner').hidden = true; document.body.style.overflow = ''; }

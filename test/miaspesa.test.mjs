@@ -23,7 +23,7 @@ test('M5 le alternative suggerite non sono prodotti già nei OK dello stesso pas
 test('M6 sezione collegata: bottone, sezione, vai(), service worker v51 con i file nuovi', () => {
   assert.match(html, /id="vai-spesa"[^>]*>La mia spesa</); assert.match(html, /<section id="miaspesa" hidden/);
   assert.match(app, /avviaMiaSpesa/); assert.match(app, /vai\('spesa'\)/);
-  assert.match(sw, /app-cibo-static-v51/); for (const f of ['./miaspesa.js', './miaspesa_ui.js', './data/miaspesa.json']) assert.ok(sw.includes(`'${f}'`), f);
+  assert.match(sw, /app-cibo-static-v52/); for (const f of ['./miaspesa.js', './miaspesa_ui.js', './data/miaspesa.json']) assert.ok(sw.includes(`'${f}'`), f);
   assert.match(css, /:not\(#miaspesa\)/);
 });
 test('M7 il giudizio è onesto: gli OK dedotti sono dichiarati e sommano', () => {

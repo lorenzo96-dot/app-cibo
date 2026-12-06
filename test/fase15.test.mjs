@@ -83,5 +83,5 @@ test('la schermata: due gruppi, fotocamera e galleria, avviso di controllo; file
   assert.match(html, /capture="environment"/); assert.match(html, /accept="image\/\*" multiple/);
   assert.match(ui, /Controlla e correggi/); assert.match(ui, /Togli/); assert.match(ui, /Aggiungi un’altra/);
   for (const f of ['immagine_ocr.js', 'testo_ocr.js', 'foto.js', 'foto_ui.js']) assert.ok(sw.includes(`'./${f}'`), f);
-  assert.match(sw, /app-cibo-static-v(4[5-9]|5[01])/);
+  assert.match(sw, /app-cibo-static-v(4[5-9]|5[0-2])/);
 });

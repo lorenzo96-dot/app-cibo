@@ -25,4 +25,24 @@ export async function filtraRisultati(hits, regole, scaricaProdotto) {
   }
   return { mostrati, nascosti };
 }
+// v52 (D1557, ricerca con frase): voto per ogni risultato, senza tagliare a 10. Stessi criteri di filtraRisultati; restituisce solo chi ha il voto, con il motivo in una riga.
+const valuta = s => { if (!s.trovato) return null; completaDati(s); return calcolaVoto(s); };
+const soloNutri = v => v && v.voto === null && v.mancanti.length === 1 && v.mancanti[0] === 'Nutri-Score';
+export async function valutaRisultati(hits, regole, scaricaProdotto) {
+  const esiti = hits.map(h => ({ h, v: valuta(daRisultato(h, regole)) }));
+  await Promise.all(esiti.filter(e => soloNutri(e.v)).slice(0, 12).map(async e => {
+    try {
+      const r = await scaricaProdotto(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(e.h.code)}.json?fields=${CAMPI_PRODOTTO}`);
+      if (!r.ok) return;
+      const prod = (await r.json())?.product; if (!prod) return;
+      const v = valuta(costruisciScheda({ status: 1, product: { ...e.h, ...prod, categories_tags: prod.categories_tags ?? e.h.categories } }, regole));
+      if (v) e.v = v;
+    } catch { /* servizio fermo: resta senza voto */ }
+  }));
+  return esiti.filter(e => e.v && e.v.voto !== null).map(e => ({
+    h: e.h, risultato: normalizzaRisultato(e.h), voto: e.v.voto, fascia: e.v.fascia,
+    scansioni: Number(e.h.unique_scans_n) || 0,
+    motivo: e.v.componenti.map(c => c.testo).join(' · ')
+  }));
+}
 export const righeNascosti = (n, mostrati) => (n === 0 ? '' : `${n} ${n === 1 ? 'prodotto nascosto' : 'prodotti nascosti'} perché senza dati sufficienti`);

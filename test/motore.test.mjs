@@ -141,7 +141,7 @@ test('C8 niente segreti e rete solo verso openfoodfacts', () => {
     assert.ok(!/(api[_-]?key|apikey|secret|password|token)\s*[:=]\s*['"][^'"]{8,}/i.test(t), f);
     for (const m of t.matchAll(/https?:\/\/([a-z0-9.-]+)/gi)) {
       const h = m[1].toLowerCase();
-      assert.ok(h.endsWith('openfoodfacts.org') || h === 'www.w3.org' || h.endsWith('monashfodmap.com') || h.endsWith('cuh.nhs.uk') || h.endsWith('nih.gov') || h === 'localhost', `${f}: ${h}`);
+      assert.ok(h.endsWith('openfoodfacts.org') || h === 'www.w3.org' || h === 'generativelanguage.googleapis.com' || h.endsWith('monashfodmap.com') || h.endsWith('cuh.nhs.uk') || h.endsWith('nih.gov') || h === 'localhost', `${f}: ${h}`);
     }
   }
 });

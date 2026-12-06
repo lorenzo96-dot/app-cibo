@@ -29,4 +29,4 @@ test('136 A: la regola vale solo per le voci riletta: ricotta e formaggi freschi
   assert.equal(livelloStandard(nome('Ricotta')), 'rosso'); assert.equal(livelloStandard(nome('Formaggi freschi molli')), 'rosso');
   assert.equal(nome('Crema di formaggio').tipo, 'dedotto');
 });
-test('service worker v51', () => assert.match(sw, /app-cibo-static-v51/));
+test('service worker v51', () => assert.match(sw, /app-cibo-static-v52/));

@@ -98,8 +98,8 @@ test('v50 collegamento in pagina: scelta, ricerca che non cancella, correzione, 
 });
 
 test('v51: versione 51 uguale nel service worker e in pagina', () => {
-  assert.equal(leggi('sw.js').match(/app-cibo-static-v(\d+)/)[1], '51');
-  assert.match(leggi('index.html'), /id="versione">Versione 51</);
+  assert.equal(leggi('sw.js').match(/app-cibo-static-v(\d+)/)[1], '52');
+  assert.match(leggi('index.html'), /id="versione">Versione 52</);
 });
 
 // Revisione Codex D1493.

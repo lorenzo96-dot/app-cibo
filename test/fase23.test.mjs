@@ -100,7 +100,7 @@ test('308 A: archivio ed esportazione conservano la frutta 0 e 45', () => {
 test('308 A: versione 51 uguale nel service worker e in pagina; campo e aiuto nella pagina', () => {
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  assert.equal(sw.match(/app-cibo-static-v(\d+)/)[1], '51');
-  assert.match(html, /id="versione">Versione 51</);
+  assert.equal(sw.match(/app-cibo-static-v(\d+)/)[1], '52');
+  assert.match(html, /id="versione">Versione 52</);
   assert.match(html, /id="aiuto-frutta"/);
 });

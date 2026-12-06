@@ -80,5 +80,5 @@ test('dati salvati e riletti, export e backup compresi', () => {
 });
 test('riga di aiuto per le foto illeggibili e service worker v51', () => {
   assert.match(leggi('index.html'), /Copia testo dall'immagine/);
-  assert.match(leggi('sw.js'), /app-cibo-static-v51/);
+  assert.match(leggi('sw.js'), /app-cibo-static-v52/);
 });

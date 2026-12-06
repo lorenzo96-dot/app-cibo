@@ -44,5 +44,5 @@ test('C6 «per te» invariato: una dedotta, anche verde, non diventa «ok» né 
   assert.equal(perTe(conGruppo, { [conGruppo.gruppi[0]]: 'no' }).stato, 'evita');
 });
 test('C7 versione 51 nel service worker e in pagina', () => {
-  assert.match(sw, /app-cibo-static-v51/); assert.match(html, /id="versione">Versione 51</);
+  assert.match(sw, /app-cibo-static-v52/); assert.match(html, /id="versione">Versione 52</);
 });

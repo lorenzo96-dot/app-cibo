@@ -1,5 +1,5 @@
-const CACHE = 'app-cibo-static-v51';
-const FILE = ['./', './index.html', './style.css', './app.js', './motore.js', './voto.js', './nutrienti.js', './nutriscore.js', './categoria_auto.js', './guida.js', './guida_ui.js', './miaspesa.js', './miaspesa_ui.js', './data/fodmap.json', './data/miaspesa.json', './completa.js', './alternative.js', './ricerca.js', './negozi.js', './idoneita.js', './registro.js', './scansione.js', './archivio.js',
+const CACHE = 'app-cibo-static-v52';
+const FILE = ['./', './index.html', './style.css', './app.js', './motore.js', './voto.js', './nutrienti.js', './nutriscore.js', './categoria_auto.js', './guida.js', './guida_ui.js', './miaspesa.js', './miaspesa_ui.js', './data/fodmap.json', './data/miaspesa.json', './completa.js', './alternative.js', './ricerca.js', './ricerca_ai.js', './negozi.js', './idoneita.js', './registro.js', './scansione.js', './archivio.js',
   './archivio_dati.js', './ocr.js', './immagine_ocr.js', './testo_ocr.js', './foto.js', './foto_ui.js', './offline.js', './miniatura.js', './regole_fodmap.json', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', evento => {
   evento.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILE)).then(() => self.skipWaiting()));

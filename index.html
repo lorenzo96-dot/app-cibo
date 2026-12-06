@@ -8,6 +8,8 @@
   <section class="cerca" aria-label="Cerca un prodotto">
     <button type="button" id="scansiona" class="grande">Scansiona il codice a barre</button>
     <form id="cerca-form"><label for="cerca">Oppure scrivi il nome o il codice</label><div class="riga"><input id="cerca" type="search" inputmode="search" autocomplete="off" placeholder="nome o codice a barre" required><button>Cerca</button></div></form>
+    <form id="frase-form"><label for="frase">Oppure scrivi cosa cerchi, con l'AI</label><div class="riga"><input id="frase" type="search" autocomplete="off" maxlength="200" placeholder="es. voglio dei biscotti al cioccolato" required><button>Cerca con AI</button></div></form>
+    <div id="frase-risultati"></div>
     <div id="nome-risultati"></div>
     <p id="messaggio" role="status"></p>
   </section>
@@ -55,8 +57,9 @@
     <details><summary id="tit-archivio">Archivio</summary><div class="dentro"><label for="ricerca">Cerca fra i prodotti salvati sul telefono</label><input id="ricerca" type="search"><div id="risultati"></div>
       <div class="riga"><button id="esporta" type="button">Esporta</button><label class="bottone" for="importa">Importa</label><input id="importa" type="file" accept="application/json,.json"></div>
       <p class="piccolo">Esporta una copia prima di cambiare telefono. L'importazione sostituisce l'archivio presente.</p></div></details>
+    <details id="ai-box"><summary id="tit-ai">Ricerca con AI (chiave)</summary><div class="dentro"><p>Per cercare con una frase serve una chiave gratuita di Google Gemini. La chiave resta solo su questo telefono; all'AI va soltanto la frase che scrivi.</p><label for="chiave-ai">Chiave</label><input id="chiave-ai" type="password" autocomplete="off" spellcheck="false"><div class="riga"><button id="salva-chiave" type="button">Salva la chiave</button><button id="togli-chiave" type="button">Togli la chiave</button></div><p id="chiave-stato" role="status" class="piccolo"></p></div></details>
     <details><summary id="tit-offline">Uso senza internet</summary><div class="dentro"><p>Le schede salvate si vedono anche senza internet. Per leggere le etichette fotografate senza internet, scarica in anticipo il lettore (circa 15 MB, meglio con il Wi-Fi).</p><button type="button" id="prepara-offline">Prepara l'uso senza internet</button><p id="offline-stato" role="status" class="piccolo"></p></div></details>
     <details><summary id="tit-registro">Registro dei codici cercati</summary><div class="dentro"><p id="registro-conta" role="status">Registrati 0 codici su circa 120.</p><p class="piccolo">L'app registra da sola, sul telefono, ogni codice che cerchi (data, codice, se è stato trovato e mostrato). Non invia nulla. A fine raccolta tocca «Esporta registro» e dammi i due file.</p><div class="riga"><button id="esporta-registro" type="button">Esporta registro</button></div></div></details>
   </section>
-  <footer><p class="piccolo" id="versione">Versione 51</p></footer>
+  <footer><p class="piccolo" id="versione">Versione 52</p></footer>
 </main><div id="scanner" hidden role="dialog" aria-label="Scansione del codice a barre"><video id="video" autoplay playsinline muted></video><div class="mirino" aria-hidden="true"></div><p id="scanner-msg" role="status">Inquadra il codice a barre.</p><button type="button" id="scanner-chiudi">Chiudi</button></div><script type="module" src="./app.js"></script></body></html>
